@@ -777,7 +777,7 @@ body{letter-spacing:-.005em}.hint,.sub,.meta,.pill,.btn,.chip,.tabs button,.seg 
 function show(){clearTimeout(hideT);el.classList.add('on');shownAt=Date.now()}
 function hide(){var w=Math.max(0,650-(Date.now()-shownAt));clearTimeout(hideT);hideT=setTimeout(function(){if(n<=0&&ready)el.classList.remove('on')},w)}
 window.CQL={show:show,hide:hide,ready:function(){ready=true;hide()}};
-var of=window.fetch;if(of)window.fetch=function(){var a=arguments,u=String(a[0]&&a[0].url||a[0]);var track=/supabase\.co/.test(u);if(!track)return of.apply(this,a);n++;if(ready&&!t&&!el.classList.contains('on'))t=setTimeout(function(){t=null;if(n>0)show()},350);
+var of=window.fetch;if(of)window.fetch=function(){var a=arguments,u=String(a[0]&&a[0].url||a[0]);var track=/supabase\.co/.test(u);if(!track)return of.apply(this,a);n++;
 var done=function(){n--;if(n<=0){n=0;clearTimeout(t);t=null;if(ready)hide()}};var p=of.apply(this,a);p.then(done,done);return p};
 setTimeout(function(){ready=true;if(n<=0)hide()},9000)})();</script>
 <div id="top"></div><div id="bar"></div><div id="main"></div><div id="toasts"></div><div id="modal-root"></div>
