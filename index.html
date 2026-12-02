@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Class Quest</title>
+<title>Class Quest</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1e2a99"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Class Quest"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Carter+One&display=swap" rel="stylesheet">
 <style>:root{--card:#fff;--bg2:#E6EBFA;--bgimg:none;--hdr:#fff;--onbrand:#fff;--toast:#1B2150;--ink:#1B2150;--ink2:#5A6190;--ink3:#8A90B5;--bg:#EEF2FA;--card:#fff;--line:#DDE4F3;--brand:#5B4FD0;--brand2:#EDEBFC;--good:#1F9D55;--good2:#E3F6EC;--bad:#EF5668;--bad2:#FDE8EB;--gold:#FFC83D;--r:20px;--sh:0 1px 2px rgba(27,33,80,.06),0 8px 24px rgba(27,33,80,.07)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -949,6 +949,16 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     changePassword: async pw => { const { error } = await sb.auth.updateUser({ password: pw }); if (error) throw error; }
   };
 })();
+
+/* ---- installable app (PWA) ---- */
+(function () {
+  try {
+    window.__pwaInstall = !(window.matchMedia && matchMedia('(display-mode: standalone)').matches) && !navigator.standalone;
+    window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); window.__pwaPrompt = e; window.__pwaInstall = true; if (typeof renderTop === 'function' && typeof S !== 'undefined' && S && S.role) renderTop(); });
+    window.addEventListener('appinstalled', () => { window.__pwaPrompt = null; window.__pwaInstall = false; if (typeof renderTop === 'function' && typeof S !== 'undefined' && S && S.role) renderTop(); });
+    if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  } catch (e) {}
+})();
 </script><script id="x-app">
 window.CQ_BUILD='b1202-1';
 /* ===== Character set (original cartoon characters, SVG) ===== */
@@ -1716,6 +1726,7 @@ function renderTop() {
   top.append(cl);
   top.append(h('div', { class: 'sp' }));
   if (window.__ACCOUNT) top.append(h('button', { class: 'btn', onclick: () => { const pw = h('input', { type: 'password', placeholder: 'New password (8+ characters)', autocomplete: 'new-password' }); const m = modal('Account', h('div', null, h('p', { class: 'hint' }, 'Signed in as ' + (window.__ACCOUNT.mail || 'teacher')), pw), { footer: close => [h('button', { class: 'btn', onclick: () => window.__ACCOUNT.signOut() }, 'Sign out'), h('button', { class: 'btn pri', onclick: async () => { if (pw.value.length < 8) return toast('Use at least 8 characters.'); try { await window.__ACCOUNT.changePassword(pw.value); toast('Password changed.'); close(); } catch (e) { toast('Could not change it: ' + (e.message || e)); } } }, 'Change password')] }); } }, 'Account'));
+  if (window.__pwaInstall) top.append(h('button', { class: 'btn', onclick: async () => { const p = window.__pwaPrompt; if (p) { try { p.prompt(); const r = await p.userChoice; if (r && r.outcome === 'accepted') { window.__pwaPrompt = null; window.__pwaInstall = false; renderTop(); toast('Installing the Class Quest app…'); } } catch (e) { toast('Use your browser menu, then Install app or Add to Home screen.'); } } else modal('Install Class Quest as an app', h('div', null, h('p', null, 'On iPhone or iPad (Safari): tap the Share button, then “Add to Home Screen”.'), h('p', null, 'On Android (Chrome): open the ⋮ menu, then “Install app” or “Add to Home screen”.'), h('p', null, 'On a computer (Chrome or Edge): click the install icon at the right of the address bar.')), { footer: close => [h('button', { class: 'btn pri', onclick: close }, 'OK')] }); } }, 'Install app'));
   if (window.__deskInstall) top.append(h('button', { class: 'btn', onclick: async () => { try { const r = await window.__desk.install.request(); if (r === 'installed') toast('Installing the Class Quest app…'); } catch (e) { toast('Could not start the install. Use the artifact menu, Install as app.'); } } }, 'Install as app'));
   if (S.view === 'board') {
     const t = today(), lab = S.date === t ? 'Today · ' + fmtDay(S.date) : fmtDay(S.date);
