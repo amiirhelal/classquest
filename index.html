@@ -652,7 +652,7 @@ body{letter-spacing:-.005em}.hint,.sub,.meta,.pill,.btn,.chip,.tabs button,.seg 
 .solo .qz-ans{background:#fff;color:#1B2150;border-radius:18px;padding:14px 20px;text-align:center;font-size:clamp(20px,2.4vw,30px);animation:soloIn .4s both}.solo .qz-ans small{display:block;font-size:13px;opacity:.6;font-weight:700}.solo .qz-ans b{font-family:"Carter One",sans-serif;font-weight:400}
 .scenter{flex:1;display:grid;place-items:center;padding:12px 16px 20px}
 .scard{width:min(520px,100%);background:#FFF6E3;color:#1B2150;border-radius:30px;padding:clamp(22px,5vw,38px);text-align:center;box-shadow:0 10px 0 rgba(0,0,0,.16),0 40px 80px -30px rgba(0,0,0,.5);display:flex;flex-direction:column;gap:10px;align-items:stretch}
-.scard.pop{animation:soloIn .7s var(--spring,ease) both}
+.scard.sopen{animation:soloIn .7s var(--spring,ease) both}
 .scard h1{font-size:clamp(28px,7vw,42px);line-height:1.1}.scard h2{font-size:28px}.scard p{margin:0;color:#5A6190;font-weight:600}
 .slogo{width:84px;height:84px;margin:0 auto 4px;background:#5B4FD0;border-radius:50%;padding:0;animation:fl 3.5s ease-in-out infinite;box-shadow:0 12px 24px -8px #5B4FD0aa}
 .slogo.spinning{animation:pu 1.2s ease-in-out infinite}
@@ -3636,7 +3636,7 @@ async function soloBoot(code) { window.__solo = true;
     const go = h('button', { class: 'qbig go', onclick: () => { st.name = inp.value.trim(); if (!st.name) return; SND.unlock(); SND.tap(); st.i = 0; st.ans = []; st.streak = 0; st.ok = 0; ask(); } }, 'Start the quiz');
     const chk = () => { go.disabled = !inp.value.trim(); }; inp.oninput = chk; chk(); inp.onkeydown = e => { if (e.key === 'Enter') go.click(); };
     screen(h('div', { class: 'qzg-top' }, brand(), h('div', { class: 'sp' }), h('button', { class: 'qb', html: icon(SND.muted ? 'mute' : 'sound'), 'aria-label': 'Sound', onclick: e => { SND.muted = !SND.muted; e.currentTarget.innerHTML = icon(SND.muted ? 'mute' : 'sound'); } })),
-      h('div', { class: 'scenter' }, h('div', { class: 'scard pop' }, h('div', { class: 'slogo', html: LOGO }), h('div', { class: 'stag' }, 'Quiz'), h('h1', null, A.title),
+      h('div', { class: 'scenter' }, h('div', { class: 'scard sopen' }, h('div', { class: 'slogo', html: LOGO }), h('div', { class: 'stag' }, 'Quiz'), h('h1', null, A.title),
         h('p', null, Q.length + ' question' + (Q.length > 1 ? 's' : '') + (secs ? ' · ' + secs + ' seconds each' : '') + (A.student ? ' · for ' + A.student : '')),
         h('label', { class: 'slab' }, 'Your name'), inp, go)), foot());
     setTimeout(() => { try { inp.focus({ preventScroll: true }); } catch (e) { } }, 300);
@@ -3710,7 +3710,7 @@ async function soloBoot(code) { window.__solo = true;
     const pct = r.score / r.total, stars = pct >= .9 ? 3 : pct >= .6 ? 2 : pct > 0 ? 1 : 0, big = pct === 1 ? 'Perfect score!' : pct >= .8 ? 'Excellent work!' : pct >= .5 ? 'Good job!' : 'Keep practising!';
     const num = h('span', { class: 'sn' }, '0');
     const rv = r.review ? h('div', { class: 'srv' }, h('h3', null, 'Your answers'), r.review.map((x, k) => h('div', { class: x.ok ? 'ok' : 'no' }, h('b', null, (k + 1) + '.'), x.ok ? 'Correct' : 'Not quite. Answer: ' + (Array.isArray(x.correct) ? x.correct.join(', ') : x.correct)))) : null;
-    screen(h('div', { class: 'qzg-top' }, brand()), h('div', { class: 'scenter res' }, h('div', { class: 'scard pop' }, h('div', { class: 'sstars' }, [0, 1, 2].map(k => h('i', { class: k < stars ? 'on' : '', style: { animationDelay: .5 + k * .25 + 's' }, html: '<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg>' }))),
+    screen(h('div', { class: 'qzg-top' }, brand()), h('div', { class: 'scenter res' }, h('div', { class: 'scard sopen' }, h('div', { class: 'sstars' }, [0, 1, 2].map(k => h('i', { class: k < stars ? 'on' : '', style: { animationDelay: .5 + k * .25 + 's' }, html: '<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg>' }))),
       h('h1', null, big), h('div', { class: 'sscore' }, num, h('small', null, ' / ' + r.total)), h('p', null, st.name + ', your teacher can see your result.'), rv)), foot());
     root.classList.add('done'); SND.level(); burst(root, 70);
     let n = 0; const step = () => { n = Math.min(r.score, n + Math.max(1, Math.ceil(r.score / 25))); num.textContent = n; if (n < r.score) setTimeout(step, 45); }; if (r.score) setTimeout(step, 400); else num.textContent = 0;
