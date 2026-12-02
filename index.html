@@ -633,6 +633,67 @@ html{background-image:radial-gradient(color-mix(in srgb,var(--ink) 9%,transparen
 @media(prefers-reduced-motion:reduce){#cqload .lo,#cqload .ring,#cqload .pu{animation:none}#cqload .bar i{animation-duration:2.4s!important}}
 
 body{letter-spacing:-.005em}.hint,.sub,.meta,.pill,.btn,.chip,.tabs button,.seg button{font-family:inherit}
+
+/* ===== assigned quiz (student view) ===== */
+.qzg.solo{z-index:80;font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+.solo .qzg-top{padding:calc(12px + env(safe-area-inset-top)) 18px 12px}
+.sbrand{display:flex;align-items:center;gap:10px}.sbrand b{font-family:"Carter One",sans-serif;font-weight:400;font-size:21px}
+.sbrand .sl{width:36px;height:36px;display:block;filter:drop-shadow(0 4px 10px rgba(0,0,0,.25))}.sbrand .sl svg,.slogo svg{width:100%;height:100%;display:block}
+.solo .qzg-body{grid-template-columns:minmax(0,880px);justify-content:center;width:100%;align-items:start}
+.solo .qzo{animation:soloIn .55s var(--ease,ease) both;transition:opacity .3s,transform .25s,box-shadow .25s}
+.solo .qzo.tap:hover{transform:translateY(-3px);box-shadow:0 9px 0 rgba(0,0,0,.2)}
+.solo .qzo.lk{pointer-events:none}
+.solo .qzo:focus-visible{outline:4px solid #fff;outline-offset:3px}
+@keyframes soloIn{from{opacity:0;transform:translateY(22px) scale(.96)}}
+.solo .qzg-q{animation:soloIn .5s var(--ease,ease) both}
+.solo .qz-fb{animation:soloPop .45s var(--spring,ease) both}
+@keyframes soloPop{from{opacity:0;transform:scale(.7)}}
+.solo .qzg-ctl{min-height:64px}
+.solo .qz-ans{background:#fff;color:#1B2150;border-radius:18px;padding:14px 20px;text-align:center;font-size:clamp(20px,2.4vw,30px);animation:soloIn .4s both}.solo .qz-ans small{display:block;font-size:13px;opacity:.6;font-weight:700}.solo .qz-ans b{font-family:"Carter One",sans-serif;font-weight:400}
+.scenter{flex:1;display:grid;place-items:center;padding:12px 16px 20px}
+.scard{width:min(520px,100%);background:#FFF6E3;color:#1B2150;border-radius:30px;padding:clamp(22px,5vw,38px);text-align:center;box-shadow:0 10px 0 rgba(0,0,0,.16),0 40px 80px -30px rgba(0,0,0,.5);display:flex;flex-direction:column;gap:10px;align-items:stretch}
+.scard.pop{animation:soloIn .7s var(--spring,ease) both}
+.scard h1{font-size:clamp(28px,7vw,42px);line-height:1.1}.scard h2{font-size:28px}.scard p{margin:0;color:#5A6190;font-weight:600}
+.slogo{width:84px;height:84px;margin:0 auto 4px;background:#5B4FD0;border-radius:50%;padding:0;animation:fl 3.5s ease-in-out infinite;box-shadow:0 12px 24px -8px #5B4FD0aa}
+.slogo.spinning{animation:pu 1.2s ease-in-out infinite}
+.slogo svg{border-radius:50%}
+.stag{align-self:center;background:#2437C8;color:#fff;font-weight:800;font-size:13px;padding:4px 14px;border-radius:99px}
+.slab{font-weight:800;font-size:14px;color:#5A6190;text-align:left;margin-top:10px}
+.scard input{width:100%;padding:15px 16px;border-radius:16px;border:3px solid #E3D9BE;background:#fff;font:inherit;font-size:19px;font-weight:700;color:#1B2150;text-align:center}
+.scard input:focus{outline:none;border-color:#5B4FD0;box-shadow:0 0 0 5px #5B4FD033}
+.scard .qbig{margin-top:8px}
+.sfoot{text-align:center;padding:10px 16px calc(14px + env(safe-area-inset-bottom));font-size:13px;opacity:.8;color:#fff}.sfoot b{font-family:"Carter One",sans-serif;font-weight:400}
+.stext input.sans{width:100%;padding:18px 20px;border-radius:18px;border:0;font:inherit;font-size:clamp(20px,2.6vw,30px);font-weight:700;text-align:center;color:#1B2150;box-shadow:0 6px 0 rgba(0,0,0,.2)}
+.stext input.sans:focus{outline:4px solid #FFC83D}
+.smatch,.qz-ord{display:flex;flex-direction:column;gap:10px}
+.qz-mh{text-align:center;font-weight:700;opacity:.9}
+.smrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center}
+.smrow span{background:rgba(255,255,255,.16);padding:14px 16px;border-radius:14px;font-weight:700;font-size:clamp(17px,2vw,24px)}
+.smrow select{padding:14px;border-radius:14px;border:0;font:inherit;font-weight:700;font-size:clamp(16px,2vw,22px);background:#fff;color:#1B2150;box-shadow:0 4px 0 rgba(0,0,0,.2);width:100%}
+.sord{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.qzm{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.18);border-radius:16px;padding:14px 16px;font-weight:700;font-size:clamp(17px,2vw,26px);cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.18);transition:transform .2s,background .2s}
+.qzm b{flex:none;width:38px;height:38px;border-radius:11px;background:rgba(255,255,255,.28);display:grid;place-items:center;font-family:"Carter One",sans-serif;font-weight:400}
+.qzm.sel{background:#fff;color:#1B2150}.qzm.sel b{background:#5B4FD0;color:#fff}.qzm:active{transform:translateY(3px)}
+.gapb{display:inline-block;min-width:90px;border-bottom:4px solid #5B4FD0;margin:0 6px}
+.qtype{font-family:"Plus Jakarta Sans",sans-serif;font-size:13px;font-weight:800;color:#5B4FD0;margin-bottom:6px}
+.sconf{position:fixed;width:11px;height:15px;border-radius:3px;z-index:99;pointer-events:none;animation:sconf 1.5s ease-out forwards}
+@keyframes sconf{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(540deg)}}
+.sstars{display:flex;justify-content:center;gap:8px;margin-bottom:2px}
+.sstars i{width:62px;height:62px;display:block;opacity:.3;transform:scale(.6)}.sstars svg{width:100%;height:100%;fill:#D9D2BD;stroke:#B8AE8E;stroke-width:1;stroke-linejoin:round}
+.sstars i.on{opacity:1;animation:starIn .7s var(--spring,ease) both}.sstars i.on svg{fill:#FFC83D;stroke:#E0A100;filter:drop-shadow(0 6px 8px rgba(224,161,0,.5))}
+@keyframes starIn{from{transform:scale(0) rotate(-90deg)}to{transform:scale(1) rotate(0)}}
+.sscore{font-family:"Carter One",sans-serif;font-size:clamp(70px,22vw,120px);line-height:1;color:#2437C8}.sscore small{font-size:.38em;color:#5A6190}
+.srv{margin-top:10px;text-align:left;display:grid;gap:8px}.srv h3{font-size:22px;margin-bottom:2px}
+.srv div{display:flex;gap:10px;padding:11px 14px;border-radius:14px;font-weight:700;font-size:15px}.srv .ok{background:#E3F6EC;color:#14733F}.srv .no{background:#FDE8EA;color:#B3262F}
+.scenter.res{align-items:start}
+@media(max-width:560px){.smrow,.sord{grid-template-columns:1fr}.solo .qzg-top .prog{max-width:none;order:5;flex-basis:100%}.solo .qzo{min-height:72px;padding:14px 16px}}
+@media(prefers-reduced-motion:reduce){.sconf{display:none}.sstars i{opacity:1;transform:none}}
+.scard p{font-family:"Plus Jakarta Sans",sans-serif;font-size:16px;line-height:1.4;overflow-wrap:anywhere}
+.scard .sub{font-size:17px}
+.scard p,.scard h1,.scard h2{white-space:normal;max-width:100%;overflow-wrap:anywhere}
+.scenter.res .scard{min-width:0}
+.srv div{font-family:"Plus Jakarta Sans",sans-serif}
+.srv{min-width:0}.srv div{box-sizing:border-box;min-width:0;width:100%}.scard{box-sizing:border-box}
 </style></head><body>
 <div id="cqload" class="on" role="status" aria-live="polite" aria-label="Loading"><div class="lw"><i class="ring"></i><i class="ring r2"></i><div class="lo"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#5B4FD0"/><circle cx="20" cy="18" r="9" fill="#fff"/><circle class="pu" cx="21.5" cy="18.5" r="4.4" fill="#1B2150"/><circle cx="20" cy="17" r="1.5" fill="#fff"/><path d="M12 29q8 6 16 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></div><b>Class Quest</b><span class="bar"><i></i></span></div></div>
 <script>(function(){var el=document.getElementById('cqload'),n=0,t=null,shownAt=Date.now(),ready=false,hideT=null;
@@ -1086,6 +1147,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 (function () {
   const URL_ = 'https://jrluhlbmqvxrpzuzdgih.supabase.co', KEY_ = 'sb_publishable_xrQpAZcgN7QAnzbThmQpRg_tlKySYth';
   const sb = window.supabase.createClient(URL_, KEY_, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false }, realtime: { params: { eventsPerSecond: 20 } } });
+  window.__sb = sb;
   window.__SUPA = sb;
   let role = null; const subs = [], cache = {};
   const snap = (path, data) => ({ id: path.split('/').pop(), exists: data != null, data: () => data == null ? undefined : JSON.parse(JSON.stringify(data)), metadata: {} });
@@ -2929,8 +2991,10 @@ function renderQuiz() {
     h('h3', null, qz.title),
     h('div', { class: 'qz-act' },
       h('button', { class: 'btn pri', onclick: () => openQuizSetup(id) }, 'Play live'),
+      window.__sb ? h('button', { class: 'btn', onclick: () => openAssign(id) }, h('span', { html: icon('share') }), 'Send link') : null,
       h('button', { class: 'ib', title: 'Edit', 'aria-label': 'Edit', html: icon('pencil'), onclick: () => openQuizEditor(id) }),
       h('button', { class: 'ib', title: 'Delete', 'aria-label': 'Delete', html: icon('trash'), onclick: () => qDelete(id) })))));
+  if (window.__sb) { const box = h('div', { id: 'asgBox' }); m.append(box); loadAsg(box); }
 }
 
 
@@ -3448,6 +3512,52 @@ async function gClose(force) {
   if (S.view === 'quiz') renderQuiz();
 }
 
+
+/* ---- assigned quizzes: a link anyone can open, no login, marks come back here ---- */
+const asgLink = code => new URL('./#/q/' + code, location.href).href;
+const asgCode = () => { const a = 'abcdefghjkmnpqrstuvwxyz23456789'; let s = ''; const r = crypto.getRandomValues(new Uint8Array(8)); r.forEach(v => s += a[v % a.length]); return s; };
+async function copyText(t) { try { await navigator.clipboard.writeText(t); } catch (e) { const i = h('textarea', { style: { position: 'fixed', opacity: 0 } }, t); document.body.append(i); i.select(); try { document.execCommand('copy'); } catch (_) { } i.remove(); } toast('Link copied'); }
+function openAssign(id) {
+  const qz = S.quizzes[id], who = h('input', { type: 'text', placeholder: 'Student name, for example Abdullah (optional)', maxlength: 60, style: { width: '100%' } }), rev = h('input', { type: 'checkbox', checked: true });
+  const out = h('div'), body = h('div', null,
+    h('p', { style: { marginTop: 0 } }, 'Make a private link for “' + qz.title + '”. Anyone with the link can open the quiz and answer it, with no login. You see the marks here.'),
+    h('div', { class: 'fld' }, h('label', null, 'Who is it for?'), who),
+    h('label', { class: 'chk' }, rev, 'Show him the correct answers after he submits'), out);
+  const mo = modal('Send a quiz by link', body, { footer: close => [h('button', { class: 'btn', onclick: close }, 'Close'), h('button', { class: 'btn pri', id: 'mkLink', onclick: async e => {
+    const b = e.currentTarget; b.disabled = true; const code = asgCode();
+    const { error } = await window.__sb.from('asg').insert({ code, title: qz.title, student: who.value.trim(), quiz: { q: qz.q, secs: qz.secs || 0 }, reveal: rev.checked });
+    if (error) { toast('Could not create the link: ' + error.message); b.disabled = false; return; }
+    const link = asgLink(code), nm = who.value.trim();
+    const msg = (nm ? 'Hi ' + nm + ', ' : '') + 'please do this quiz: ' + qz.title + '\n' + link;
+    out.innerHTML = ''; out.append(h('div', { class: 'card', style: { marginTop: '14px' } }, h('b', null, 'Your link'), h('div', { style: { wordBreak: 'break-all', margin: '8px 0', fontWeight: 700, color: 'var(--brand)' } }, link),
+      h('div', { class: 'row' }, h('button', { class: 'btn pri', onclick: () => copyText(link) }, 'Copy link'), h('a', { class: 'btn', style: { textDecoration: 'none' }, target: '_blank', rel: 'noopener', href: 'https://wa.me/?text=' + encodeURIComponent(msg) }, 'Send on WhatsApp'))));
+    b.remove(); if (S.view === 'quiz') { const bx = $('#asgBox'); if (bx) loadAsg(bx); }
+  } }, 'Create link')] });
+}
+async function loadAsg(box) {
+  box.innerHTML = ''; box.append(h('h2', { class: 'qz-h2' }, 'Sent by link'), h('div', { class: 'hint' }, 'Loading…'));
+  const [a, r] = await Promise.all([window.__sb.from('asg').select('code,title,student,closed,reveal,created_at').order('created_at', { ascending: false }), window.__sb.from('asg_res').select('id,code,name,score,total,created_at').order('created_at', { ascending: false })]);
+  box.innerHTML = ''; box.append(h('div', { class: 'row', style: { justifyContent: 'space-between' } }, h('h2', { class: 'qz-h2' }, 'Sent by link'), h('button', { class: 'btn sm', onclick: () => loadAsg(box) }, 'Refresh')));
+  if (a.error || r.error) { box.append(h('div', { class: 'card' }, 'Could not load: ' + (a.error || r.error).message)); return; }
+  if (!a.data.length) { box.append(h('div', { class: 'card' }, h('p', { style: { margin: 0 } }, 'Nothing sent yet. Press “Send link” on a quiz to give it to a student. Results appear here.'))); return; }
+  a.data.forEach(x => {
+    const rs = r.data.filter(v => v.code === x.code), link = asgLink(x.code);
+    const det = h('div', { class: 'hide', style: { marginTop: '12px' } });
+    rs.length ? rs.forEach(v => det.append(h('div', { class: 'li', style: { cursor: 'pointer' }, onclick: () => openAsgDetail(v) }, h('b', { class: 'grow' }, v.name), h('span', { class: 'pill ' + (v.score / v.total >= .5 ? 'ok' : 'warn') }, v.score + ' / ' + v.total), h('span', { class: 'hint' }, new Date(v.created_at).toLocaleString([], { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }))))) : det.append(h('div', { class: 'hint' }, 'No answers yet.'));
+    box.append(h('div', { class: 'card' }, h('div', { class: 'row', style: { justifyContent: 'space-between' } }, h('div', null, h('h3', { style: { fontSize: '20px' } }, x.title), h('div', { class: 'hint' }, (x.student ? 'For ' + x.student + ' · ' : '') + rs.length + ' submitted' + (x.closed ? ' · closed' : ''))),
+      h('div', { class: 'row' }, rs.length ? h('span', { class: 'pill ok' }, 'Best ' + Math.max(...rs.map(v => v.score)) + ' / ' + rs[0].total) : null,
+        h('button', { class: 'btn sm', onclick: () => det.classList.toggle('hide') }, 'Results'),
+        h('button', { class: 'btn sm', onclick: () => copyText(link) }, 'Copy link'),
+        h('button', { class: 'btn sm', onclick: async () => { await window.__sb.from('asg').update({ closed: !x.closed }).eq('code', x.code); loadAsg(box); } }, x.closed ? 'Open again' : 'Close'),
+        h('button', { class: 'btn sm bad', onclick: async () => { if (await ask('Delete this link?', 'The link stops working and its results are deleted.', 'Delete', true)) { await window.__sb.from('asg').delete().eq('code', x.code); loadAsg(box); } } }, 'Delete'))), det));
+  });
+}
+async function openAsgDetail(v) {
+  const { data } = await window.__sb.from('asg_res').select('detail').eq('id', v.id).single();
+  const lst = h('div', { style: { display: 'grid', gap: '8px' } }, ...((data && data.detail) || []).map((d, i) => h('div', { class: 'card', style: { margin: 0, padding: '12px 14px', background: d.ok ? 'var(--good2)' : 'var(--bad2)' } }, h('b', null, (i + 1) + '. ' + d.t), h('div', null, 'Answer: ' + (Array.isArray(d.given) ? d.given.join(', ') : d.given || '(blank)')), d.ok ? null : h('div', { class: 'hint' }, 'Correct: ' + (Array.isArray(d.correct) ? d.correct.join(', ') : d.correct)))));
+  modal(v.name + ' · ' + v.score + ' / ' + v.total, lst, { size: 'mid' });
+}
+
 /* ================= parent portal ================= */
 let parWk = null;
 function parentGate(msg) {
@@ -3499,6 +3609,119 @@ function renderParent() {
   main.append(wrap);
 }
 
+/* ===== Assigned quiz: a student opens the link, no login, same game experience as in class ===== */
+const SOLO_OWNER = 'Mr. Amir Helal';
+async function soloBoot(code) {
+  document.body.classList.add('qz-on', 'solo-on');
+  ['#top', '#bar', '#main'].forEach(s => { const e = $(s); if (e) e.innerHTML = ''; });
+  const root = h('div', { class: 'qzg solo' }); document.body.append(root);
+  const LOGO = '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#fff"/><circle cx="20" cy="18" r="9" fill="#5B4FD0"/><circle cx="21.5" cy="18.5" r="4.4" fill="#fff"/><circle cx="20" cy="17" r="1.5" fill="#5B4FD0"/><path d="M12 29q8 6 16 0" stroke="#5B4FD0" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>';
+  const brand = () => h('div', { class: 'sbrand' }, h('span', { class: 'sl', html: LOGO }), h('b', null, 'Class Quest'));
+  const foot = () => h('div', { class: 'sfoot' }, h('b', null, 'Class Quest'), ' · Owner: ' + SOLO_OWNER);
+  const rpc = async (fn, a) => { const { data, error } = await window.__sb.rpc(fn, a); if (error) throw error; return data; };
+  const screen = (...kids) => { root.innerHTML = ''; root.classList.remove('done'); root.append(...kids); root.scrollTop = 0; if (window.CQL) window.CQL.ready(); };
+  const msg = (t, p) => screen(h('div', { class: 'qzg-top' }, brand()), h('div', { class: 'scenter' }, h('div', { class: 'scard' }, h('div', { class: 'slogo', html: LOGO }), h('h1', null, t), h('p', null, p))), foot());
+  let A;
+  try { A = await rpc('asg_get', { p_code: code }); } catch (e) { return msg('No connection', 'Check your internet and reload this page.'); }
+  if (!A || A.error === 'notfound') return msg('Quiz not found', 'This link is not right. Ask your teacher for a new one.');
+  if (A.error === 'closed') return msg('This quiz is closed', 'Your teacher has closed it. Ask them if you still need to take it.');
+  document.title = A.title + ' · Class Quest';
+  const Q = A.q, secs = A.secs || 0, reveal = !!A.reveal;
+  const st = { i: 0, ans: [], streak: 0, ok: 0, name: '', timer: null };
+  const typeLabel = ty => ({ mc: 'Multiple choice', tf: 'True or false', gap: 'Fill in the gap', match: 'Matching', order: 'Put in order', open: 'Quick question' }[ty] || 'Question');
+
+  function start() {
+    const inp = h('input', { type: 'text', maxlength: 60, placeholder: 'Type your name', autocomplete: 'name', value: A.student || '', 'aria-label': 'Your name' });
+    const go = h('button', { class: 'qbig go', onclick: () => { st.name = inp.value.trim(); if (!st.name) return; SND.unlock(); SND.tap(); st.i = 0; st.ans = []; st.streak = 0; st.ok = 0; ask(); } }, 'Start the quiz');
+    const chk = () => { go.disabled = !inp.value.trim(); }; inp.oninput = chk; chk(); inp.onkeydown = e => { if (e.key === 'Enter') go.click(); };
+    screen(h('div', { class: 'qzg-top' }, brand(), h('div', { class: 'sp' }), h('button', { class: 'qb', html: icon(SND.muted ? 'mute' : 'sound'), 'aria-label': 'Sound', onclick: e => { SND.muted = !SND.muted; e.currentTarget.innerHTML = icon(SND.muted ? 'mute' : 'sound'); } })),
+      h('div', { class: 'scenter' }, h('div', { class: 'scard pop' }, h('div', { class: 'slogo', html: LOGO }), h('div', { class: 'stag' }, 'Quiz'), h('h1', null, A.title),
+        h('p', null, Q.length + ' question' + (Q.length > 1 ? 's' : '') + (secs ? ' · ' + secs + ' seconds each' : '') + (A.student ? ' · for ' + A.student : '')),
+        h('label', { class: 'slab' }, 'Your name'), inp, go)), foot());
+    setTimeout(() => { try { inp.focus({ preventScroll: true }); } catch (e) { } }, 300);
+  }
+
+  function ask() {
+    clearInterval(st.timer);
+    const i = st.i, q = Q[i], ty = q.type || 'mc', tiles = !!q.o, last = i === Q.length - 1;
+    let locked = false, cur = null, tileEls = [], ansBox = null;
+    const ring = h('div', { class: 'ring' + (secs ? '' : ' hide') }, h('span', { class: 'rsv', html: '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" class="bg"/><circle cx="50" cy="50" r="44" class="fg" pathLength="100"/></svg>' }), h('b', null, secs));
+    const fb = h('div', { class: 'qz-fb hide' }), why = h('div', { class: 'why hide' }, ''), ctl = h('div', { class: 'qzg-ctl' });
+    const lockBtn = h('button', { class: 'qbig', disabled: true, onclick: () => lock() }, 'Lock in answer');
+    let body, qt = [q.t];
+    if (ty === 'gap' && /_{3,}/.test(q.t)) { const parts = q.t.split(/_{3,}/); qt = []; parts.forEach((p, k) => { qt.push(p); if (k < parts.length - 1) qt.push(h('span', { class: 'gapb' }, '')); }); }
+    if (tiles) {
+      tileEls = q.o.map((t, k) => h('div', { class: 'qzo tap', role: 'button', tabindex: 0, style: { background: QCOL[k % 4], animationDelay: k * 70 + 'ms' }, onclick: () => { if (!locked) { cur = t; SND.tap(); lock(); } }, onkeydown: e => { if ((e.key === 'Enter' || e.key === ' ') && !locked) { e.preventDefault(); cur = t; lock(); } } }, h('b', null, 'ABCD'[k]), h('span', null, t)));
+      body = h('div', { class: 'qzo-grid n' + q.o.length }, tileEls);
+    } else if (ty === 'match') {
+      cur = q.left.map(() => ''); const sels = q.left.map((l, k) => { const s = h('select', { 'aria-label': l, onchange: e => { cur[k] = e.target.value; lockBtn.disabled = cur.some(v => !v); SND.tap(); } }, h('option', { value: '' }, 'Choose…'), q.right.map(r => h('option', { value: r }, r))); return h('div', { class: 'smrow' }, h('span', null, l), s); });
+      body = h('div', { class: 'smatch' }, h('div', { class: 'qz-mh' }, 'Pick the match for each one'), sels);
+    } else if (ty === 'order') {
+      cur = []; const row = h('div', { class: 'sord' }), paint = () => { row.innerHTML = ''; q.items.forEach((t, k) => { const pos = cur.indexOf(t); row.append(h('div', { class: 'qzm tap' + (pos >= 0 ? ' sel' : ''), onclick: () => { if (locked) return; if (pos >= 0) cur.splice(pos, 1); else cur.push(t); SND.tap(); paint(); lockBtn.disabled = cur.length !== q.items.length; } }, h('b', null, pos >= 0 ? pos + 1 : 'ABCDEFG'[k]), h('span', null, t))); }); };
+      paint(); body = h('div', { class: 'qz-ord' }, h('div', { class: 'qz-mh' }, 'Tap the items in the right order: 1st, 2nd, 3rd…'), row);
+    } else {
+      const inp = h('input', { type: 'text', class: 'sans', placeholder: 'Type your answer', autocomplete: 'off', autocapitalize: 'off', 'aria-label': 'Your answer', oninput: e => { cur = e.target.value; lockBtn.disabled = !cur.trim(); }, onkeydown: e => { if (e.key === 'Enter' && !lockBtn.disabled) lock(); } });
+      body = h('div', { class: 'stext' }, inp); setTimeout(() => { try { inp.focus({ preventScroll: true }); } catch (e) { } }, 350);
+    }
+    const sound = h('button', { class: 'qb', html: icon(SND.muted ? 'mute' : 'sound'), 'aria-label': 'Sound', onclick: e => { SND.muted = !SND.muted; e.currentTarget.innerHTML = icon(SND.muted ? 'mute' : 'sound'); } });
+    const top = h('div', { class: 'qzg-top' }, brand(), h('span', { class: 'cnt' }, (i + 1) + ' / ' + Q.length), h('div', { class: 'prog' }, h('i', { style: { width: (i / Q.length * 100) + '%' } })), reveal ? h('span', { class: 'cnt' }, 'Score ' + st.ok) : null, h('div', { class: 'sp' }), sound);
+    const qbox = h('div', { class: 'qzg-q' }, h('div', { class: 'qtype' }, typeLabel(ty)), h('div', null, qt), why);
+    const main = h('div', { class: 'qzg-main' }, qbox, ring, body, fb, ctl);
+    if (!tiles) ctl.append(lockBtn);
+    screen(top, h('div', { class: 'qzg-body' }, main), foot());
+    // timer, same ring as in class
+    const fg = ring.querySelector('.fg'), num = ring.querySelector('b'); let shown = -1;
+    if (secs) {
+      const dl = Date.now() + secs * 1000;
+      st.timer = setInterval(() => {
+        if (locked) return; const left = Math.max(0, (dl - Date.now()) / 1000), n = Math.ceil(left);
+        if (n !== shown) { shown = n; num.textContent = n; if (n <= 5 && n > 0) SND.tick(); }
+        fg.style.strokeDashoffset = 100 - left / secs * 100; ring.classList.toggle('low', left <= 5);
+        if (left <= 0) { SND.buzz(); lock(true); }
+      }, 150);
+    }
+    async function lock(timeUp) {
+      if (locked) return; locked = true; clearInterval(st.timer); ring.classList.remove('low');
+      const given = timeUp && !(Array.isArray(cur) ? cur.every(v => v) : cur) ? null : cur;
+      st.ans[i] = given; root.classList.add('locked'); tileEls.forEach(t => t.classList.add('lk')); lockBtn.disabled = true;
+      let r = null;
+      if (reveal) { fb.className = 'qz-fb'; fb.textContent = 'Checking…'; try { r = await rpc('asg_check', { p_code: code, p_i: i, p_ans: given }); } catch (e) { r = null; } }
+      if (r && !r.error) {
+        root.classList.add('rev'); const ok = !!r.ok, cor = r.correct;
+        if (ok) { st.ok++; st.streak++; SND.plus(); } else { st.streak = 0; if (timeUp) SND.buzz(); else SND.minus(); }
+        if (tiles) tileEls.forEach((t, k) => { const isC = q.o[k] === cor; t.classList.add(isC ? 'ok' : 'dim'); if (!ok && q.o[k] === given) t.classList.add('wrong'); });
+        else { const txt = Array.isArray(cor) ? cor.join(', ') : cor; if (!ok) body.append(h('div', { class: 'qz-ans' }, h('small', null, 'Answer'), h('b', null, txt))); }
+        fb.className = 'qz-fb ' + (ok ? 'good' : 'bad');
+        fb.textContent = timeUp && !given ? 'Time’s up!' : ok ? (st.streak >= 3 ? `Correct! ${st.streak} in a row!` : 'Correct! Well done!') : 'Not quite. Good try!';
+        if (r.why) { why.textContent = r.why; why.classList.remove('hide'); }
+        if (ok) burst(root);
+      } else { fb.className = 'qz-fb' + (reveal ? ' bad' : ' good'); fb.textContent = timeUp && !given ? 'Time’s up!' : 'Answer locked in!'; if (!reveal) SND.reveal(); }
+      ctl.innerHTML = ''; ctl.append(h('div', { class: 'sp' }), h('button', { class: 'qbig go', onclick: () => { SND.tap(); if (last) finish(); else { st.i++; ask(); } } }, last ? 'See my result' : 'Next question'));
+    }
+  }
+
+  async function finish() {
+    clearInterval(st.timer);
+    screen(h('div', { class: 'qzg-top' }, brand()), h('div', { class: 'scenter' }, h('div', { class: 'scard' }, h('div', { class: 'slogo spinning', html: LOGO }), h('h2', null, 'Sending your answers…'))), foot());
+    let r; try { r = await rpc('asg_submit', { p_code: code, p_name: st.name, p_ans: st.ans }); } catch (e) { r = null; }
+    if (!r) { screen(h('div', { class: 'qzg-top' }, brand()), h('div', { class: 'scenter' }, h('div', { class: 'scard' }, h('div', { class: 'slogo', html: LOGO }), h('h2', null, 'Could not send'), h('p', null, 'Check your internet. Your answers are still here.'), h('button', { class: 'qbig go', onclick: finish }, 'Try again'))), foot()); return; }
+    if (r.error) return msg('Could not send', r.error === 'closed' ? 'This quiz was closed by your teacher.' : 'Please check your name and try again.');
+    const pct = r.score / r.total, stars = pct >= .9 ? 3 : pct >= .6 ? 2 : pct > 0 ? 1 : 0, big = pct === 1 ? 'Perfect score!' : pct >= .8 ? 'Excellent work!' : pct >= .5 ? 'Good job!' : 'Keep practising!';
+    const num = h('span', { class: 'sn' }, '0');
+    const rv = r.review ? h('div', { class: 'srv' }, h('h3', null, 'Your answers'), r.review.map((x, k) => h('div', { class: x.ok ? 'ok' : 'no' }, h('b', null, (k + 1) + '.'), x.ok ? 'Correct' : 'Not quite. Answer: ' + (Array.isArray(x.correct) ? x.correct.join(', ') : x.correct)))) : null;
+    screen(h('div', { class: 'qzg-top' }, brand()), h('div', { class: 'scenter res' }, h('div', { class: 'scard pop' }, h('div', { class: 'sstars' }, [0, 1, 2].map(k => h('i', { class: k < stars ? 'on' : '', style: { animationDelay: .5 + k * .25 + 's' }, html: '<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg>' }))),
+      h('h1', null, big), h('div', { class: 'sscore' }, num, h('small', null, ' / ' + r.total)), h('p', null, st.name + ', your teacher can see your result.'), rv)), foot());
+    root.classList.add('done'); SND.level(); burst(root, 70);
+    let n = 0; const step = () => { n = Math.min(r.score, n + Math.max(1, Math.ceil(r.score / 25))); num.textContent = n; if (n < r.score) setTimeout(step, 45); }; if (r.score) setTimeout(step, 400); else num.textContent = 0;
+  }
+  start();
+}
+function burst(root, n = 26) {
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const c = ['#FFC83D', '#fff', '#7DF9FF', '#FF8AD8', '#9BD832'];
+  for (let k = 0; k < n; k++) { const e = document.createElement('i'); e.className = 'sconf'; e.style.cssText = `left:${10 + Math.random() * 80}vw;top:${20 + Math.random() * 20}vh;background:${c[k % 5]};--x:${(Math.random() - .5) * 280}px;--y:${80 + Math.random() * 260}px;animation-delay:${Math.random() * .25}s`; root.append(e); setTimeout(() => e.remove(), 1800); }
+}
+
 /* ================= startup ================= */
 function updateMeta() {
   const m = $('.hero .meta'); if (!m) return; const ids = classStudents(S.cls); const present = ids.filter(i => ['p', 'l'].includes(attOf(i))).length;
@@ -3536,6 +3759,7 @@ document.addEventListener('pointerup', e => {
   _lastTap = window._lastTapT = Date.now(); try { cardTap(d.sid); } catch (err) { toast('Problem: ' + (err && err.message || err)); }
 }, true);
 async function boot() {
+  { const sm = /^#\/q\/([A-Za-z0-9]+)/.exec(location.hash); if (sm && window.__sb) return soloBoot(sm[1]); }
   S.date = nearestSchoolDay(today(), isSchoolDay(today()) ? -1 : 1);
   let user = null, db = null;
   try { const c = window.claude; if (c && c.use) { user = await c.use('user'); db = await c.use('db'); } } catch (e) { }
