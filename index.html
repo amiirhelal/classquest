@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Class Quest</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1e2a99"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Class Quest"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Carter+One&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Carter+One&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>:root{--card:#fff;--bg2:#E6EBFA;--bgimg:none;--hdr:#fff;--onbrand:#fff;--toast:#1B2150;--ink:#1B2150;--ink2:#5A6190;--ink3:#8A90B5;--bg:#EEF2FA;--card:#fff;--line:#DDE4F3;--brand:#5B4FD0;--brand2:#EDEBFC;--good:#1F9D55;--good2:#E3F6EC;--bad:#EF5668;--bad2:#FDE8EB;--gold:#FFC83D;--r:20px;--sh:0 1px 2px rgba(27,33,80,.06),0 8px 24px rgba(27,33,80,.07)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg) var(--bgimg);background-attachment:fixed;color:var(--ink);font-family:Candara,"Nunito","Segoe UI",system-ui,sans-serif;font-size:16px;line-height:1.4}
+html,body{margin:0;background:var(--bg) var(--bgimg);background-attachment:fixed;color:var(--ink);font-family:"Plus Jakarta Sans",Candara,"Segoe UI",system-ui,sans-serif;font-size:16px;line-height:1.4}
 h1,h2,h3,.cf{font-family:"Carter One",Candara,"Nunito",sans-serif;font-weight:400;letter-spacing:.2px;margin:0}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.stu:focus-visible{outline:3px solid #9A90F2;outline-offset:2px}
@@ -498,7 +498,7 @@ input,select,textarea{transition:box-shadow .2s var(--ease),border-color .2s}
 @keyframes pop2{from{opacity:0;transform:translateY(20px) scale(.94)}}
 #bar.enter>*{animation:rise2 .55s var(--ease) both}
 /* login */
-.cq-login{position:fixed;inset:0;z-index:999;display:grid;place-items:center;padding:20px;background:linear-gradient(160deg,#120d5e,#2437C8 60%,#2F6BEA);overflow:hidden;font-family:Candara,"Nunito",system-ui,sans-serif}
+.cq-login{position:fixed;inset:0;z-index:999;display:grid;place-items:center;padding:20px;background:linear-gradient(160deg,#120d5e,#2437C8 60%,#2F6BEA);overflow:hidden;font-family:"Plus Jakarta Sans",Candara,system-ui,sans-serif}
 .cq-login .aur{position:absolute;inset:-20%;background:radial-gradient(40% 40% at 20% 25%,rgba(255,255,255,.22),transparent 70%),radial-gradient(35% 35% at 85% 80%,rgba(120,70,255,.5),transparent 70%);animation:drift1 18s ease-in-out infinite alternate}
 .cq-login .lg{position:relative;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-radius:28px;padding:34px 30px 26px;width:min(400px,100%);box-shadow:0 40px 90px -20px rgba(5,5,40,.6),0 0 0 1px rgba(255,255,255,.4) inset;animation:mdin2 .8s var(--spring) both}
 .cq-login .lgo{width:60px;height:60px;border-radius:18px;background:#EDEBFC;display:grid;place-items:center;margin-bottom:14px;animation:float 4s ease-in-out infinite}
@@ -631,6 +631,8 @@ html{background-image:radial-gradient(color-mix(in srgb,var(--ink) 9%,transparen
 .spin{width:54px;height:54px;border:0;border-radius:0;margin:14px auto;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18' fill='%235B4FD0'/%3E%3Ccircle cx='20' cy='18' r='9' fill='%23fff'/%3E%3Ccircle cx='21.5' cy='18.5' r='4.4' fill='%231B2150'/%3E%3Ccircle cx='20' cy='17' r='1.5' fill='%23fff'/%3E%3Cpath d='M12 29q8 6 16 0' stroke='%23fff' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;animation:lpulse 1.4s ease-in-out infinite}
 @media print{#cqload{display:none}}
 @media(prefers-reduced-motion:reduce){#cqload .lo,#cqload .ring,#cqload .pu{animation:none}#cqload .bar i{animation-duration:2.4s!important}}
+
+body{letter-spacing:-.005em}.hint,.sub,.meta,.pill,.btn,.chip,.tabs button,.seg button{font-family:inherit}
 </style></head><body>
 <div id="cqload" class="on" role="status" aria-live="polite" aria-label="Loading"><div class="lw"><i class="ring"></i><i class="ring r2"></i><div class="lo"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#5B4FD0"/><circle cx="20" cy="18" r="9" fill="#fff"/><circle class="pu" cx="21.5" cy="18.5" r="4.4" fill="#1B2150"/><circle cx="20" cy="17" r="1.5" fill="#fff"/><path d="M12 29q8 6 16 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></div><b>Class Quest</b><span class="bar"><i></i></span></div></div>
 <script>(function(){var el=document.getElementById('cqload'),n=0,t=null,shownAt=Date.now(),ready=false,hideT=null;
@@ -1676,7 +1678,7 @@ let draftT = null;
 function afterChange(keys) { recompute(); scheduleDraft(); scheduleAuto(); changeCb(keys); }
 const CLIENT = Math.random().toString(36).slice(2, 10);
 let autoT = null;
-function scheduleAuto() { if (!isAdmin() || LS.get('autosave') === false) return; clearTimeout(autoT); autoT = setTimeout(function go() { if (!S.dirty.size) return; if (S.saving) { autoT = setTimeout(go, 400); return; } saveAll(false, true); }, 350); }
+function scheduleAuto() { if (!isAdmin() || LS.get('autosave') === false) return; clearTimeout(autoT); autoT = setTimeout(function go() { if (!S.dirty.size && !S.pubAll && !(S.pubPend && S.pubPend.size)) return; if (S.saving) { autoT = setTimeout(go, 400); return; } saveAll(false); }, 1400); }
 function liveEmit(ev) { try { if (!DB || !isAdmin()) return; const p = DB.doc('live/ev').set(Object.assign({ id: uid(), t: Date.now(), by: CLIENT, cls: S.cls, date: S.date }, ev)); if (p && p.catch) p.catch(() => { }); } catch (e) { } }
 function scheduleDraft() { clearTimeout(draftT); draftT = setTimeout(writeDraft, 500); }
 function writeDraft() {
@@ -1733,7 +1735,7 @@ async function mergeRemote(keys) {
 async function saveAll(announce = true, quick = false) {
   if (!isAdmin() || S.saving || !DB) return;
   S.pubPend = S.pubPend || new Set();
-  if (!S.dirty.size && !S.pubAll && (quick || !S.pubPend.size)) { if (quick) return; toast('Everything is already saved'); return; }
+  if (!S.dirty.size && !S.pubAll && (quick || !S.pubPend.size)) { if (quick || !announce) return; toast('Everything is already saved'); return; }
   S.saving = true; changeCb(['saving']);
   const keys = [...S.dirty], failed = [];
   try {
@@ -1759,7 +1761,7 @@ async function saveAll(announce = true, quick = false) {
     S.removedCodes = [];
     if (merged.length) changeCb(merged);
     if (!failed.length) { S.pubAll = false; if (!S.dirty.size) LS.del('draft'); else scheduleAuto(); if (announce) toast('Saved. Parent pages are up to date.'); }
-    else { toast('Some changes could not be saved. Your work is kept; press Save again.'); writeDraft(); }
+    else { toast('Could not save just now. Your work is kept and will retry automatically.'); writeDraft(); setTimeout(scheduleAuto, 8000); }
   } finally { S.saving = false; changeCb(['saving']); }
 }
 
@@ -1909,7 +1911,7 @@ function openThemes() {
     });
   };
   draw();
-  modal('Choose a theme', h('div', null, h('p', { class: 'hint', style: { marginTop: 0 } }, 'The theme changes colours, background and sound style for you and for parents. Press Save to keep it.'), grid), { size: 'wide', footer: close => [h('button', { class: 'btn pri', onclick: close }, 'Done')] });
+  modal('Choose a theme', h('div', null, h('p', { class: 'hint', style: { marginTop: 0 } }, 'The theme changes colours, background and sound style for you and for parents. Keep it.'), grid), { size: 'wide', footer: close => [h('button', { class: 'btn pri', onclick: close }, 'Done')] });
 }
 const NAME_IDEAS = ['Class Quest', 'English Arena', 'Level Up Classroom', 'Word Warriors', 'Monster Academy', 'The Learning League', 'Boss Level English', 'Mission English', 'Respawn & Learn', 'Epic Classroom', 'Word Quest HQ', 'Skill Tree', 'Power-Up Class', 'The Hero Board', 'Class Legends', 'XP Classroom', 'Brain Gains', 'Squad Goals English', 'English Dojo', 'The Great Class Adventure', 'Achievement Unlocked', 'Learn & Level', 'Student Champions', 'Dream Team Class'];
 
@@ -1949,8 +1951,7 @@ function renderTop() {
       h('button', { class: 'ib', id: 'undoBtn', title: 'Undo (Ctrl+Z)', 'aria-label': 'Undo', html: icon('undo'), disabled: S.hp <= 0, onclick: () => { SND.undo(); undo(); } }),
       h('button', { class: 'ib', id: 'redoBtn', title: 'Redo (Ctrl+Y)', 'aria-label': 'Redo', html: icon('redo'), disabled: S.hp >= S.hist.length, onclick: () => { SND.undo(); redo(); } })));
     const n = S.dirty.size + (S.pubAll ? 1 : 0), pp = S.pubPend ? S.pubPend.size : 0;
-    top.append(h('button', { class: 'btn pri' + (n || pp ? ' dirty' : ''), id: 'saveBtn', disabled: S.saving, onclick: () => saveAll().then(() => SND.save()) },
-      h('span', { html: icon('save') }), S.saving ? 'Saving…' : n ? 'Save (' + n + ')' : pp ? 'Update parents' : 'Saved'));
+    if (S.saving) top.append(h('span', { class: 'pill', id: 'saveBtn' }, 'Saving…'));
   } else top.append(h('span', { class: 'pill' }, 'View only'));
 }
 function pickDate() {
@@ -2034,7 +2035,7 @@ function renderBoard() {
           h('span', { class: 'hint' }, sc && sc.type === 'check' ? 'One tap per student. Tap again to clear.' : 'One tap per student.'));
       }
       bar.append(r2);
-    } else bar.append(h('div', { class: 'hint' }, 'Tap a student to see the list of skills, then press + or − next to the one you want. Nothing is permanent until you press Save.'));
+    } else bar.append(h('div', { class: 'hint' }, 'Tap a student to see the list of skills, then press + or − next to the one you want. Everything saves automatically.'));
   } else bar.append(h('div', { class: 'hint' }, 'You are viewing this class. Tap a student to see their progress.'));
   if (!ids.length) { main.append(h('div', { class: 'empty' }, h('h2', null, 'No students in this class yet'), admin ? 'Go to Manage › Students to add them.' : '')); return; }
   const grid = h('div', { class: 'grid', id: 'grid' });
@@ -2283,7 +2284,7 @@ function addStudents(txt, cls) {
   renderManage(); toast(`Added ${names.length} student${names.length > 1 ? 's' : ''}`);
 }
 async function delStudent(id) {
-  const st = S.students[id]; if (!await ask('Delete ' + st.name + ' forever?', 'Their marks and parent page will be removed. This can be undone until you press Save.', 'Delete forever', true)) return;
+  const st = S.students[id]; if (!await ask('Delete ' + st.name + ' forever?', 'Their marks and parent page will be removed. You can undo it right away.', 'Delete forever', true)) return;
   const recKeys = Object.keys(S.recs).filter(k => S.recs[k].sid === id).map(k => 'rec:' + k);
   const code = st.code; tx('Delete student', ['stu:' + id, ...recKeys], () => { delete S.students[id]; recKeys.forEach(k => delete S.recs[k.slice(4)]); });
   if (code) S.removedCodes.push(code); renderManage();
@@ -2310,7 +2311,7 @@ function mgSkills(p) {
       h('div', { class: 'fld' }, h('label', null, 'Tip for parents (printed on the weekly report)'), h('textarea', { rows: 2, maxlength: 220, onchange: e => edit('Skill tip', x => { x.tip = e.target.value.trim(); }) }, c.tip || '')),
       !S.cfg.arPar ? null : h('div', { class: 'fld' }, h('label', null, 'Tip for parents in Arabic'), h('textarea', { rows: 2, maxlength: 260, dir: 'rtl', placeholder: 'النصيحة بالعربية', onchange: e => edit('Arabic tip', x => { x.tipAr = e.target.value.trim(); }) }, catTipAr(c) || '')),
       h('div', { class: 'row' }, h('label', { class: 'chk' }, h('input', { type: 'checkbox', checked: c.on !== false, onchange: e => { edit(e.target.checked ? 'Show skill' : 'Hide skill', x => { x.on = e.target.checked; }); renderManage(); } }), 'Show on board and reports'),
-        att ? null : h('button', { class: 'btn sm bad', onclick: async () => { if (await ask('Delete "' + c.name + '"?', 'Marks already recorded for it will no longer appear in reports. Tip: hide it instead to keep them. You can undo until you press Save.', 'Delete skill', true)) { cfgEdit('Delete skill', cf => { cf.cats.splice(i, 1); }); renderManage(); } } }, 'Delete'))));
+        att ? null : h('button', { class: 'btn sm bad', onclick: async () => { if (await ask('Delete "' + c.name + '"?', 'Marks already recorded for it will no longer appear in reports. Tip: hide it instead to keep them. You can undo it right away.', 'Delete skill', true)) { cfgEdit('Delete skill', cf => { cf.cats.splice(i, 1); }); renderManage(); } } }, 'Delete'))));
   });
 }
 function mgClasses(p) {
@@ -2333,18 +2334,18 @@ function parentFileHTML(pub) {
 async function getPubs() { const out = []; for (const s of Object.values(S.students)) { if (s.active === false || !s.code) continue; const sn = await DB.doc('pub/' + s.code).get(); if (sn.exists) out.push(sn.data()); } return out; }
 function mgParents(p) {
   p.append(h('h2', null, 'Parent files'), h('p', { class: 'sub' }, 'Each child gets a personal file (opens on any phone or computer, no sign-in) and a weekly PDF. Send them by WhatsApp or email. The file shows all the weeks you have shared.'));
-  p.append(h('div', { class: 'card', style: { marginBottom: '14px' } }, h('b', null, 'Every week:'), h('ol', { style: { margin: '6px 0 0 18px' } }, h('li', null, 'Reports: tick "Share this week with parents" for each class.'), h('li', null, 'Press Save.'), h('li', null, 'Here: download the parent files, then send each parent their child\'s file (or the PDF from Reports).'))));
+  p.append(h('div', { class: 'card', style: { marginBottom: '14px' } }, h('b', null, 'Every week:'), h('ol', { style: { margin: '6px 0 0 18px' } }, h('li', null, 'Reports: tick "Share this week with parents" for each class.'), h('li', null, 'Changes save automatically.'), h('li', null, 'Here: download the parent files, then send each parent their child\'s file (or the PDF from Reports).'))));
   p.append(h('div', { class: 'row', style: { marginBottom: '14px' } }, h('button', { class: 'btn pri', onclick: () => busy('Making parent files', async () => {
-    if (S.dirty.size) { toast('Press Save first so the files are up to date.'); return; }
-    const pubs = await getPubs(); if (!pubs.length) { toast('Nothing to share yet. Press Save first.'); return; }
+    if (S.dirty.size || S.saving) { await saveAll(false); }
+    const pubs = await getPubs(); if (!pubs.length) { toast('Nothing to share yet. Make a change and it saves automatically.'); return; }
     const z = new JSZip(); pubs.forEach(d => z.file(`${d.cls}_${safe(d.name)}_Progress.html`, parentFileHTML(d)));
     await saveFile('Parent_Files.zip', await z.generateAsync({ type: 'blob', compression: 'DEFLATE' }));
   }) }, h('span', { html: icon('dl') }), 'Download all parent files (ZIP)'),
-    h('button', { class: 'btn', onclick: () => { S.pubAll = true; scheduleDraft(); renderTop(); toast('Press Save to refresh every parent file'); } }, 'Refresh all on next Save')));
+    h('button', { class: 'btn', onclick: () => { S.pubAll = true; scheduleDraft(); scheduleAuto(); renderTop(); toast('Refreshing every parent file…'); } }, 'Refresh all parent files')));
   const lst = h('div', { class: 'lst' });
   Object.entries(S.students).filter(([, s]) => s.active !== false).sort((a, b) => a[1].cls.localeCompare(b[1].cls) || a[1].name.localeCompare(b[1].name)).forEach(([id, s]) => {
     lst.append(h('div', { class: 'li' }, h('span', { class: 'pill' }, s.cls), h('b', { class: 'grow' }, s.name),
-      h('button', { class: 'btn sm', onclick: () => busy('Making file', async () => { if (S.dirty.size) { toast('Press Save first.'); return; } const sn = s.code ? await DB.doc('pub/' + s.code).get() : null; if (!sn || !sn.exists) { toast('Press Save first to create it.'); return; } await saveFile(`${s.cls}_${safe(s.name)}_Progress.html`, new Blob([parentFileHTML(sn.data())], { type: 'text/html' })); }) }, 'Parent file')));
+      h('button', { class: 'btn sm', onclick: () => busy('Making file', async () => { if (S.dirty.size) await saveAll(false); const sn = s.code ? await DB.doc('pub/' + s.code).get() : null; if (!sn || !sn.exists) { toast('Not ready yet. Try again in a moment.'); return; } await saveFile(`${s.cls}_${safe(s.name)}_Progress.html`, new Blob([parentFileHTML(sn.data())], { type: 'text/html' })); }) }, 'Parent file')));
   });
   p.append(lst);
   p.append(h('div', { class: 'hint', style: { marginTop: '14px' } }, 'A week only shows to parents after you tick "Share this week with parents" in Reports.'));
@@ -2352,8 +2353,8 @@ function mgParents(p) {
 function mgBackup(p) {
   p.append(h('h2', null, 'Backup'), h('p', { class: 'sub' }, 'Your classes are stored in this browser, on this computer. If you clear the browser data or change computers, they would be lost, so keep a backup file somewhere safe (Google Drive, USB, email to yourself).'));
   const last = LS.get('lastBackup');
-  p.append(h('div', { class: 'row', style: { marginBottom: '10px' } }, h('button', { class: 'btn pri', onclick: () => {
-    if (S.dirty.size) { toast('Press Save first, then download the backup.'); return; }
+  p.append(h('div', { class: 'row', style: { marginBottom: '10px' } }, h('button', { class: 'btn pri', onclick: async () => {
+    if (S.dirty.size) await saveAll(false);
     const d = new Date(); saveFile(`ClassQuest_Backup_${iso(d)}.json`, new Blob([window.__LOCALDB.dump()], { type: 'application/json' })); LS.set('lastBackup', Date.now()); setTimeout(renderManage, 300);
   } }, h('span', { html: icon('dl') }), 'Download backup'), h('span', { class: 'hint' }, last ? 'Last backup: ' + new Date(last).toLocaleDateString() : 'No backup yet')));
   const fi = h('input', { type: 'file', accept: '.json,application/json', style: { display: 'none' }, onchange: async e => {
@@ -2364,7 +2365,7 @@ function mgBackup(p) {
   p.append(h('div', { class: 'row' }, h('button', { class: 'btn', onclick: () => fi.click() }, 'Restore from backup'), fi));
 }
 function mgSettings(p) {
-  const c = S.cfg; p.append(h('h2', null, 'Settings'), h('p', { class: 'sub' }, 'These appear on the reports. Nothing is saved until you press Save.'));
+  const c = S.cfg; p.append(h('h2', null, 'Settings'), h('p', { class: 'sub' }, 'These appear on the reports. Changes save automatically.'));
   const fld = (lab, key, ph) => h('div', { class: 'fld' }, h('label', null, lab), h('input', { value: c[key] || '', placeholder: ph || '', onchange: e => { cfgEdit('Edit ' + lab, cf => { cf[key] = e.target.value.trim(); }); } }));
   const nameInp = h('input', { value: c.appName || 'Class Quest', maxlength: 40, onchange: e => { cfgEdit('App name', cf => { cf.appName = e.target.value.trim() || 'Class Quest'; }); renderTop(); } });
   p.append(h('div', { class: 'fld' }, h('label', null, 'App name'), nameInp, h('div', { class: 'nmch' }, ...NAME_IDEAS.map(n => h('button', { onclick: () => { nameInp.value = n; cfgEdit('App name', cf => { cf.appName = n; }); renderTop(); } }, n)))), h('div', { class: 'row', style: { marginBottom: '14px' } }, h('button', { class: 'btn', onclick: openThemes }, h('span', { html: icon('dice') }), 'Choose a theme')));
@@ -3281,9 +3282,9 @@ function afterLoad() {
     if (d && d.docs) {
       let n = 0; Object.entries(d.docs).forEach(([k, v]) => { if (JSON.stringify(getDoc(k)) !== JSON.stringify(v ?? null)) { setDoc(k, v); S.dirty.add(k); n++; } });
       (d.removedCodes || []).forEach(c => S.removedCodes.push(c));
-      if (n) { recompute(); setTimeout(() => toast(`Welcome back. ${n} unsaved change${n > 1 ? 's' : ''} from ${new Date(d.ts).toLocaleString([], { weekday: 'short', hour: '2-digit', minute: '2-digit' })} restored. Press Save to keep them.`), 400); } else LS.del('draft');
+      if (n) { recompute(); scheduleAuto(); setTimeout(() => toast(`Welcome back. ${n} unsaved change${n > 1 ? 's' : ''} from ${new Date(d.ts).toLocaleString([], { weekday: 'short', hour: '2-digit', minute: '2-digit' })} restored and are saving now.`), 400); } else LS.del('draft');
     }
-    if (!S.cfg.pubV) { S.pubAll = true; setTimeout(() => toast('Press Save once to prepare the parent files.'), 900); }
+    if (!S.cfg.pubV) { S.pubAll = true; scheduleAuto(); }
     recompute();
     const lb = LS.get('lastBackup'); if (window.__LOCALDB && (!lb || Date.now() - lb > 7 * 864e5)) setTimeout(() => toast('Tip: download a backup (Manage › Backup) so your classes are safe.'), 3500);
   }
