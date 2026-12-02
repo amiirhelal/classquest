@@ -694,6 +694,7 @@ body{letter-spacing:-.005em}.hint,.sub,.meta,.pill,.btn,.chip,.tabs button,.seg 
 .scenter.res .scard{min-width:0}
 .srv div{font-family:"Plus Jakarta Sans",sans-serif}
 .srv{min-width:0}.srv div{box-sizing:border-box;min-width:0;width:100%}.scard{box-sizing:border-box}
+@media(max-width:560px){.solo .qzg-top{flex-wrap:nowrap;gap:8px}.solo .qzg-top .prog{display:none}.solo .sbrand b{font-size:18px}.solo .qzg-top .cnt{white-space:nowrap}}
 </style></head><body>
 <div id="cqload" class="on" role="status" aria-live="polite" aria-label="Loading"><div class="lw"><i class="ring"></i><i class="ring r2"></i><div class="lo"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#5B4FD0"/><circle cx="20" cy="18" r="9" fill="#fff"/><circle class="pu" cx="21.5" cy="18.5" r="4.4" fill="#1B2150"/><circle cx="20" cy="17" r="1.5" fill="#fff"/><path d="M12 29q8 6 16 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></div><b>Class Quest</b><span class="bar"><i></i></span></div></div>
 <script>(function(){var el=document.getElementById('cqload'),n=0,t=null,shownAt=Date.now(),ready=false,hideT=null;
@@ -2263,7 +2264,7 @@ const classStudents = cls => Object.entries(S.students).filter(([, s]) => s.cls 
 function activeClasses() { return (S.cfg.classes || []).filter(c => !c.archived); }
 function ensureClass() { const cl = activeClasses(); if (!cl.find(c => c.id === S.cls)) S.cls = cl[0] ? cl[0].id : null; }
 
-function renderTop() {
+function renderTop() { if (window.__solo) return;
   const top = $('#top'); top.innerHTML = '';
   const logo = `<svg class="logo" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#5B4FD0"/><circle cx="20" cy="18" r="9" fill="#fff"/><circle cx="21.5" cy="18.5" r="4.4" fill="#1B2150"/><circle cx="20" cy="17" r="1.5" fill="#fff"/><path d="M12 29q8 6 16 0" stroke="#FFC83D" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
   top.append(h('div', { class: 'brand', html: logo + '<span>' + esc(S.cfg.appName || 'Class Quest') + '</span>' }));
@@ -2341,7 +2342,7 @@ function fx(sid, eff, cat, lvlUp, lvl) {
 }
 
 /* ---- main board ---- */
-function renderAll() { ensureClass(); renderTop(); if (S.role === 'parent') return renderParent(); const v = S.view; if (v === 'board') renderBoard(); else if (v === 'quiz' && isAdmin()) renderQuiz(); else if (v === 'reports') renderReports(); else if (v === 'manage' && isAdmin()) renderManage(); else { S.view = 'board'; renderBoard(); } }
+function renderAll() { if (window.__solo) return; ensureClass(); renderTop(); if (S.role === 'parent') return renderParent(); const v = S.view; if (v === 'board') renderBoard(); else if (v === 'quiz' && isAdmin()) renderQuiz(); else if (v === 'reports') renderReports(); else if (v === 'manage' && isAdmin()) renderManage(); else { S.view = 'board'; renderBoard(); } }
 function renderBoard() {
   const bar = $('#bar'), main = $('#main'); bar.innerHTML = ''; main.innerHTML = '';
   const ids = classStudents(S.cls), wk = weekStart(S.date), admin = isAdmin();
@@ -3611,7 +3612,7 @@ function renderParent() {
 
 /* ===== Assigned quiz: a student opens the link, no login, same game experience as in class ===== */
 const SOLO_OWNER = 'Mr. Amir Helal';
-async function soloBoot(code) {
+async function soloBoot(code) { window.__solo = true;
   document.body.classList.add('qz-on', 'solo-on');
   ['#top', '#bar', '#main'].forEach(s => { const e = $(s); if (e) e.innerHTML = ''; });
   const root = h('div', { class: 'qzg solo' }); document.body.append(root);
