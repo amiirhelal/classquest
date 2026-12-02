@@ -1280,6 +1280,283 @@ set1.forEach(a => { const p = A1[a.name]; const anc = { top: p[0], eye: p[1], mo
 return { map: out, list };
 })();
 
+/* ===== Extra character pack: ~160 original cartoon characters, parametric SVG ===== */
+(() => {
+const mix=(a,b,t)=>{const p=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));const x=p(a),y=p(b);return '#'+x.map((v,i)=>Math.round(v+(y[i]-v)*t).toString(16).padStart(2,'0')).join('')};
+const lt=(c,t)=>mix(c,'#ffffff',t),dk=(c,t)=>mix(c,'#000000',t);
+let gid=0;
+const G=c=>{const id='x'+(gid++);return [`<radialGradient id="${id}" cx=".36" cy=".28" r=".9"><stop offset="0" stop-color="${lt(c,.42)}"/><stop offset=".55" stop-color="${c}"/><stop offset="1" stop-color="${dk(c,.22)}"/></radialGradient>`,`url(#${id})`]};
+const INK='#1d1a3a';
+const PAL={ember:['#F25C2A','#FFC83D'],ocean:['#1E9BD7','#7DF9FF'],leaf:['#4CB944','#C6F068'],grape:['#8E5BE8','#F6D743'],rose:['#F2578C','#FFE0F0'],sun:['#FFC21A','#FF6A3D'],mint:['#2EC4A6','#FFFFFF'],coal:['#454B66','#FF4D6D'],snow:['#DDEBFA','#5AA9E6'],cherry:['#E0334A','#FFD1D9'],sky:['#4F8DF7','#FFD84D'],lime:['#9BD832','#2B3A67'],plum:['#7A3E9D','#FF9AD5'],sand:['#E3B26B','#8B5E34'],teal:['#12968E','#FFDD55'],steel:['#8CA0B8','#31E3FF'],gold:['#E8B923','#7A4A00'],night:['#2C2F6B','#7DF0FF'],coral:['#FF7F6B','#FFF1B0'],jade:['#2FA877','#F7E27A'],lava:['#B8322A','#FFB02E'],ice:['#9FE0F5','#FFFFFF'],storm:['#5E6BA8','#FFE14D'],bubble:['#FF8AD8','#7DE3FF'],moss:['#6B8E3A','#E7D27C'],rust:['#C26A3A','#F5E6C8'],pearl:['#F2EFEA','#E07AA0'],ink:['#2A2B45','#FF7A1A'],neon:['#25E8B0','#FF3DCB'],royal:['#4A3FD0','#FFD23F'],sunset:['#FF8A4C','#8B4DE0'],cocoa:['#8A5A3C','#F3D9B1'],lemon:['#F7E04B','#3FA4E8'],magenta:['#D1308F','#7AF0E0'],olive:['#7C8B3A','#F6E7A8'],cobalt:['#2A5BD7','#FF8A3D'],hippo:['#8C8FB8','#F4C9D6'],red:['#E23B3B','#FFE066'],blue:['#2F6BEA','#FFFFFF'],green:['#2DB35C','#FFFFFF'],yellow:['#FFD21F','#E23B3B'],pink:['#FF7EB6','#FFFFFF'],white:['#F4F6FB','#2F6BEA'],black:['#2B2D42','#FFD21F']};
+const BODY={
+ bl:{d:'M38 122a62 68 0 1 0 124 0a62 68 0 1 0-124 0Z',top:54,eye:104,mouth:126,hw:62,bel:[100,152,38,32]},
+ eg:{d:'M100 54C150 54 164 110 160 140C156 178 130 192 100 192C70 192 44 178 40 140C36 110 50 54 100 54Z',top:54,eye:102,mouth:124,hw:60,bel:[100,154,36,32]},
+ bn:{d:'M48 120a52 76 0 1 0 104 0a52 76 0 1 0-104 0Z',top:44,eye:92,mouth:114,hw:52,bel:[100,150,32,36]},
+ bx:{d:'M40 88Q40 56 72 56H128Q160 56 160 88V160Q160 188 132 188H68Q40 188 40 160Z',top:56,eye:100,mouth:136,hw:60,bel:[100,156,40,24]},
+ gm:{d:'M100 44L158 98L138 186H62L42 98Z',top:44,eye:106,mouth:132,hw:54,bel:[100,158,26,22]},
+ cl:{d:'M54 186Q28 186 28 158Q28 134 54 130Q52 96 88 90Q106 62 132 80Q160 86 158 120Q176 128 172 158Q168 186 142 186Z',top:66,eye:124,mouth:146,hw:60,bel:[100,170,40,14]},
+ dr:{d:'M100 38C100 38 160 108 160 142C160 174 134 192 100 192C66 192 40 174 40 142C40 108 100 38 100 38Z',top:38,eye:128,mouth:150,hw:54,bel:[100,168,30,20]},
+ fl:{d:'M100 36C108 66 158 84 156 142C154 176 130 192 100 192C70 192 46 176 44 142C42 112 70 100 84 74C92 58 96 50 100 36Z',top:36,eye:128,mouth:150,hw:54,bel:[100,168,30,20]},
+ hx:{d:'M100 50L150 78Q156 82 156 90V150Q156 158 150 164L100 192L50 164Q44 158 44 150V90Q44 82 50 78Z',top:50,eye:102,mouth:132,hw:56,bel:[100,158,30,22]}
+};
+const mir=s=>`<g transform="translate(200 0) scale(-1 1)">${s}</g>`;
+const st=(c,w=3)=>`stroke="${dk(c,.3)}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
+const TOP={
+ no:()=>'',
+ ct:(c,a)=>{const s=`<path d="M42 74L38 28L86 56Z" fill="${c}" ${st(c)}/><path d="M50 64L48 40L72 56Z" fill="${lt(a,.3)}" opacity=".9"/>`;return s+mir(s)},
+ rd:(c,a)=>{const s=`<circle cx="50" cy="66" r="24" fill="${c}" ${st(c)}/><circle cx="50" cy="66" r="12" fill="${lt(c,.5)}"/>`;return s+mir(s)},
+ bu:(c,a)=>{const s=`<g transform="rotate(-12 72 50)"><ellipse cx="72" cy="18" rx="15" ry="42" fill="${c}" ${st(c)}/><ellipse cx="72" cy="20" rx="7" ry="30" fill="${lt(a,.25)}" opacity=".85"/></g>`;return s+mir(s)},
+ hn:(c,a)=>{const k='#F6EBD2';const s=`<path d="M66 66Q36 44 50 12Q76 30 86 60Z" fill="${k}" ${st(k,3)}/><path d="M56 40Q64 46 72 50M52 28Q62 34 70 40" stroke="${dk(k,.25)}" stroke-width="2.5" fill="none"/>`;return s+mir(s)},
+ al:(c,a)=>{const k='#C9A06E';const s=`<path d="M68 62Q54 34 62 10M62 36L42 28M64 22L50 8" stroke="${k}" stroke-width="7" fill="none" stroke-linecap="round"/>`;return s+mir(s)},
+ at:(c,a)=>`<path d="M100 60L100 26" stroke="${dk(c,.35)}" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="20" r="10" fill="${a}" stroke="${dk(a,.3)}" stroke-width="3"/><circle cx="97" cy="17" r="3.5" fill="#fff" opacity=".8"/>`,
+ fn:(c,a)=>`<path d="M80 60Q94 12 122 6Q114 34 122 60Z" fill="${c}" ${st(c)}/><path d="M42 118L10 138L44 152Z" fill="${c}" ${st(c)}/>`+mir(`<path d="M42 118L10 138L44 152Z" fill="${c}" ${st(c)}/>`),
+ sp:(c,a)=>`<path d="M60 68L62 32L88 58Z M82 56L94 20L114 54Z M108 54L126 26L138 62Z" fill="${a}" ${st(a)}/>`,
+ fc:(c,a)=>`<path d="M82 62C76 42 94 36 90 14C110 28 116 46 108 62Z" fill="${a}" ${st(a)}/><path d="M91 62C88 50 98 46 96 34C106 42 108 52 104 62Z" fill="${lt(a,.6)}"/><path d="M62 70C56 56 70 52 66 36C80 46 84 58 78 70Z" fill="${a}" ${st(a,2.5)}/>`+mir(`<path d="M62 70C56 56 70 52 66 36C80 46 84 58 78 70Z" fill="${a}" ${st(a,2.5)}/>`),
+ wg:(c,a)=>{const s=`<path d="M46 112Q2 84 8 34Q40 46 62 86Z" fill="${lt(c,.55)}" ${st(c)}/><path d="M40 98Q22 84 18 60M48 108Q28 96 24 78" stroke="${dk(c,.2)}" stroke-width="2" fill="none" opacity=".6"/>`;return s+mir(s)},
+ el:(c,a)=>{const s=`<path d="M42 112L4 90L40 134Z" fill="${c}" ${st(c)}/><path d="M38 112L16 100L38 126Z" fill="${lt(a,.3)}" opacity=".8"/>`;return s+mir(s)},
+ ha:(c,a)=>`<ellipse cx="100" cy="34" rx="32" ry="9" fill="none" stroke="#FFD23F" stroke-width="7"/><ellipse cx="100" cy="34" rx="32" ry="9" fill="none" stroke="#fff" stroke-width="2" opacity=".6"/>`,
+ cr:(c,a)=>`<path d="M68 66Q64 22 100 8Q136 22 132 66Z" fill="${a}" ${st(a)}/><path d="M84 62Q82 34 100 20M116 62Q118 34 100 20" stroke="${dk(a,.25)}" stroke-width="3" fill="none"/>`,
+ pl:(c,a)=>`<path d="M100 56L114 34L100 12L86 34Z M72 62L84 44L72 28L60 46Z M128 62L140 46L128 28L116 44Z" fill="${a}" ${st(a,2.5)}/>`,
+ uh:(c,a)=>`<path d="M100 60L88 8Q100 -6 112 8Z" fill="#FFE27A" ${st('#E0A100')}/><path d="M92 40L108 34M94 26L106 20" stroke="#E0A100" stroke-width="2.5"/>`+`<path d="M52 76L46 42L80 60Z" fill="${c}" ${st(c)}/>`+mir(`<path d="M52 76L46 42L80 60Z" fill="${c}" ${st(c)}/>`)
+};
+const NOHAT=new Set(['hn','al','at','fc','ha','cr','sp','pl','uh','wg','bu']);
+const star=(x,y,r,f)=>{let p='';for(let i=0;i<10;i++){const R=i%2?r*.45:r,t=-Math.PI/2+i*Math.PI/5;p+=(i?'L':'M')+(x+Math.cos(t)*R).toFixed(1)+' '+(y+Math.sin(t)*R).toFixed(1)}return `<path d="${p}Z" fill="${f}" stroke="${dk(f,.3)}" stroke-width="2" stroke-linejoin="round"/>`};
+const eyeR=(x,y,r=10)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${INK}"/><circle cx="${x-r*.32}" cy="${y-r*.34}" r="${r*.38}" fill="#fff"/><circle cx="${x+r*.35}" cy="${y+r*.35}" r="${r*.18}" fill="#fff" opacity=".9"/>`;
+const eyeW=(x,y,r=13)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="${INK}" stroke-width="2.4"/><circle cx="${x+1}" cy="${y+1}" r="${r*.55}" fill="${INK}"/><circle cx="${x-1}" cy="${y-1.5}" r="${r*.2}" fill="#fff"/>`;
+const EYES={
+ rd:(y)=>eyeR(74,y)+eyeR(126,y),
+ an:(y)=>eyeR(74,y)+eyeR(126,y)+`<path d="M56 ${y-18}L88 ${y-8}M144 ${y-18}L112 ${y-8}" stroke="${INK}" stroke-width="5.5" stroke-linecap="round"/>`,
+ wd:(y)=>eyeW(74,y,14)+eyeW(126,y,14),
+ cp:(y)=>eyeW(100,y,22),
+ tr:(y)=>eyeR(70,y+6,9)+eyeR(130,y+6,9)+eyeW(100,y-14,10),
+ sl:(y,c)=>[74,126].map(x=>`<circle cx="${x}" cy="${y}" r="13" fill="#fff" stroke="${INK}" stroke-width="2.4"/><circle cx="${x}" cy="${y+3}" r="6.5" fill="${INK}"/><path d="M${x-13} ${y}A13 13 0 0 1 ${x+13} ${y}Z" fill="${c}" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"/>`).join(''),
+ st:(y)=>star(74,y,14,'#FFD23F')+star(126,y,14,'#FFD23F'),
+ hp:(y)=>[74,126].map(x=>`<path d="M${x-11} ${y+5}Q${x} ${y-12} ${x+11} ${y+5}" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>`).join(''),
+ cy:(y,c,a)=>`<rect x="46" y="${y-15}" width="108" height="30" rx="15" fill="#13152b" stroke="${dk(c,.4)}" stroke-width="3"/><rect x="58" y="${y-8}" width="30" height="16" rx="8" fill="${a}"/><rect x="112" y="${y-8}" width="30" height="16" rx="8" fill="${a}"/><rect x="62" y="${y-6}" width="14" height="4" rx="2" fill="#fff" opacity=".75"/><rect x="116" y="${y-6}" width="14" height="4" rx="2" fill="#fff" opacity=".75"/>`
+};
+const MOUTH={
+ sm:(y)=>`<path d="M86 ${y}Q100 ${y+14} 114 ${y}" fill="none" stroke="${INK}" stroke-width="3.6" stroke-linecap="round"/>`,
+ gr:(y)=>`<path d="M82 ${y-2}Q100 ${y+34} 118 ${y-2}Z" fill="#8a1f3d" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><path d="M86 ${y}H114V${y+6}H86Z" fill="#fff"/><ellipse cx="100" cy="${y+17}" rx="9" ry="5" fill="#ff7a93"/>`,
+ fg:(y)=>`<path d="M84 ${y}Q100 ${y+14} 116 ${y}" fill="none" stroke="${INK}" stroke-width="3.6" stroke-linecap="round"/><path d="M90 ${y+4}L94 ${y+15}L98 ${y+7}Z M110 ${y+4}L106 ${y+15}L102 ${y+7}Z" fill="#fff" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/>`,
+ oo:(y)=>`<ellipse cx="100" cy="${y+6}" rx="8" ry="10" fill="#8a1f3d" stroke="${INK}" stroke-width="3"/>`,
+ ct:(y)=>`<path d="M86 ${y}Q93 ${y+9} 100 ${y}Q107 ${y+9} 114 ${y}" fill="none" stroke="${INK}" stroke-width="3.4" stroke-linecap="round"/>`,
+ fl:(y)=>`<rect x="78" y="${y-6}" width="44" height="18" rx="6" fill="#13152b" stroke="${INK}" stroke-width="2"/><path d="M88 ${y-4}V${y+10}M100 ${y-4}V${y+10}M112 ${y-4}V${y+10}" stroke="#7a7f9e" stroke-width="2.5"/>`,
+ tg:(y)=>`<path d="M86 ${y}Q100 ${y+14} 114 ${y}" fill="none" stroke="${INK}" stroke-width="3.6" stroke-linecap="round"/><path d="M96 ${y+8}Q100 ${y+24} 108 ${y+9}Z" fill="#ff7a93" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>`,
+ no:()=>''
+};
+function pattern(p,c,a,B,id){
+ const b=B.bel,k=dk(c,.35);
+ switch(p){
+  case 'st':return `<g clip-path="url(#${id})" fill="none" stroke="${k}" stroke-width="9" stroke-linecap="round" opacity=".42"><path d="M30 92L62 100M28 120L62 126M32 148L64 152M170 92L138 100M172 120L138 126M168 148L136 152"/><path d="M80 60L82 74M100 56V72M120 60L118 74"/></g>`;
+  case 'sp':return `<g clip-path="url(#${id})" fill="${k}" opacity=".34"><circle cx="58" cy="152" r="8"/><circle cx="142" cy="146" r="10"/><circle cx="72" cy="180" r="6"/><circle cx="128" cy="178" r="7"/><circle cx="152" cy="98" r="6"/><circle cx="48" cy="98" r="6"/><circle cx="100" cy="76" r="5"/></g>`;
+  case 'bl':return `<ellipse cx="${b[0]}" cy="${b[1]}" rx="${b[2]}" ry="${b[3]}" fill="${lt(c,.62)}" opacity=".95"/>`;
+  case 'bo':return `<path d="M106 138L86 168H100L92 192L118 158H103Z" fill="${a}" stroke="${dk(a,.35)}" stroke-width="2.5" stroke-linejoin="round"/>`;
+  case 'sr':return star(100,164,17,a);
+  case 'fl':return `<path d="M100 144C106 156 120 158 118 172C116 184 84 184 82 172C80 162 92 160 94 150C96 148 98 146 100 144Z" fill="${a}" stroke="${dk(a,.35)}" stroke-width="2.5" stroke-linejoin="round"/>`;
+  case 'hr':return `<path d="M100 184C70 164 80 140 100 154C120 140 130 164 100 184Z" fill="${a}" stroke="${dk(a,.35)}" stroke-width="2.5" stroke-linejoin="round"/>`;
+  case 'gr':return `<circle cx="100" cy="164" r="12" fill="none" stroke="${a}" stroke-width="7"/><circle cx="100" cy="164" r="19" fill="none" stroke="${a}" stroke-width="7" stroke-dasharray="5 6.4"/>`;
+  case 'mk':return `<g clip-path="url(#${id})"><path d="M30 ${B.eye-24}H170V${B.eye+20}H30Z" fill="${PALINK}" opacity=".94"/><path d="M30 ${B.eye-24}H170" stroke="${a}" stroke-width="4" opacity=".9"/></g>`;
+  case 'pn':return `<g clip-path="url(#${id})" fill="none" stroke="${dk(c,.45)}" stroke-width="3" opacity=".7"><path d="M40 ${B.eye+24}H160M100 ${B.eye+24}V196M60 150H140"/><circle cx="58" cy="${B.top+16}" r="3.4" fill="${dk(c,.45)}" stroke="none"/><circle cx="142" cy="${B.top+16}" r="3.4" fill="${dk(c,.45)}" stroke="none"/></g>`;
+  case 'fc':return `<g clip-path="url(#${id})"><path d="M100 44L158 98L100 124Z" fill="#fff" opacity=".22"/><path d="M100 44L42 98L100 124Z" fill="#000" opacity=".08"/><path d="M100 124L138 186H62Z" fill="#fff" opacity=".14"/><path d="M100 44V186M42 98L100 124L158 98M62 186L100 124L138 186" fill="none" stroke="#fff" stroke-width="2.4" opacity=".55"/></g>`;
+  case 'fr':return `<g fill="${dk(c,.4)}" opacity=".5"><circle cx="60" cy="${B.eye+14}" r="2.6"/><circle cx="68" cy="${B.eye+20}" r="2.6"/><circle cx="54" cy="${B.eye+22}" r="2.6"/><circle cx="140" cy="${B.eye+14}" r="2.6"/><circle cx="132" cy="${B.eye+20}" r="2.6"/><circle cx="146" cy="${B.eye+22}" r="2.6"/></g>`;
+  default:return '';
+ }
+}
+let PALINK='#1c1d33';
+function make(row){
+ const [name,cat,bk,tp,ey,mo,pt,pl,ex]=row.split('|');
+ const [c,a]=PAL[pl]||pl.split(',');const B=BODY[bk];
+ const anc={top:B.top,eye:B.eye,mouth:B.mouth,hw:Math.min(B.hw,58),ay:150,aw:B.hw+4,er:9};
+ if(NOHAT.has(tp))anc.nh=1;
+ if(ey==='cy'){anc.nf=1}
+ const svg=()=>{
+  const [df,u]=G(c),id='k'+(gid++),[df2,u2]=G(lt(c,.35));
+  const ey_=EYES[ey](B.eye,c,a),mouthY=B.mouth;
+  let s=`<defs>${df}${df2}<clipPath id="${id}"><path d="${B.d}"/></clipPath></defs><ellipse cx="100" cy="196" rx="54" ry="8" fill="#000" opacity=".13"/>`;
+  s+=`<g transform="translate(0 ${B.top-54})">${TOP[tp](c,a)}</g>`;
+  const ax=B.hw+4;
+  s+=`<ellipse cx="${100-ax}" cy="152" rx="13" ry="20" transform="rotate(22 ${100-ax} 152)" fill="${u}" ${st(c)}/><ellipse cx="${100+ax}" cy="152" rx="13" ry="20" transform="rotate(-22 ${100+ax} 152)" fill="${u}" ${st(c)}/>`;
+  s+=`<ellipse cx="72" cy="190" rx="22" ry="9" fill="${dk(c,.12)}" ${st(c)}/><ellipse cx="128" cy="190" rx="22" ry="9" fill="${dk(c,.12)}" ${st(c)}/>`;
+  s+=`<path d="${B.d}" fill="${u}" ${st(c)}/>`;
+  PALINK=dk(a,.78);if(ey==='cy')PALINK='#13152b';
+  s+=pattern(pt,c,a,B,id);
+  if(ex==='mz')s+=`<ellipse cx="100" cy="${B.mouth-6}" rx="30" ry="22" fill="${lt(c,.62)}" stroke="${dk(c,.2)}" stroke-width="2"/><ellipse cx="100" cy="${B.mouth-16}" rx="7" ry="5" fill="#3b2a3a"/><ellipse cx="98.4" cy="${B.mouth-17.4}" rx="2.2" ry="1.2" fill="#fff" opacity=".6"/>`;
+  s+=ey_;
+  if(ex==='bk')s+=`<path d="M86 ${B.mouth-12}Q100 ${B.mouth-20} 114 ${B.mouth-12}L100 ${B.mouth+10}Z" fill="#FFB52E" stroke="#B87400" stroke-width="2.6" stroke-linejoin="round"/>`;
+  else s+=MOUTH[mo](mouthY+(ex==='mz'?2:0));
+  if(ey!=='cy'&&pt!=='mk'&&bk!=='bx'&&bk!=='hx')s+=`<ellipse cx="${100-(B.hw-18)}" cy="${B.eye+16}" rx="8" ry="5.5" fill="#ff7a93" opacity=".38"/><ellipse cx="${100+(B.hw-18)}" cy="${B.eye+16}" rx="8" ry="5.5" fill="#ff7a93" opacity=".38"/>`;
+  s+=`<ellipse cx="${100-B.hw*.42}" cy="${B.top+26}" rx="14" ry="8" fill="#fff" opacity=".28" transform="rotate(-24 ${100-B.hw*.42} ${B.top+26})"/>`;
+  return s;
+ };
+ const id=name.toLowerCase().replace(/[^a-z]+/g,'');
+ CHARS.map[id]={id,name,group:3,cat,anc,svg};CHARS.list.push(id);
+}
+const ROWS=`
+Wolf|Animals|bl|ct|an|fg|bl|steel|mz
+Grizzly|Animals|bl|rd|rd|sm|bl|cocoa|mz
+Raccoon|Animals|bl|rd|wd|sm|mk|steel|mz
+Hedgehog|Animals|eg|sp|rd|sm|bl|sand|mz
+Turtle|Animals|eg|no|rd|sm|sp|leaf|mz
+Gator|Animals|bl|pl|rd|fg|bl|jade|mz
+Giraffe|Animals|bn|hn|rd|sm|sp|gold|mz
+Zebra|Animals|bn|rd|rd|sm|st|pearl|mz
+Hippo|Animals|bl|rd|rd|oo|bl|hippo|mz
+Rhino|Animals|bl|hn|an|sm|bl|steel|mz
+Batty|Animals|bl|wg|rd|fg|bl|ink|
+Crabby|Animals|bl|at|wd|gr|bl|lava|
+Whaley|Animals|dr|fn|rd|sm|bl|ocean|
+Dolphy|Animals|eg|fn|rd|sm|bl|sky|
+Sealy|Animals|eg|no|rd|sm|bl|steel|mz
+Deery|Animals|eg|al|rd|sm|sp|rust|mz
+Goaty|Animals|bl|hn|rd|sm|bl|pearl|mz
+Sloth|Animals|bl|no|sl|sm|bl|moss|mz
+Llamo|Animals|bn|rd|rd|sm|bl|sand|mz
+Flamingo|Animals|bn|cr|rd|no|bl|bubble|bk
+Parrot|Animals|eg|cr|rd|no|bl|leaf|bk
+Ducky|Animals|eg|no|rd|no|bl|lemon|bk
+Chicky|Animals|bl|cr|rd|no|bl|pearl|bk
+Snaky|Animals|bn|no|sl|fg|st|lime|
+Gecko|Animals|bn|no|wd|sm|sp|mint|
+Hammy|Animals|bl|rd|rd|sm|bl|sand|mz
+Mousey|Animals|bl|rd|rd|sm|bl|pearl|mz
+Ram|Animals|bl|hn|rd|sm|bl|cocoa|mz
+Hawkeye|Animals|eg|cr|an|no|bl|rust|bk
+Moose|Animals|bl|al|rd|sm|bl|cocoa|mz
+Otter|Animals|eg|rd|rd|sm|bl|cocoa|mz
+Lynx|Animals|bl|ct|an|sm|st|sand|mz
+Walrus|Animals|bl|no|rd|oo|bl|steel|mz
+Fennec|Animals|eg|ct|rd|sm|bl|sand|mz
+Shadow Ninja|Heroes|bl|no|wd|no|mk|ink
+Red Ninja|Heroes|bl|no|wd|no|mk|lava
+Blue Ninja|Heroes|bl|no|wd|no|mk|cobalt
+Samurai|Heroes|bl|cr|an|no|mk|cherry
+Shogun|Heroes|hx|cr|an|no|mk|night
+Gold Knight|Heroes|bx|cr|cy|no|pn|gold
+Iron Knight|Heroes|bx|sp|cy|no|pn|steel
+Paladin|Heroes|hx|ha|cy|no|pn|snow
+Captain Star|Heroes|bl|no|rd|sm|sr|royal
+Thunder Hero|Heroes|bl|no|an|sm|bo|sky
+Blaze Hero|Heroes|bl|no|an|sm|fl|ember
+Frost Hero|Heroes|bl|no|an|sm|sr|ice
+Power Kid|Heroes|bl|no|rd|gr|hr|pink
+Turbo|Heroes|bl|cr|an|gr|bo|lemon
+Guardian|Heroes|hx|ha|rd|sm|sr|gold
+Ranger Green|Heroes|bl|no|wd|no|mk|green
+Ranger Red|Heroes|bl|no|wd|no|mk|red
+Ranger Blue|Heroes|bl|no|wd|no|mk|blue
+Ranger Yellow|Heroes|bl|no|wd|no|mk|yellow
+Ranger Pink|Heroes|bl|no|wd|no|mk|pink
+Commander|Heroes|bx|at|cy|no|pn|coal
+Defender|Heroes|hx|no|an|sm|sr|cobalt
+Striker|Heroes|bl|sp|an|fg|bo|neon
+Sentinel|Heroes|bx|no|cy|no|bo|night
+Champion|Heroes|bl|ha|st|gr|sr|sun
+Bolt|Robots|bx|at|cy|fl|bo|lemon
+Gizmo|Robots|bx|at|wd|sm|gr|mint
+Sparky|Robots|hx|at|rd|sm|bo|sky
+Circuit|Robots|bx|sp|cy|no|pn|neon
+Pixel|Robots|bx|no|rd|sm|pn|bubble
+Byte|Robots|bx|at|cp|fl|pn|cobalt
+Mecha Red|Robots|hx|sp|cy|fl|pn|lava
+Mecha Blue|Robots|hx|sp|cy|fl|pn|blue
+Mecha Gold|Robots|hx|sp|cy|fl|pn|gold
+Chrome|Robots|bx|no|cy|fl|pn|steel
+Titan|Robots|hx|pl|an|fl|gr|coal
+Nano|Robots|bl|at|cp|sm|pn|white
+Micro|Robots|eg|at|wd|no|pn|mint
+Drone|Robots|bl|fn|cy|no|pn|night
+Cyber Fox|Robots|bx|ct|cy|no|bo|ember
+Cyber Cat|Robots|bx|ct|cy|no|pn|plum
+Cyber Wolf|Robots|bx|ct|cy|fl|pn|ink
+Neon Bot|Robots|bx|at|cy|no|bo|neon
+Android|Robots|bl|no|rd|sm|pn|white
+Servo|Robots|bx|rd|wd|fl|gr|rust
+Rivet|Robots|bx|no|an|fl|pn|olive
+Dynamo|Robots|hx|at|cp|fl|bo|sun
+Orbit|Robots|bl|ha|cp|no|pn|sky
+Binary|Robots|bx|sp|tr|fl|pn|teal
+Laser|Robots|bx|fn|cy|no|bo|magenta
+Fire Spirit|Elements|fl|fc|an|gr|fl|ember
+Magma|Elements|fl|sp|an|gr|sp|lava
+Ice Golem|Elements|gm|sp|an|sm|fc|ice
+Frost Sprite|Elements|dr|el|hp|sm|bl|ice
+Thunder|Elements|bl|cr|an|gr|bo|storm
+Storm Cloud|Elements|cl|at|an|sm|bo|storm
+Rain Cloud|Elements|cl|no|sl|oo|bl|sky
+Sun Spirit|Elements|bl|fc|hp|sm|sr|sun
+Moon Spirit|Elements|bl|ha|sl|sm|sr|night
+Star Spirit|Elements|gm|ha|st|sm|sr|gold
+Earth Rock|Elements|hx|sp|sl|sm|pn|sand
+Stone|Elements|bx|no|an|oo|pn|steel
+Leaf Sprite|Elements|dr|el|rd|sm|bl|leaf
+Water Drop|Elements|dr|no|rd|sm|bl|ocean
+Bubble|Elements|bl|no|rd|oo|bl|bubble
+Wind Whisp|Elements|cl|el|hp|oo|bl|mint
+Shadow Wisp|Elements|fl|no|wd|fg|bl|ink
+Light Wisp|Elements|fl|ha|hp|sm|sr|pearl
+Lava Lump|Elements|bl|fc|an|fg|sp|lava
+Crystal Blue|Elements|gm|no|rd|sm|fc|cobalt
+Crystal Pink|Elements|gm|no|rd|sm|fc|bubble
+Crystal Green|Elements|gm|no|rd|sm|fc|jade
+Crystal Gold|Elements|gm|no|rd|sm|fc|gold
+Crystal Violet|Elements|gm|no|rd|sm|fc|grape
+Fire Dragon|Fantasy|bl|hn|an|fg|bl|ember
+Ice Dragon|Fantasy|bl|hn|an|fg|bl|ice
+Forest Dragon|Fantasy|bl|pl|an|fg|bl|jade
+Sea Dragon|Fantasy|bl|fn|an|fg|bl|ocean
+Gold Dragon|Fantasy|bl|hn|an|fg|bl|gold
+Shadow Dragon|Fantasy|bl|hn|an|fg|bl|ink
+Baby Dragon|Fantasy|eg|hn|rd|sm|bl|lime
+Phoenix|Fantasy|fl|fc|an|no|bl|sun
+Griffin|Fantasy|bl|wg|an|no|bl|sand|bk
+Pegasus|Fantasy|bl|wg|rd|sm|bl|pearl|mz
+Fairy|Fantasy|eg|wg|hp|sm|st|bubble
+Pixie|Fantasy|eg|el|rd|sm|fr|lime
+Elf|Fantasy|eg|el|rd|sm|fr|mint
+Goblin|Fantasy|bl|el|an|fg|bl|leaf
+Troll|Fantasy|bl|hn|an|oo|sp|moss
+Imp|Fantasy|bl|hn|an|fg|bl|cherry
+Sorcerer|Fantasy|bn|el|hp|sm|sr|royal
+Kitsune|Fantasy|bl|ct|an|fg|bl|sunset|mz
+Star Unicorn|Fantasy|bl|uh|st|sm|bl|bubble|mz
+Sky Unicorn|Fantasy|bl|uh|rd|sm|bl|sky|mz
+Mint Unicorn|Fantasy|bl|uh|hp|sm|bl|mint|mz
+Zorp|Space|bl|at|wd|gr|sp|lime
+Blip|Space|eg|at|cp|sm|bl|mint
+Nebula|Space|cl|ha|hp|sm|sr|grape
+Comet|Space|fl|fn|an|sm|sr|ocean
+Galaxy|Space|bl|ha|st|sm|sr|night
+Martian|Space|bn|at|tr|sm|bl|lava
+Venusian|Space|bn|at|tr|sm|bl|sunset
+Saturn|Space|bl|ha|rd|sm|st|sun
+Jupiter|Space|bl|no|rd|sm|st|sand
+Neptune|Space|bl|no|rd|sm|bl|cobalt
+Lunar|Space|bl|no|sl|oo|sp|pearl
+Astro Cat|Space|bx|ct|cy|no|bo|white
+Astro Pup|Space|bx|rd|cy|no|bo|sand
+Cosmo|Space|eg|at|rd|sm|sr|plum
+Zap|Space|eg|at|wd|gr|bo|neon
+Gremlin|Monsters|bl|el|an|fg|sp|olive
+Bigfoot|Monsters|bl|rd|rd|sm|bl|cocoa|mz
+Kraken|Monsters|bl|fn|an|fg|bl|plum
+Jelly|Monsters|cl|no|rd|oo|bl|bubble
+Blobby|Monsters|bl|no|rd|sm|sp|neon
+Fuzzy|Monsters|bl|sp|rd|sm|bl|bubble
+Mummy|Monsters|bn|no|rd|no|st|pearl
+Ogre|Monsters|bl|hn|an|oo|sp|moss
+Monster Blue|Monsters|bl|hn|rd|gr|sp|sky
+Monster Orange|Monsters|bl|hn|rd|gr|sp|sunset
+Monster Pink|Monsters|bl|hn|rd|gr|sp|pink
+Monster Green|Monsters|bl|hn|rd|gr|sp|leaf
+Chomper|Monsters|bl|pl|an|fg|bl|magenta
+Spooky|Monsters|eg|no|wd|oo|bl|pearl
+Fangster|Monsters|bl|ct|an|fg|bl|coal
+Bugsy|Monsters|eg|at|tr|sm|sp|olive
+`.trim().split('\n');
+ROWS.forEach(make);
+CHARS.cats=['Animals','Heroes','Robots','Elements','Fantasy','Space','Monsters'];
+})();
+
 /* ===== Monster avatar generator (original characters, procedural SVG) ===== */
 const AV = (() => {
   const HEX = /^#[0-9a-f]{6}$/i;
@@ -1921,7 +2198,8 @@ const isSchoolDay = s => (S.cfg.days || [0, 1, 2, 3, 4]).includes(fromISO(s).get
 function nearestSchoolDay(s, dir = -1) { let x = s; for (let i = 0; i < 8 && !isSchoolDay(x); i++) x = addDays(x, dir); return x; }
 function stepDay(dir) { let x = addDays(S.date, dir); for (let i = 0; i < 8 && !isSchoolDay(x); i++) x = addDays(x, dir); S.date = x; renderAll(); }
 const classStudents = cls => Object.entries(S.students).filter(([, s]) => s.cls === cls && s.active !== false).sort((a, b) => a[1].name.localeCompare(b[1].name)).map(([id]) => id);
-function ensureClass() { const cl = S.cfg.classes || []; if (!cl.find(c => c.id === S.cls)) S.cls = cl[0] ? cl[0].id : null; }
+function activeClasses() { return (S.cfg.classes || []).filter(c => !c.archived); }
+function ensureClass() { const cl = activeClasses(); if (!cl.find(c => c.id === S.cls)) S.cls = cl[0] ? cl[0].id : null; }
 
 function renderTop() {
   const top = $('#top'); top.innerHTML = '';
@@ -1933,7 +2211,7 @@ function renderTop() {
   [['board', 'Class board'], ...(isAdmin() ? [['quiz', 'Quiz Arena']] : []), ['reports', 'Reports'], ...(isAdmin() ? [['manage', 'Manage']] : [])].forEach(([v, t]) => tabs.append(h('button', { class: S.view === v ? 'on' : '', onclick: () => { S.view = v; renderAll(); } }, t)));
   top.append(tabs);
   const cl = h('div', { class: 'tabs ct' });
-  (S.cfg.classes || []).forEach(c => cl.append(h('button', { class: S.cls === c.id ? 'on' : '', onclick: () => { S.cls = c.id; renderAll(); } }, c.name)));
+  activeClasses().forEach(c => cl.append(h('button', { class: S.cls === c.id ? 'on' : '', onclick: () => { S.cls = c.id; renderAll(); } }, c.name)));
   top.append(cl);
   top.append(h('div', { class: 'sp' }));
   if (window.__ACCOUNT) top.append(h('button', { class: 'btn', onclick: () => { const pw = h('input', { type: 'password', placeholder: 'New password (8+ characters)', autocomplete: 'new-password' }); const m = modal('Account', h('div', null, h('p', { class: 'hint' }, 'Signed in as ' + (window.__ACCOUNT.mail || 'teacher')), pw), { footer: close => [h('button', { class: 'btn', onclick: () => window.__ACCOUNT.signOut() }, 'Sign out'), h('button', { class: 'btn pri', onclick: async () => { if (pw.value.length < 8) return toast('Use at least 8 characters.'); try { await window.__ACCOUNT.changePassword(pw.value); toast('Password changed.'); close(); } catch (e) { toast('Could not change it: ' + (e.message || e)); } } }, 'Change password')] }); } }, 'Account'));
@@ -2197,7 +2475,8 @@ function openAvatarEditor(sid, after) {
     const o = h('div'); const mon = !a.char;
     const cthumb = id => h('button', { class: 'thumb' + (a.char === id ? ' on' : ''), title: id ? CHARS.map[id].name : 'My own monster', style: Object.assign({ width: '62px', height: '66px', padding: '2px' }, a.char === id ? { outline: '3px solid #5B4FD0' } : {}), html: AV.render(Object.assign({}, a, { char: id, equip: { head: 'none', face: 'none', neck: 'none', back: 'none', aura: 'none' } }), 0, 'x'), onclick: () => { a.char = id; draw(); } });
     const row = (lab, el) => { o.append(h('div', { class: 'lbl' }, lab), el); };
-    row('Character', h('div', { class: 'opt', style: { maxHeight: '260px', overflowY: 'auto' } }, cthumb(''), ...CHARS.list.map(cthumb)));
+    const cats = ['All', 'Classic', ...(CHARS.cats || [])], cOf = i => CHARS.map[i].cat || 'Classic';
+    row('Character (' + CHARS.list.length + ' to choose from)', h('div', null, h('div', { class: 'opt', style: { marginBottom: '8px' } }, ...cats.map(k => h('button', { class: window.__charCat === k || (!window.__charCat && k === 'All') ? 'on' : '', onclick: () => { window.__charCat = k; draw(); } }, k))), h('div', { class: 'opt', style: { maxHeight: '300px', overflowY: 'auto' } }, cthumb(''), ...CHARS.list.filter(i => !window.__charCat || window.__charCat === 'All' || cOf(i) === window.__charCat).map(cthumb))));
     if (mon) row('Shape', h('div', { class: 'opt' }, ...AV.OPT.body.map(b => h('button', { class: 'thumb' + (a.body === b ? ' on' : ''), style: a.body === b ? { outline: '3px solid #5B4FD0' } : {}, html: AV.render(Object.assign({}, a, { body: b, equip: { head: 'none', face: 'none', neck: 'none', back: 'none', aura: 'none' } }), 0, sid), onclick: () => { a.body = b; draw(); } }))));
     const colRow = (key) => h('div', { class: 'sw', style: { marginBottom: '12px' } }, ...AV.OPT.colors.map(c => h('button', { class: a[key] === c ? 'on' : '', style: { background: c }, 'aria-label': c, onclick: () => { a[key] = c; if (key === 'color') a.earColor = c; draw(); } })));
     if (mon) row('Colour', colRow('color')); row('Accent (hat and item colour)', colRow('accent'));
@@ -2249,8 +2528,8 @@ function renderManage() {
 }
 function mgStudents(p) {
   p.append(h('h2', null, 'Students'), h('p', { class: 'sub' }, 'Add, rename, move or hide students. Hidden students keep their history.'));
-  const sel = h('select', { onchange: e => { mgCls = e.target.value; renderManage(); } }, h('option', { value: 'all' }, 'All classes'), ...(S.cfg.classes || []).map(c => h('option', { value: c.id, selected: mgCls === c.id }, 'Class ' + c.name)));
-  const bulkCls = h('select', null, ...(S.cfg.classes || []).map(c => h('option', { value: c.id, selected: (mgCls !== 'all' ? mgCls : S.cls) === c.id }, 'Class ' + c.name)));
+  const sel = h('select', { onchange: e => { mgCls = e.target.value; renderManage(); } }, h('option', { value: 'all' }, 'All classes'), ...(S.cfg.classes || []).map(c => h('option', { value: c.id, selected: mgCls === c.id }, 'Class ' + c.name + (c.archived ? ' (archived)' : ''))));
+  const bulkCls = h('select', null, ...activeClasses().map(c => h('option', { value: c.id, selected: (mgCls !== 'all' ? mgCls : S.cls) === c.id }, 'Class ' + c.name)));
   const ta = h('textarea', { rows: 4, placeholder: 'Type or paste names, one per line', style: { width: '100%' } });
   p.append(h('div', { class: 'li', style: { alignItems: 'flex-start', marginBottom: '14px' } }, h('div', { class: 'grow' }, h('div', { class: 'lbl' }, 'Add students'), ta), h('div', { style: { display: 'flex', flexDirection: 'column', gap: '8px' } }, bulkCls, h('button', { class: 'btn pri', onclick: () => addStudents(ta.value, bulkCls.value) }, h('span', { html: icon('plus') }), 'Add'))));
   p.append(h('div', { class: 'li', style: { marginBottom: '14px' } }, h('div', { class: 'grow' }, h('div', { class: 'lbl' }, 'New characters'), h('div', { class: 'hint' }, 'Give every student a different new character (astronaut, knight, ninja, robot and more). You can still change any one by tapping its picture below. Undo works.')), h('button', { class: 'btn pri', onclick: async () => {
@@ -2269,7 +2548,7 @@ function mgStudents(p) {
     lst.append(h('div', { class: 'li', style: off ? { opacity: .6 } : {} },
       h('button', { style: { width: '46px', height: '48px' }, title: 'Change monster', html: stuSvg(id), onclick: () => openAvatarEditor(id, () => renderManage()) }),
       h('input', { class: 'grow', value: st.name, maxlength: 60, 'aria-label': 'Name', onchange: e => { const v = e.target.value.trim(); if (v) tx('Rename student', ['stu:' + id], () => { st.name = v; }); else e.target.value = st.name; } }),
-      h('select', { 'aria-label': 'Class', onchange: e => { tx('Move student', ['stu:' + id], () => { st.cls = e.target.value; }); renderManage(); } }, ...(S.cfg.classes || []).map(c => h('option', { value: c.id, selected: st.cls === c.id }, c.name))),
+      h('select', { 'aria-label': 'Class', onchange: e => { tx('Move student', ['stu:' + id], () => { st.cls = e.target.value; }); renderManage(); } }, ...(S.cfg.classes || []).filter(c => !c.archived || c.id === st.cls).map(c => h('option', { value: c.id, selected: st.cls === c.id }, c.name + (c.archived ? ' (archived)' : '')))),
       h('label', { class: 'hint', style: { display: 'flex', alignItems: 'center', gap: '6px' } }, 'Starting points', h('input', { type: 'number', value: st.opening || 0, style: { width: '84px' }, onchange: e => { tx('Starting points', ['stu:' + id], () => { st.opening = parseInt(e.target.value) || 0; }); } })),
       off ? h('button', { class: 'btn sm', onclick: () => { tx('Restore student', ['stu:' + id], () => { st.active = true; }); renderManage(); } }, 'Restore')
         : h('button', { class: 'btn sm', onclick: () => { tx('Hide student', ['stu:' + id], () => { st.active = false; }); renderManage(); } }, 'Hide'),
@@ -2315,16 +2594,26 @@ function mgSkills(p) {
   });
 }
 function mgClasses(p) {
-  p.append(h('h2', null, 'Classes'), h('p', { class: 'sub' }, 'Add a class or rename one. A class can only be removed when it has no students.'));
-  const lst = h('div', { class: 'lst' });
-  (S.cfg.classes || []).forEach((c, i) => {
-    const n = Object.values(S.students).filter(s => s.cls === c.id && s.active !== false).length;
-    lst.append(h('div', { class: 'li' }, h('input', { class: 'grow', value: c.name, maxlength: 20, onchange: e => { const v = e.target.value.trim(); if (v) cfgEdit('Rename class', cf => { cf.classes[i].name = v; }); renderTop(); } }), h('span', { class: 'hint' }, n + ' students'),
-      h('button', { class: 'btn sm bad', onclick: () => { if (Object.values(S.students).some(s => s.cls === c.id)) { toast('Move or delete this class\'s students first'); return; } cfgEdit('Delete class', cf => { cf.classes.splice(i, 1); }); renderAll(); } }, 'Remove')));
+  p.append(h('h2', null, 'Classes'), h('p', { class: 'sub' }, 'Add a class, rename it, or archive it when you stop teaching it. Archiving hides the class from the board but keeps every student, mark and report, and you can bring it back any time.'));
+  const lst = h('div', { class: 'lst' }), cls = S.cfg.classes || [];
+  const cnt = c => Object.values(S.students).filter(s => s.cls === c.id && s.active !== false).length;
+  cls.forEach((c, i) => {
+    if (c.archived) return;
+    lst.append(h('div', { class: 'li' }, h('input', { class: 'grow', value: c.name, maxlength: 20, 'aria-label': 'Class name', onchange: e => { const v = e.target.value.trim(); if (v) cfgEdit('Rename class', cf => { cf.classes[i].name = v; }); renderTop(); } }), h('span', { class: 'hint' }, cnt(c) + ' students'),
+      h('button', { class: 'btn sm', onclick: async () => { if (activeClasses().length <= 1 && !await ask('Archive "' + c.name + '"?', 'It is your only active class, so the board will be empty until you add or restore one.', 'Archive', false)) return; cfgEdit('Archive class', cf => { cf.classes[i].archived = true; }); renderAll(); toast(c.name + ' archived. Find it under Archived classes to restore it.'); } }, 'Archive'),
+      h('button', { class: 'btn sm bad', onclick: () => { if (Object.values(S.students).some(s => s.cls === c.id)) { toast('This class still has students. Archive it instead, or move or delete the students first.'); return; } cfgEdit('Delete class', cf => { cf.classes.splice(i, 1); }); renderAll(); } }, 'Remove')));
   });
+  if (!lst.children.length) lst.append(h('div', { class: 'hint' }, 'No active classes. Add one below or restore an archived one.'));
   p.append(lst);
   const inp = h('input', { placeholder: 'New class name, for example 3A', maxlength: 20 });
-  p.append(h('div', { class: 'row', style: { marginTop: '14px' } }, inp, h('button', { class: 'btn pri', onclick: () => { const v = inp.value.trim(); if (!v) return; let id = v.replace(/[^A-Za-z0-9]/g, '') || 'c' + uid(); if ((S.cfg.classes || []).some(c => c.id === id)) id += uid().slice(0, 3); cfgEdit('Add class', cf => { cf.classes.push({ id, name: v }); }); renderAll(); } }, 'Add class')));
+  p.append(h('div', { class: 'row', style: { marginTop: '14px' } }, inp, h('button', { class: 'btn pri', onclick: () => { const v = inp.value.trim(); if (!v) return; let id = v.replace(/[^A-Za-z0-9]/g, '') || 'c' + uid(); if (cls.some(c => c.id === id)) id += uid().slice(0, 3); cfgEdit('Add class', cf => { cf.classes.push({ id, name: v }); }); renderAll(); } }, 'Add class')));
+  const arch = cls.map((c, i) => [c, i]).filter(([c]) => c.archived);
+  if (arch.length) {
+    p.append(h('h3', { style: { marginTop: '26px', fontSize: '20px' } }, 'Archived classes'), h('p', { class: 'hint' }, 'Hidden from the board and reports. Nothing is lost.'));
+    const al = h('div', { class: 'lst' });
+    arch.forEach(([c, i]) => al.append(h('div', { class: 'li' }, h('b', { class: 'grow' }, c.name), h('span', { class: 'hint' }, cnt(c) + ' students'), h('button', { class: 'btn sm good', onclick: () => { cfgEdit('Restore class', cf => { delete cf.classes[i].archived; }); renderAll(); toast(c.name + ' is back on the board.'); } }, 'Restore'))));
+    p.append(al);
+  }
 }
 function parentFileHTML(pub) {
   const css = document.querySelector('style').textContent, sc = id => [...document.querySelectorAll('script[id^="' + id + '"]')].map(s => '<script>' + s.textContent.replace(/<\/script/gi, '<\\/script') + '</scr' + 'ipt>').join('');
@@ -2459,7 +2748,7 @@ function studentPage(sid, wk) {
 }
 function classPages(cls, wk) {
   const ALL = cls === 'all', cIdx = id => (S.cfg.classes || []).findIndex(c => c.id === id);
-  const ids = ALL ? Object.keys(S.students).filter(i => S.students[i].active !== false).sort((a, b) => cIdx(S.students[a].cls) - cIdx(S.students[b].cls) || S.students[a].name.localeCompare(S.students[b].name)) : classStudents(cls), cfg = S.cfg, sc = scoreCats(), clsName = ALL ? 'All classes' : (((cfg.classes || []).find(c => c.id === cls) || {}).name || cls);
+  const ids = ALL ? Object.keys(S.students).filter(i => S.students[i].active !== false && !(((S.cfg.classes || []).find(c => c.id === S.students[i].cls) || {}).archived)).sort((a, b) => cIdx(S.students[a].cls) - cIdx(S.students[b].cls) || S.students[a].name.localeCompare(S.students[b].name)) : classStudents(cls), cfg = S.cfg, sc = scoreCats(), clsName = ALL ? 'All classes' : (((cfg.classes || []).find(c => c.id === cls) || {}).name || cls);
   const stats = ids.map(id => ({ id, ws: weekStats(id, wk) }));
   let attP = 0, attN = 0; stats.forEach(s => { attP += s.ws.att.p + s.ws.att.l; attN += s.ws.att.marked; });
   const avgPts = stats.length ? stats.reduce((a, s) => a + s.ws.pts, 0) / stats.length : 0;
@@ -2850,7 +3139,7 @@ function openQuizSetup(qid) {
   const quiz = S.quizzes[qid]; if (!quiz) return;
   const play = (S.cfg.cats || []).filter(c => c.on !== false && c.type !== 'check' && c.type !== 'attendance');
   const st = { clss: new Set([S.cls]), mode: LS.get('qz_mode') === 'team' ? 'team' : 'single', how: LS.get('qz_how') === 'seat' ? 'seat' : 'all', turns: false, sel: new Set(), secs: quiz.secs ?? 20, pts: 1, cat: (play.find(c => c.id === 'participation') || play[0] || {}).id, shuffleQ: false, nt: 3, asg: {} };
-  const allIds = () => (S.cfg.classes || []).filter(c => st.clss.has(c.id)).flatMap(c => classStudents(c.id));
+  const allIds = () => activeClasses().filter(c => st.clss.has(c.id)).flatMap(c => classStudents(c.id));
   const presentOnly = () => { st.sel = new Set(allIds().filter(i => !['a', 'e'].includes(attOf(i)))); };
   presentOnly();
   const deal = () => { st.asg = {}; qShuffle([...st.sel]).forEach((sid, i) => { st.asg[sid] = i % st.nt; }); };
@@ -2859,7 +3148,7 @@ function openQuizSetup(qid) {
   const seg = (opts, cur, on) => h('div', { class: 'seg' }, opts.map(([v, l]) => h('button', { class: v === cur ? 'on' : '', onclick: () => on(v) }, l)));
   const draw = () => {
     box.innerHTML = '';
-    const cl = S.cfg.classes || [];
+    const cl = activeClasses();
     if (cl.length > 1) box.append(h('div', { class: 'fld' }, h('label', null, 'Which classes play? Choose one or both'), h('div', { class: 'seg multi' }, cl.map(c => h('button', { class: st.clss.has(c.id) ? 'on' : '', onclick: () => {
       if (st.clss.has(c.id)) { if (st.clss.size === 1) return toast('At least one class must play'); st.clss.delete(c.id); const mine = new Set(classStudents(c.id)); st.sel = new Set([...st.sel].filter(x => !mine.has(x))); }
       else { st.clss.add(c.id); classStudents(c.id).filter(i => !['a', 'e'].includes(attOf(i))).forEach(i => st.sel.add(i)); }
