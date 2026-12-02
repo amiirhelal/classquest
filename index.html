@@ -716,6 +716,20 @@ body{letter-spacing:-.005em}.hint,.sub,.meta,.pill,.btn,.chip,.tabs button,.seg 
 .scard{background:var(--paper)}
 .sscore{color:var(--brand)}
 .stag{background:var(--brand)}
+
+/* ===== class assignments (student picks their monster) ===== */
+.scenter.wide .scard{width:min(720px,100%)}
+.spick{display:grid;gap:6px;text-align:left}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;margin-top:6px}
+.spk{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px 10px;border-radius:18px;background:#fff;border:3px solid #E3D9BE;color:#1B2150;transition:transform .25s var(--spring,ease),border-color .2s,box-shadow .2s}
+.spk:active{transform:scale(.95)}
+.spk .spa{width:64px;height:78px;display:block}.spk .spa svg{width:100%;height:100%}
+.spk b{font-family:"Carter One",sans-serif;font-weight:400;font-size:15px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.spk.on{border-color:var(--brand);box-shadow:0 0 0 4px color-mix(in srgb,var(--brand) 25%,transparent);transform:translateY(-3px) scale(1.04)}
+.spk.dn{opacity:.5;filter:grayscale(.6)}.spk i{font-style:normal;font-size:11px;font-weight:800;color:#14733F}
+.spts{display:flex;align-items:center;justify-content:center;gap:10px;margin:6px auto 2px;padding:10px 18px;border-radius:99px;background:linear-gradient(90deg,#FFC83D,#FFB300);color:#3A2A00;font-weight:800;animation:soloPop .6s .9s var(--spring,ease) both;box-shadow:0 6px 0 rgba(0,0,0,.12)}
+.spts b{font-family:"Carter One",sans-serif;font-weight:400;font-size:32px}
+@media(max-width:560px){.sgrid{grid-template-columns:repeat(3,1fr)}}
 </style></head><body>
 <div id="cqload" class="on" role="status" aria-live="polite" aria-label="Loading"><div class="lw"><i class="ring"></i><i class="ring r2"></i><div class="lo"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="31" fill="#24349E"/><circle cx="32" cy="32" r="31" fill="none" stroke="#FFC83D" stroke-width="2.4"/><path d="M14 40q-4 9 3 15 3-6 5-12z" fill="#F0B13E"/><path d="M50 40q4 9-3 15-3-6-5-12z" fill="#F0B13E"/><ellipse cx="32" cy="41" rx="15.5" ry="16.5" fill="#FFE2A0"/><path d="M24 50q2 3 4 0M30 53q2 3 4 0M36 50q2 3 4 0" stroke="#F0B13E" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="24.5" cy="34" r="8" fill="#fff"/><circle cx="39.5" cy="34" r="8" fill="#fff"/><circle class="pu" cx="25.6" cy="34.6" r="4" fill="#16205F"/><circle cx="38.4" cy="34.6" r="4" fill="#16205F"/><circle cx="26.9" cy="33.2" r="1.3" fill="#fff"/><circle cx="39.7" cy="33.2" r="1.3" fill="#fff"/><path d="M29.4 39.2h5.2L32 44.4z" fill="#FF9A1F"/><path d="M20.5 20.5v6.5q11.5 6.5 23 0v-6.5z" fill="#141B55"/><path d="M32 8.5 56 17.5 32 26.5 8 17.5z" fill="#1B2475"/><path d="M32 8.5 56 17.5 32 20 8 17.5z" fill="#2E3BA8"/><circle cx="32" cy="17.8" r="1.8" fill="#FFC83D"/><path d="M32 17.8 52 20.2v8" stroke="#FFC83D" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="52" cy="30" r="2.6" fill="#FFC83D"/></svg></div><b>Little Scholars</b><span class="bar"><i></i></span></div></div>
 <script>(function(){var el=document.getElementById('cqload'),n=0,t=null,shownAt=Date.now(),ready=false,hideT=null;
@@ -3018,7 +3032,7 @@ function renderQuiz() {
     h('h3', null, qz.title),
     h('div', { class: 'qz-act' },
       h('button', { class: 'btn pri', onclick: () => openQuizSetup(id) }, 'Play live'),
-      window.__sb ? h('button', { class: 'btn', onclick: () => openAssign(id) }, h('span', { html: icon('share') }), 'Send link') : null,
+      window.__sb ? h('button', { class: 'btn', onclick: () => openAssign(id) }, h('span', { html: icon('share') }), 'Share') : null,
       h('button', { class: 'ib', title: 'Edit', 'aria-label': 'Edit', html: icon('pencil'), onclick: () => openQuizEditor(id) }),
       h('button', { class: 'ib', title: 'Delete', 'aria-label': 'Delete', html: icon('trash'), onclick: () => qDelete(id) })))));
   if (window.__sb) { const box = h('div', { id: 'asgBox' }); m.append(box); loadAsg(box); }
@@ -3545,39 +3559,92 @@ const asgLink = code => new URL('./#/q/' + code, location.href).href;
 const asgCode = () => { const a = 'abcdefghjkmnpqrstuvwxyz23456789'; let s = ''; const r = crypto.getRandomValues(new Uint8Array(8)); r.forEach(v => s += a[v % a.length]); return s; };
 async function copyText(t) { try { await navigator.clipboard.writeText(t); } catch (e) { const i = h('textarea', { style: { position: 'fixed', opacity: 0 } }, t); document.body.append(i); i.select(); try { document.execCommand('copy'); } catch (_) { } i.remove(); } toast('Link copied'); }
 function openAssign(id) {
-  const qz = S.quizzes[id], who = h('input', { type: 'text', placeholder: 'Student name, for example Abdullah (optional)', maxlength: 60, style: { width: '100%' } }), rev = h('input', { type: 'checkbox', checked: true });
-  const out = h('div'), body = h('div', null,
-    h('p', { style: { marginTop: 0 } }, 'Make a private link for “' + qz.title + '”. Anyone with the link can open the quiz and answer it, with no login. You see the marks here.'),
-    h('div', { class: 'fld' }, h('label', null, 'Who is it for?'), who),
-    h('label', { class: 'chk' }, rev, 'Show him the correct answers after he submits'), out);
-  const mo = modal('Send a quiz by link', body, { footer: close => [h('button', { class: 'btn', onclick: close }, 'Close'), h('button', { class: 'btn pri', id: 'mkLink', onclick: async e => {
-    const b = e.currentTarget; b.disabled = true; const code = asgCode();
-    const { error } = await window.__sb.from('asg').insert({ code, title: qz.title, student: who.value.trim(), quiz: { q: qz.q, secs: qz.secs || 0 }, reveal: rev.checked });
+  const qz = S.quizzes[id], cl = activeClasses();
+  const play = (S.cfg.cats || []).filter(c => c.on !== false && c.type !== 'attendance');
+  const st = { mode: 'one', pts: 1, rev: true, cat: ((play.find(c => c.id === 'participation') || play[0]) || {}).id };
+  const who = h('input', { type: 'text', placeholder: 'Student name, for example Abdullah (optional)', maxlength: 60, style: { width: '100%' } });
+  const form = h('div'), out = h('div');
+  const seg = (opts, cur, on) => h('div', { class: 'seg' }, opts.map(([v, l]) => h('button', { class: v === cur ? 'on' : '', onclick: () => { on(v); draw(); } }, l)));
+  const modes = [['one', 'One student']].concat(cl.map(c => ['c:' + c.id, 'Class ' + c.name])).concat(cl.length > 1 ? [['all', cl.length === 2 ? 'Both classes' : 'All classes']] : []);
+  const clsIds = () => st.mode === 'one' ? [] : st.mode === 'all' ? cl.map(c => c.id) : [st.mode.slice(2)];
+  const draw = () => {
+    form.innerHTML = '';
+    form.append(h('div', { class: 'fld' }, h('label', null, 'Send it to'), seg(modes, st.mode, v => { st.mode = v; })));
+    if (st.mode === 'one') {
+      form.append(h('p', { class: 'hint', style: { marginTop: 0 } }, 'A private link for one student, for example someone outside your classes. He types his name, answers, and you see his marks here.'), h('div', { class: 'fld' }, h('label', null, 'Who is it for?'), who));
+    } else {
+      const n = Object.values(S.students).filter(x => clsIds().includes(x.cls)).length;
+      form.append(h('p', { class: 'hint', style: { marginTop: 0 } }, `One link for ${st.mode === 'all' ? (cl.length === 2 ? 'both classes' : 'all classes') : 'class ' + st.mode.slice(2)} (${n} students). Each student taps his own monster, answers at home, and his points are added to his class points as soon as you open the app.`),
+        h('div', { class: 'qz-row' }, h('div', { class: 'fld' }, h('label', null, 'Points for a right answer'), seg([[0, 'No points'], [1, '+1'], [2, '+2'], [3, '+3']], st.pts, v => { st.pts = v; })),
+          st.pts ? h('div', { class: 'fld' }, h('label', null, 'Save the points to'), h('select', { onchange: e => { st.cat = e.target.value; } }, play.map(c => h('option', { value: c.id, selected: c.id === st.cat }, c.name)))) : null));
+    }
+    form.append(h('label', { class: 'chk' }, h('input', { type: 'checkbox', checked: st.rev, onchange: e => { st.rev = e.target.checked; } }), 'Show the correct answers after they submit'));
+  };
+  draw();
+  const body = h('div', null, h('p', { style: { marginTop: 0 } }, 'Share “' + qz.title + '” by link. Nobody needs to log in.'), form, out);
+  modal('Share a quiz', body, { footer: close => [h('button', { class: 'btn', onclick: close }, 'Close'), h('button', { class: 'btn pri', id: 'mkLink', onclick: async e => {
+    const b = e.currentTarget, isClass = st.mode !== 'one';
+    const ids = clsIds(), roster = isClass ? Object.keys(S.students).filter(sid => ids.includes(S.students[sid].cls)).sort((x, y) => (S.students[x].cls + S.students[x].name).localeCompare(S.students[y].cls + S.students[y].name)).map(sid => ({ id: sid, name: S.students[sid].name, cls: S.students[sid].cls, av: S.students[sid].av || null, lv: levelOf(S.tot[sid] || 0) })) : [];
+    if (isClass && !roster.length) return toast('There are no students in that class yet');
+    b.disabled = true; const code = asgCode(), nm = who.value.trim();
+    const row = { code, title: qz.title, student: isClass ? '' : nm, quiz: { q: qz.q, secs: qz.secs || 0 }, reveal: st.rev };
+    if (isClass) Object.assign(row, { kind: 'class', cat: st.pts ? st.cat : null, pts: st.pts, classes: ids, roster });
+    const { error } = await window.__sb.from('asg').insert(row);
     if (error) { toast('Could not create the link: ' + error.message); b.disabled = false; return; }
-    const link = asgLink(code), nm = who.value.trim();
-    const msg = (nm ? 'Hi ' + nm + ', ' : '') + 'please do this quiz: ' + qz.title + '\n' + link;
+    const link = asgLink(code), lbl = isClass ? (ids.length > 1 ? 'everyone' : 'class ' + ids[0]) : nm;
+    const msg = (lbl ? 'Hi ' + lbl + ', ' : '') + 'please do this quiz: ' + qz.title + (isClass ? '\nTap your name, then answer.\n' : '\n') + link;
     out.innerHTML = ''; out.append(h('div', { class: 'card', style: { marginTop: '14px' } }, h('b', null, 'Your link'), h('div', { style: { wordBreak: 'break-all', margin: '8px 0', fontWeight: 700, color: 'var(--brand)' } }, link),
       h('div', { class: 'row' }, h('button', { class: 'btn pri', onclick: () => copyText(link) }, 'Copy link'), h('a', { class: 'btn', style: { textDecoration: 'none' }, target: '_blank', rel: 'noopener', href: 'https://wa.me/?text=' + encodeURIComponent(msg) }, 'Send on WhatsApp'))));
-    b.remove(); if (S.view === 'quiz') { const bx = $('#asgBox'); if (bx) loadAsg(bx); }
+    form.classList.add('hide'); b.remove(); if (S.view === 'quiz') { const bx = $('#asgBox'); if (bx) loadAsg(bx); }
   } }, 'Create link')] });
 }
 async function loadAsg(box) {
-  box.innerHTML = ''; box.append(h('h2', { class: 'qz-h2' }, 'Sent by link'), h('div', { class: 'hint' }, 'Loading…'));
-  const [a, r] = await Promise.all([window.__sb.from('asg').select('code,title,student,closed,reveal,created_at').order('created_at', { ascending: false }), window.__sb.from('asg_res').select('id,code,name,score,total,created_at').order('created_at', { ascending: false })]);
-  box.innerHTML = ''; box.append(h('div', { class: 'row', style: { justifyContent: 'space-between' } }, h('h2', { class: 'qz-h2' }, 'Sent by link'), h('button', { class: 'btn sm', onclick: () => loadAsg(box) }, 'Refresh')));
+  box.innerHTML = ''; box.append(h('h2', { class: 'qz-h2' }, 'Shared by link'), h('div', { class: 'hint' }, 'Loading…'));
+  const [a, r] = await Promise.all([window.__sb.from('asg').select('code,title,student,closed,reveal,created_at,kind,classes,roster,cat,pts').order('created_at', { ascending: false }), window.__sb.from('asg_res').select('id,code,name,score,total,created_at,sid,pts,applied').order('created_at', { ascending: false })]);
+  box.innerHTML = ''; box.append(h('div', { class: 'row', style: { justifyContent: 'space-between' } }, h('h2', { class: 'qz-h2' }, 'Shared by link'), h('button', { class: 'btn sm', onclick: () => loadAsg(box) }, 'Refresh')));
   if (a.error || r.error) { box.append(h('div', { class: 'card' }, 'Could not load: ' + (a.error || r.error).message)); return; }
-  if (!a.data.length) { box.append(h('div', { class: 'card' }, h('p', { style: { margin: 0 } }, 'Nothing sent yet. Press “Send link” on a quiz to give it to a student. Results appear here.'))); return; }
+  if (!a.data.length) { box.append(h('div', { class: 'card' }, h('p', { style: { margin: 0 } }, 'Nothing shared yet. Press “Share” on a quiz to give it to a student, a class or both classes. Results appear here.'))); return; }
   a.data.forEach(x => {
-    const rs = r.data.filter(v => v.code === x.code), link = asgLink(x.code);
+    const rs = r.data.filter(v => v.code === x.code), link = asgLink(x.code), isC = x.kind === 'class', ros = x.roster || [];
+    const waiting = isC ? ros.filter(p => !rs.some(v => v.sid === p.id)) : [];
     const det = h('div', { class: 'hide', style: { marginTop: '12px' } });
-    rs.length ? rs.forEach(v => det.append(h('div', { class: 'li', style: { cursor: 'pointer' }, onclick: () => openAsgDetail(v) }, h('b', { class: 'grow' }, v.name), h('span', { class: 'pill ' + (v.score / v.total >= .5 ? 'ok' : 'warn') }, v.score + ' / ' + v.total), h('span', { class: 'hint' }, new Date(v.created_at).toLocaleString([], { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }))))) : det.append(h('div', { class: 'hint' }, 'No answers yet.'));
-    box.append(h('div', { class: 'card' }, h('div', { class: 'row', style: { justifyContent: 'space-between' } }, h('div', null, h('h3', { style: { fontSize: '20px' } }, x.title), h('div', { class: 'hint' }, (x.student ? 'For ' + x.student + ' · ' : '') + rs.length + ' submitted' + (x.closed ? ' · closed' : ''))),
+    rs.forEach(v => det.append(h('div', { class: 'li', style: { cursor: 'pointer' }, onclick: () => openAsgDetail(v) }, h('b', { class: 'grow' }, v.name), h('span', { class: 'pill ' + (v.score / v.total >= .5 ? 'ok' : 'warn') }, v.score + ' / ' + v.total),
+      isC && v.pts ? h('span', { class: 'pill ok' }, '+' + v.pts + (v.applied ? ' added' : ' waiting')) : null, h('span', { class: 'hint' }, new Date(v.created_at).toLocaleString([], { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })),
+      isC ? h('button', { class: 'btn sm', title: 'Let this student do it again', onclick: async e => { e.stopPropagation(); if (await ask('Let ' + v.name + ' try again?', 'His result is removed. Points already added stay in the class points: take them off on the class board if needed.', 'Allow retry', true)) { await window.__sb.from('asg_res').delete().eq('id', v.id); loadAsg(box); } } }, 'Retry') : null)));
+    if (!rs.length) det.append(h('div', { class: 'hint' }, 'No results yet.'));
+    if (waiting.length) det.append(h('div', { class: 'hint', style: { marginTop: '8px' } }, 'Not done yet: ' + waiting.map(p => p.name.split(' ')[0] + (new Set(ros.map(q => q.cls)).size > 1 ? ' (' + p.cls + ')' : '')).join(', ')));
+    const who = isC ? (x.classes && x.classes.length > 1 ? 'Classes ' + x.classes.join(' + ') : 'Class ' + (x.classes || [])[0]) + ' · ' + rs.length + ' of ' + ros.length + ' done' + (x.pts ? ' · +' + x.pts + ' per right answer' : ' · no points') : (x.student ? 'For ' + x.student + ' · ' : '') + rs.length + ' submitted';
+    box.append(h('div', { class: 'card' }, h('div', { class: 'row', style: { justifyContent: 'space-between' } }, h('div', null, h('h3', { style: { fontSize: '20px' } }, x.title), h('div', { class: 'hint' }, who + (x.closed ? ' · closed' : ''))),
       h('div', { class: 'row' }, rs.length ? h('span', { class: 'pill ok' }, 'Best ' + Math.max(...rs.map(v => v.score)) + ' / ' + rs[0].total) : null,
         h('button', { class: 'btn sm', onclick: () => det.classList.toggle('hide') }, 'Results'),
         h('button', { class: 'btn sm', onclick: () => copyText(link) }, 'Copy link'),
         h('button', { class: 'btn sm', onclick: async () => { await window.__sb.from('asg').update({ closed: !x.closed }).eq('code', x.code); loadAsg(box); } }, x.closed ? 'Open again' : 'Close'),
-        h('button', { class: 'btn sm bad', onclick: async () => { if (await ask('Delete this link?', 'The link stops working and its results are deleted.', 'Delete', true)) { await window.__sb.from('asg').delete().eq('code', x.code); loadAsg(box); } } }, 'Delete'))), det));
+        h('button', { class: 'btn sm bad', onclick: async () => { if (await ask('Delete this link?', 'The link stops working and its results are deleted. Points already added to students stay.', 'Delete', true)) { await window.__sb.from('asg').delete().eq('code', x.code); loadAsg(box); } } }, 'Delete'))), det));
   });
+}
+/* home quizzes: points students earned at home are added to their class points here, same as in class */
+let _hs = null, _hsBusy = false;
+async function homeSync() {
+  if (_hsBusy || !window.__sb || !isAdmin() || !Object.keys(S.students).length) return; _hsBusy = true;
+  try {
+    const { data: rs, error } = await window.__sb.from('asg_res').select('id,code,sid,name,pts,created_at').eq('applied', false).not('sid', 'is', null);
+    if (error || !rs || !rs.length) return;
+    const { data: as } = await window.__sb.from('asg').select('code,title,cat').in('code', [...new Set(rs.map(r => r.code))]);
+    const am = {}; (as || []).forEach(x => { am[x.code] = x; });
+    const got = [];
+    for (const r of rs) {
+      const x = am[r.code]; if (!x) continue;
+      const { data: cl } = await window.__sb.from('asg_res').update({ applied: true }).eq('id', r.id).eq('applied', false).select('id');
+      if (!cl || !cl.length) continue;
+      if (S.students[r.sid] && r.pts > 0 && x.cat && catById(x.cat)) { quizAward({ [r.sid]: r.pts }, x.cat, iso(new Date(r.created_at)), 'Home quiz (' + x.title + ')'); got.push(r); }
+    }
+    if (got.length) { toast(got.length === 1 ? `${got[0].name.split(' ')[0]} earned +${got[0].pts} at home` : `${got.length} students earned points from a home quiz`); SND.plus(); if (S.view === 'quiz') { const bx = $('#asgBox'); if (bx) loadAsg(bx); } }
+  } catch (e) { console.error(e); } finally { _hsBusy = false; }
+}
+function startHomeSync() {
+  if (_hs) return; homeSync();
+  _hs = setInterval(() => { if (!document.hidden) homeSync(); }, 20000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) homeSync(); });
 }
 async function openAsgDetail(v) {
   const { data } = await window.__sb.from('asg_res').select('detail').eq('id', v.id).single();
@@ -3658,14 +3725,24 @@ async function soloBoot(code) { window.__solo = true;
   const typeLabel = ty => ({ mc: 'Multiple choice', tf: 'True or false', gap: 'Fill in the gap', match: 'Matching', order: 'Put in order', open: 'Quick question' }[ty] || 'Question');
 
   function start() {
+    const cls = A.kind === 'class', R = A.roster || [];
     const inp = h('input', { type: 'text', maxlength: 60, placeholder: 'Type your name', autocomplete: 'name', value: A.student || '', 'aria-label': 'Your name' });
-    const go = h('button', { class: 'qbig go', onclick: () => { st.name = inp.value.trim(); if (!st.name) return; SND.unlock(); SND.tap(); st.i = 0; st.ans = []; st.streak = 0; st.ok = 0; ask(); } }, 'Start the quiz');
-    const chk = () => { go.disabled = !inp.value.trim(); }; inp.oninput = chk; chk(); inp.onkeydown = e => { if (e.key === 'Enter') go.click(); };
+    const go = h('button', { class: 'qbig go', onclick: () => { if (cls) { const r = R.find(x => x.id === st.sid); if (!r) return; st.name = r.name; } else st.name = inp.value.trim(); if (!st.name) return; SND.unlock(); SND.tap(); st.i = 0; st.ans = []; st.streak = 0; st.ok = 0; ask(); } }, 'Start the quiz');
+    let pick = null;
+    if (cls) {
+      go.disabled = true;
+      const groups = [...new Set(R.map(r => r.cls))];
+      const tile = r => h('button', { class: 'spk' + (r.done ? ' dn' : ''), disabled: !!r.done, 'aria-label': r.name + (r.done ? ', already done' : ''), onclick: e => { st.sid = r.id; SND.tap(); pick.querySelectorAll('.spk').forEach(x => x.classList.remove('on')); e.currentTarget.classList.add('on'); go.disabled = false; } },
+        h('span', { class: 'spa', html: (typeof AV !== 'undefined' ? AV.svg(r.av, r.lv || 0, r.id) : '') }), h('b', null, (r.name || '').split(' ')[0]), r.done ? h('i', null, 'Done ✓') : null);
+      pick = h('div', { class: 'spick' }, groups.map(g => h('div', null, groups.length > 1 ? h('div', { class: 'slab' }, 'Class ' + g) : null, h('div', { class: 'sgrid' }, R.filter(r => r.cls === g).map(tile)))));
+    }
     screen(h('div', { class: 'qzg-top' }, brand(), h('div', { class: 'sp' }), h('button', { class: 'qb', html: icon(SND.muted ? 'mute' : 'sound'), 'aria-label': 'Sound', onclick: e => { SND.muted = !SND.muted; e.currentTarget.innerHTML = icon(SND.muted ? 'mute' : 'sound'); } })),
-      h('div', { class: 'scenter' }, h('div', { class: 'scard sopen' }, h('div', { class: 'slogo', html: LOGO }), h('div', { class: 'stag' }, 'Quiz'), h('h1', null, A.title),
-        h('p', null, Q.length + ' question' + (Q.length > 1 ? 's' : '') + (secs ? ' · ' + secs + ' seconds each' : '') + (A.student ? ' · for ' + A.student : '')),
-        h('label', { class: 'slab' }, 'Your name'), inp, go)), foot());
-    setTimeout(() => { try { inp.focus({ preventScroll: true }); } catch (e) { } }, 300);
+      h('div', { class: 'scenter' + (cls ? ' wide' : '') }, h('div', { class: 'scard sopen' }, h('div', { class: 'slogo', html: LOGO }), h('div', { class: 'stag' }, 'Quiz'), h('h1', null, A.title),
+        h('p', null, Q.length + ' question' + (Q.length > 1 ? 's' : '') + (secs ? ' · ' + secs + ' seconds each' : '') + (cls && A.pts ? ' · +' + A.pts + ' point' + (A.pts > 1 ? 's' : '') + ' for every right answer' : '') + (!cls && A.student ? ' · for ' + A.student : '')),
+        cls ? [h('label', { class: 'slab' }, 'Tap your name'), pick] : [h('label', { class: 'slab' }, 'Your name'), inp], go)), foot());
+    if (!cls) setTimeout(() => { try { inp.focus({ preventScroll: true }); } catch (e) { } }, 300);
+    else inp.oninput = null;
+    if (!cls) { const chk = () => { go.disabled = !inp.value.trim(); }; inp.oninput = chk; chk(); inp.onkeydown = e => { if (e.key === 'Enter') go.click(); }; }
   }
 
   function ask() {
@@ -3730,14 +3807,14 @@ async function soloBoot(code) { window.__solo = true;
   async function finish() {
     clearInterval(st.timer);
     screen(h('div', { class: 'qzg-top' }, brand()), h('div', { class: 'scenter' }, h('div', { class: 'scard' }, h('div', { class: 'slogo spinning', html: LOGO }), h('h2', null, 'Sending your answers…'))), foot());
-    let r; try { r = await rpc('asg_submit', { p_code: code, p_name: st.name, p_ans: st.ans }); } catch (e) { r = null; }
+    let r; try { r = await rpc('asg_submit', { p_code: code, p_name: st.name, p_ans: st.ans, p_sid: st.sid || null }); } catch (e) { r = null; }
     if (!r) { screen(h('div', { class: 'qzg-top' }, brand()), h('div', { class: 'scenter' }, h('div', { class: 'scard' }, h('div', { class: 'slogo', html: LOGO }), h('h2', null, 'Could not send'), h('p', null, 'Check your internet. Your answers are still here.'), h('button', { class: 'qbig go', onclick: finish }, 'Try again'))), foot()); return; }
-    if (r.error) return msg('Could not send', r.error === 'closed' ? 'This quiz was closed by your teacher.' : 'Please check your name and try again.');
+    if (r.error) return msg(r.error === 'done' ? 'Already done' : 'Could not send', r.error === 'closed' ? 'This quiz was closed by your teacher.' : r.error === 'done' ? 'You already finished this quiz. Well done!' : 'Please check your name and try again.');
     const pct = r.score / r.total, stars = pct >= .9 ? 3 : pct >= .6 ? 2 : pct > 0 ? 1 : 0, big = pct === 1 ? 'Perfect score!' : pct >= .8 ? 'Excellent work!' : pct >= .5 ? 'Good job!' : 'Keep practising!';
     const num = h('span', { class: 'sn' }, '0');
     const rv = r.review ? h('div', { class: 'srv' }, h('h3', null, 'Your answers'), r.review.map((x, k) => h('div', { class: x.ok ? 'ok' : 'no' }, h('b', null, (k + 1) + '.'), x.ok ? 'Correct' : 'Not quite. Answer: ' + (Array.isArray(x.correct) ? x.correct.join(', ') : x.correct)))) : null;
     screen(h('div', { class: 'qzg-top' }, brand()), h('div', { class: 'scenter res' }, h('div', { class: 'scard sopen' }, h('div', { class: 'sstars' }, [0, 1, 2].map(k => h('i', { class: k < stars ? 'on' : '', style: { animationDelay: .5 + k * .25 + 's' }, html: '<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg>' }))),
-      h('h1', null, big), h('div', { class: 'sscore' }, num, h('small', null, ' / ' + r.total)), h('p', null, st.name + ', your teacher can see your result.'), rv)), foot());
+      h('h1', null, big), h('div', { class: 'sscore' }, num, h('small', null, ' / ' + r.total)), h('p', null, st.name + ', your teacher can see your result.'), r.pts ? h('div', { class: 'spts' }, h('b', null, '+' + r.pts), h('span', null, 'points added to your class points')) : null, rv)), foot());
     root.classList.add('done'); SND.level(); burst(root, 70);
     let n = 0; const step = () => { n = Math.min(r.score, n + Math.max(1, Math.ceil(r.score / 25))); num.textContent = n; if (n < r.score) setTimeout(step, 45); }; if (r.score) setTimeout(step, 400); else num.textContent = 0;
   }
@@ -3817,6 +3894,7 @@ async function boot() {
 function remoteChanged(keys) { recompute(); if (S.saving) return; changeCb(keys); if (S.view !== 'board') { /* keep editing views stable */ } }
 function afterLoad() {
   recompute(); ensureClass();
+  if (isAdmin() && window.__sb && typeof startHomeSync === 'function') setTimeout(startHomeSync, 1500);
   if (isAdmin()) {
     const d = LS.get('draft');
     if (d && d.docs) {
