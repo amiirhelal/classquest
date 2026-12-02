@@ -2404,6 +2404,7 @@ function renderQuiz() {
   m.append(h('div', { class: 'qz-hero' },
     h('div', null, h('h1', null, 'Quiz Arena'), h('p', null, `Show questions on the board with a countdown, tap who got it right, and watch the leaderboard move. Class ${cls ? cls.name : ''} is selected at the top.`)),
     h('div', { class: 'sp' }),
+    window.__SUPA ? h('button', { class: 'btn gold big', onclick: () => { location.href = 'spellbee.html'; } }, '🐝 Spelling Bee Arena') : null,
     h('button', { class: 'btn', onclick: openQuizImport }, 'Paste quiz'),
     h('button', { class: 'btn', onclick: () => openQuizEditor() }, 'Write it myself'),
     window.__SUPA ? h('button', { class: 'btn gold big', onclick: () => modal('Create a quiz with Claude', h('div', null, h('p', null, 'In a chat with Claude, send the topic, or upload the PDF, Word file or photos the questions must come from. Say how many questions and which types you want.'), h('p', null, 'Claude writes the quiz and adds it to this page. It appears in your list straight away, ready to play live.')), { footer: close => [h('button', { class: 'btn pri', onclick: close }, 'OK')] }) }, 'How to create a quiz') : h('button', { class: 'btn gold big', onclick: openQuizAI }, 'Create with AI')));
