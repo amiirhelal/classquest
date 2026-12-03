@@ -855,6 +855,81 @@ html{--vx:0px}html[data-nav=fwd]{--vx:36px}html[data-nav=back]{--vx:-36px}
 @keyframes lgTw{0%,84%{opacity:0;transform:scale(0) rotate(0deg)}90%{opacity:1;transform:scale(1.15) rotate(70deg)}97%,100%{opacity:0;transform:scale(0) rotate(160deg)}}
 @keyframes hmFloat{50%{transform:translateY(-7px) rotate(-1.2deg)}}
 .hm-big svg{animation-duration:6s;animation-delay:var(--ld,0s)}
+
+/* ================= MOTION SYSTEM (final layer) =================
+   One easing family, four durations, no blur filters, no overshoot except rewards.
+   --spring is calm on purpose: every older rule that used it is now consistent. */
+:root{--t-fast:160ms;--t-base:280ms;--t-slow:480ms;--t-enter:560ms;
+ --e-out:cubic-bezier(.22,1,.36,1);--e-inout:cubic-bezier(.45,0,.2,1);--e-reward:cubic-bezier(.34,1.3,.64,1);
+ --spring:cubic-bezier(.22,1,.36,1);--e-spring:cubic-bezier(.22,1,.36,1);--ease:cubic-bezier(.22,1,.36,1)}
+/* screens */
+@keyframes vIn{from{opacity:0;transform:translate3d(var(--vx),14px,0)}}
+@keyframes heroIn{from{opacity:0;transform:translateY(14px)}}
+.enter>*{animation:vIn var(--t-enter) var(--e-out) both}
+.enter>.home{animation:none}
+#main.reveal,#bar.reveal{animation:none}
+/* home */
+@keyframes logoIn{from{opacity:0;transform:translateY(16px) scale(.94)}}
+@keyframes cardIn{from{opacity:0;transform:translateY(22px)}}
+.enter .hm-big{animation:logoIn var(--t-enter) var(--e-out) both}
+.enter .hm-hero h1{animation:vIn var(--t-enter) var(--e-out) .08s both}
+.enter .hm-hero p{animation:vIn var(--t-enter) var(--e-out) .14s both}
+.enter .hm-h{animation:vIn var(--t-enter) var(--e-out) .12s both}
+.enter .hm-card{animation:cardIn var(--t-enter) var(--e-out) both}
+.enter .hm-tool{animation:vIn var(--t-enter) var(--e-out) both}
+.enter .sig{animation:vIn var(--t-enter) var(--e-out) .6s both}
+.enter .hm-card:nth-child(1){animation-delay:0.15s}.enter .hm-card:nth-child(2){animation-delay:0.22s}.enter .hm-card:nth-child(3){animation-delay:0.29s}.enter .hm-card:nth-child(4){animation-delay:0.36s}.enter .hm-tool:nth-child(1){animation-delay:0.40s}.enter .hm-tool:nth-child(2){animation-delay:0.46s}.enter .hm-tool:nth-child(3){animation-delay:0.52s}.enter .hm-tool:nth-child(4){animation-delay:0.58s}
+.hm-tool,.hm-tool .hm-i{transition-timing-function:var(--e-out)}
+.rip{opacity:.14}
+/* feedback: points and taps are the rewards, so they get the only gentle overshoot */
+@keyframes bnc{0%,100%{transform:none}40%{transform:translateY(-7px) scale(1.025)}}
+.stu.bounce{animation:bnc .42s var(--e-out)}
+@keyframes rise{0%{opacity:0;transform:translate(-50%,8px) scale(.8)}25%{opacity:1;transform:translate(-50%,-10px) scale(1.1)}100%{opacity:0;transform:translate(-50%,-54px) scale(1)}}
+/* dialogs and toasts */
+@keyframes mdin2{from{opacity:0;transform:translateY(14px) scale(.98)}}
+@keyframes tin2{from{opacity:0;transform:translateY(10px)}}
+.md{animation:mdin2 var(--t-slow) var(--e-out)}.toast{animation:tin2 var(--t-slow) var(--e-out)}.mk{animation:fade var(--t-base) var(--e-out)}
+.mk.out{animation:fOut var(--t-fast) ease forwards}.mk.out .md{animation:mdOut var(--t-base) var(--e-out) forwards}
+/* quiz arena */
+@keyframes qIn{from{opacity:0;transform:translateY(16px)}}
+@keyframes qoIn{from{opacity:0;transform:translateY(18px) scale(.97)}}
+.qzg-q{animation:qIn var(--t-enter) var(--e-out) backwards}
+.qzo-grid .qzo{animation:qoIn var(--t-enter) var(--e-out) backwards}
+.qzo-grid .qzo:nth-child(1){animation-delay:0.10s}.qzo-grid .qzo:nth-child(2){animation-delay:0.16s}.qzo-grid .qzo:nth-child(3){animation-delay:0.22s}.qzo-grid .qzo:nth-child(4){animation-delay:0.28s}
+@keyframes qOk{0%{transform:scale(1)}50%{transform:scale(1.05)}100%{transform:scale(1.02)}}
+.rev .qzo.ok{animation:qOk var(--t-slow) var(--e-inout)}
+.ring b.t{animation:none}.ring.low b.t{animation:tkn var(--t-base) var(--e-out)}
+@keyframes tkn{from{transform:scale(1.2);opacity:.6}}
+.enter .qz-grid>*{animation:vIn var(--t-enter) var(--e-out) backwards}
+/* corner logo: same calm timing, no permanent compositing layer */
+.brand .logo{will-change:auto}
+/* student result: own monster receives the points */
+.spetw{position:relative;width:132px;height:132px;margin:0 auto}
+.spet{width:100%;height:100%;animation:petIn var(--t-enter) var(--e-out) .3s backwards}
+.spet svg{width:100%;height:100%;overflow:visible;display:block}
+@keyframes petIn{from{opacity:0;transform:translateY(14px) scale(.94)}}
+.spet.got{animation:petIn var(--t-enter) var(--e-out) .3s backwards,petGot .5s var(--e-reward) 1.55s}
+@keyframes petGot{40%{transform:scale(1.07)}}
+.spfly{position:absolute;left:50%;bottom:-6px;padding:3px 14px;border-radius:99px;background:linear-gradient(90deg,#FFC83D,#FFB300);color:#3A2A00;font-family:"Carter One",sans-serif;font-size:22px;line-height:1.3;box-shadow:0 4px 0 rgba(0,0,0,.12);pointer-events:none;animation:spFly 1s var(--e-inout) .6s both}
+@keyframes spFly{0%{opacity:0;transform:translate(-50%,22px)}22%{opacity:1;transform:translate(-50%,0)}78%{opacity:1;transform:translate(-50%,-62px) scale(.85)}100%{opacity:0;transform:translate(-50%,-78px) scale(.5)}}
+/* phones and touch: drop the costly effects */
+@media(hover:none),(max-width:700px){
+ body::before,body::after{animation:none;filter:blur(36px);will-change:auto}
+ #top,.toast,.mk,.sig,.cq-login .lg{-webkit-backdrop-filter:none;backdrop-filter:none}
+ .mk{background:rgba(13,16,48,.6)}
+ .qz-hero::after{animation:none}
+ .hm-card:hover,.hm-tool:hover,.stu:hover,.qz-card:hover{--ly:0px;transform:none}
+ .hm-card::before{display:none}
+ .hm-card:active,.hm-tool:active{transform:scale(.98)}
+}
+/* reduced motion: nothing moves, everything is still visible and usable */
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ .rip,.spfly,.lg-tw,.sconf,.qz-conf{display:none!important}
+ .spin{animation:sp 1.2s linear infinite!important}
+}
+.sig{padding:12px clamp(18px,6vw,34px) 14px}.sig b{white-space:nowrap;font-size:clamp(24px,7vw,40px)}
 </style></head><body>
 <div id="cqload" class="on" role="status" aria-live="polite" aria-label="Loading"><div class="lw"><i class="ring"></i><i class="ring r2"></i><div class="lo"><svg viewBox="14 22 312 296" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lsn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E5BE8"/><stop offset="1" stop-color="#1B2682"/></linearGradient><linearGradient id="lsg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset=".55" stop-color="#FFC21A"/><stop offset="1" stop-color="#F29A00"/></linearGradient><linearGradient id="lsh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="lgr"><path d="M20 238h300l-16 28 16 28H20l16-28z"/></clipPath></defs><g class="lg-burst"><path d="M306.0 170.0L284.0 200.5L287.8 238.0L253.4 253.4L238.0 287.8L200.5 284.0L170.0 306.0L139.5 284.0L102.0 287.8L86.6 253.4L52.2 238.0L56.0 200.5L34.0 170.0L56.0 139.5L52.2 102.0L86.6 86.6L102.0 52.2L139.5 56.0L170.0 34.0L200.5 56.0L238.0 52.2L253.4 86.6L287.8 102.0L284.0 139.5z" fill="url(#lsg)"/></g><g class="lg-disc"><circle cx="170" cy="170" r="108" fill="url(#lsn)"/><circle cx="170" cy="170" r="108" fill="none" stroke="#fff" stroke-width="3" stroke-opacity=".7"/><g transform="translate(106 82) scale(2)"><circle cx="32" cy="32" r="31" fill="#24349E"/><circle cx="32" cy="32" r="31" fill="none" stroke="#FFC83D" stroke-width="2.4"/><path d="M14 40q-4 9 3 15 3-6 5-12z" fill="#F0B13E"/><path d="M50 40q4 9-3 15-3-6-5-12z" fill="#F0B13E"/><ellipse cx="32" cy="41" rx="15.5" ry="16.5" fill="#FFE2A0"/><path d="M24 50q2 3 4 0M30 53q2 3 4 0M36 50q2 3 4 0" stroke="#F0B13E" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="24.5" cy="34" r="8" fill="#fff"/><circle cx="39.5" cy="34" r="8" fill="#fff"/><circle cx="25.6" cy="34.6" r="4" fill="#16205F"/><circle cx="38.4" cy="34.6" r="4" fill="#16205F"/><circle cx="26.9" cy="33.2" r="1.3" fill="#fff"/><circle cx="39.7" cy="33.2" r="1.3" fill="#fff"/><path d="M29.4 39.2h5.2L32 44.4z" fill="#FF9A1F"/><path d="M20.5 20.5v6.5q11.5 6.5 23 0v-6.5z" fill="#141B55"/><path d="M32 8.5 56 17.5 32 26.5 8 17.5z" fill="#1B2475"/><path d="M32 8.5 56 17.5 32 20 8 17.5z" fill="#2E3BA8"/><circle cx="32" cy="17.8" r="1.8" fill="#FFC83D"/><path d="M32 17.8 52 20.2v8" stroke="#FFC83D" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="52" cy="30" r="2.6" fill="#FFC83D"/>
 </g></g><g class="lg-rib"><path d="M20 238h300l-16 28 16 28H20l16-28z" fill="#fff"/><path d="M20 238h300l-16 28 16 28H20l16-28z" fill="none" stroke="#E3E8FA" stroke-width="2"/><text x="170" y="277" text-anchor="middle" style="font-family:'Baloo 2',sans-serif;font-weight:800" font-size="38" fill="url(#lsn)">Little Scholars</text><g clip-path="url(#lgr)"><rect class="lg-sheen" x="20" y="236" width="90" height="62" fill="url(#lsh)"/></g></g><path class="lg-tw" d="M268 52l5 15 15 5-15 5-5 15-5-15-15-5 15-5z" fill="#fff"/></svg></div><span class="bar"><i></i></span></div></div>
@@ -4004,11 +4079,13 @@ async function soloBoot(code) { window.__solo = true;
     if (r.error) return msg(r.error === 'done' ? 'Already done' : 'Could not send', r.error === 'closed' ? 'This quiz was closed by your teacher.' : r.error === 'done' ? 'You already finished this quiz. Well done!' : 'Please check your name and try again.');
     const pct = r.score / r.total, stars = pct >= .9 ? 3 : pct >= .6 ? 2 : pct > 0 ? 1 : 0, big = pct === 1 ? 'Perfect score!' : pct >= .8 ? 'Excellent work!' : pct >= .5 ? 'Good job!' : 'Keep practising!';
     const num = h('span', { class: 'sn' }, '0');
+    const me = (A.roster || []).find(x => x.id === st.sid), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+    const pet = me && typeof AV !== 'undefined' ? h('div', { class: 'spetw' }, h('div', { class: 'spet' + (r.pts ? ' got' : ''), html: AV.svg(me.av, me.lv || 0, me.id) }), r.pts ? h('div', { class: 'spfly' }, '+' + r.pts) : null) : null;
     const rv = r.review ? h('div', { class: 'srv' }, h('h3', null, 'Your answers'), r.review.map((x, k) => h('div', { class: x.ok ? 'ok' : 'no' }, h('b', null, (k + 1) + '.'), x.ok ? 'Correct' : 'Not quite. Answer: ' + (Array.isArray(x.correct) ? x.correct.join(', ') : x.correct)))) : null;
     screen(h('div', { class: 'qzg-top' }, brand()), h('div', { class: 'scenter res' }, h('div', { class: 'scard sopen' }, h('div', { class: 'sstars' }, [0, 1, 2].map(k => h('i', { class: k < stars ? 'on' : '', style: { animationDelay: .5 + k * .25 + 's' }, html: '<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg>' }))),
-      h('h1', null, big), h('div', { class: 'sscore' }, num, h('small', null, ' / ' + r.total)), h('p', null, st.name + ', your teacher can see your result.'), r.pts ? h('div', { class: 'spts' }, h('b', null, '+' + r.pts), h('span', null, 'points added to your class points')) : null, rv)), foot());
+      h('h1', null, big), h('div', { class: 'sscore' }, num, h('small', null, ' / ' + r.total)), pet, h('p', null, st.name + ', your teacher can see your result.'), r.pts ? h('div', { class: 'spts' }, h('b', null, '+' + r.pts), h('span', null, 'points on their way to your monster')) : null, rv)), foot());
     root.classList.add('done'); SND.level(); burst(root, 70);
-    let n = 0; const step = () => { n = Math.min(r.score, n + Math.max(1, Math.ceil(r.score / 25))); num.textContent = n; if (n < r.score) setTimeout(step, 45); }; if (r.score) setTimeout(step, 400); else num.textContent = 0;
+    let n = 0; const step = () => { n = Math.min(r.score, n + Math.max(1, Math.ceil(r.score / 25))); num.textContent = n; if (n < r.score) setTimeout(step, 45); }; if (calm) num.textContent = r.score; else if (r.score) setTimeout(step, 400); else num.textContent = 0;
   }
   start();
 }
@@ -4150,8 +4227,7 @@ window.addEventListener('unhandledrejection', e => { try { toast('Problem: ' + (
     els.forEach(e => { e.classList.remove('enter', 'reveal'); e.style.removeProperty('--rx'); e.style.removeProperty('--ry'); });
     document.querySelectorAll('#main .grid>.stu').forEach((c, i) => c.style.setProperty('--i', Math.min(i, 24)));
     void document.body.offsetWidth;
-    const rv = !first && hub && fresh && matchMedia('(prefers-reduced-motion:no-preference)').matches;
-    els.forEach(e => { if (rv) { const r = e.getBoundingClientRect(); e.style.setProperty('--rx', (lp.x - r.left) + 'px'); e.style.setProperty('--ry', (lp.y - r.top) + 'px'); e.classList.add('reveal'); } e.classList.add('enter'); });
+    els.forEach(e => e.classList.add('enter'));
     clearTimeout(window.__enT); window.__enT = setTimeout(() => els.forEach(e => e.classList.remove('enter', 'reveal')), 2200);
   };
   addEventListener('resize', () => { clearTimeout(window.__rz); window.__rz = setTimeout(() => { Object.keys(prev).forEach(k => delete prev[k]); place(); }, 120); });
@@ -4184,7 +4260,7 @@ window.addEventListener('unhandledrejection', e => { try { toast('Problem: ' + (
     document.addEventListener('pointermove', e => {
       const c = e.target.closest && e.target.closest('.hm-card'); if (!c || calm()) return;
       const r = c.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
-      c.style.setProperty('--ty', ((px - .5) * 12).toFixed(2) + 'deg'); c.style.setProperty('--tx', ((.5 - py) * 10).toFixed(2) + 'deg');
+      c.style.setProperty('--ty', ((px - .5) * 5).toFixed(2) + 'deg'); c.style.setProperty('--tx', ((.5 - py) * 4).toFixed(2) + 'deg');
       c.style.setProperty('--gx', (px * 100).toFixed(1) + '%'); c.style.setProperty('--gy', (py * 100).toFixed(1) + '%');
     }, { passive: true });
     document.addEventListener('pointerout', e => { const c = e.target.closest && e.target.closest('.hm-card'); if (c && !c.contains(e.relatedTarget)) { c.style.removeProperty('--ty'); c.style.removeProperty('--tx'); } });
