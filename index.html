@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Little Scholars</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#24349E"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Little Scholars"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Carter+One&family=Baloo+2:wght@800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Carter+One&family=Baloo+2:wght@800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Carter+One&family=Baloo+2:wght@800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 <style>:root{--card:#fff;--bg2:#E6EBFA;--bgimg:none;--hdr:#fff;--onbrand:#fff;--toast:#1B2150;--ink:#1B2150;--ink2:#5A6190;--ink3:#8A90B5;--bg:#EEF2FA;--card:#fff;--line:#DDE4F3;--brand:#2B3FC2;--brand2:#E7EBFB;--good:#1F9D55;--good2:#E3F6EC;--bad:#EF5668;--bad2:#FDE8EB;--gold:#FFC83D;--r:20px;--sh:0 1px 2px rgba(27,33,80,.06),0 8px 24px rgba(27,33,80,.07)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg) var(--bgimg);background-attachment:fixed;color:var(--ink);font-family:"Plus Jakarta Sans",Candara,"Segoe UI",system-ui,sans-serif;font-size:16px;line-height:1.4}
@@ -777,7 +777,7 @@ body{letter-spacing:-.005em}.hint,.sub,.meta,.pill,.btn,.chip,.tabs button,.seg 
 </g><path d="M20 238h300l-16 28 16 28H20l16-28z" fill="#fff"/><path d="M20 238h300l-16 28 16 28H20l16-28z" fill="none" stroke="#E3E8FA" stroke-width="2"/><text x="170" y="277" text-anchor="middle" style="font-family:'Baloo 2',sans-serif;font-weight:800" font-size="38" fill="url(#lsn)">Little Scholars</text></svg></div><span class="bar"><i></i></span></div></div>
 <script>(function(){var el=document.getElementById('cqload'),n=0,t=null,shownAt=Date.now(),ready=false,hideT=null;
 function show(){clearTimeout(hideT);el.classList.add('on');shownAt=Date.now()}
-function hide(){var w=Math.max(0,650-(Date.now()-shownAt));clearTimeout(hideT);hideT=setTimeout(function(){if(n<=0&&ready)el.classList.remove('on')},w)}
+function hide(){var w=Math.max(0,350-(Date.now()-shownAt));clearTimeout(hideT);hideT=setTimeout(function(){if(n<=0&&ready)el.classList.remove('on')},w)}
 window.CQL={show:show,hide:hide,ready:function(){ready=true;hide()}};
 var of=window.fetch;if(of)window.fetch=function(){var a=arguments,u=String(a[0]&&a[0].url||a[0]);var track=/supabase\.co/.test(u);if(!track)return of.apply(this,a);n++;
 var done=function(){n--;if(n<=0){n=0;clearTimeout(t);t=null;if(ready)hide()}};var p=of.apply(this,a);p.then(done,done);return p};
