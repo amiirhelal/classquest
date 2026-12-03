@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Little Scholars</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#24349E"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Little Scholars"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Carter+One&family=Baloo+2:wght@800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Carter+One&family=Baloo+2:wght@800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+<link rel="preconnect" href="https://jrluhlbmqvxrpzuzdgih.supabase.co" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Carter+One&family=Baloo+2:wght@800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Carter+One&family=Baloo+2:wght@800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 <style>:root{--card:#fff;--bg2:#E6EBFA;--bgimg:none;--hdr:#fff;--onbrand:#fff;--toast:#1B2150;--ink:#1B2150;--ink2:#5A6190;--ink3:#8A90B5;--bg:#EEF2FA;--card:#fff;--line:#DDE4F3;--brand:#2B3FC2;--brand2:#E7EBFB;--good:#1F9D55;--good2:#E3F6EC;--bad:#EF5668;--bad2:#FDE8EB;--gold:#FFC83D;--r:20px;--sh:0 1px 2px rgba(27,33,80,.06),0 8px 24px rgba(27,33,80,.07)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg) var(--bgimg);background-attachment:fixed;color:var(--ink);font-family:"Plus Jakarta Sans",Candara,"Segoe UI",system-ui,sans-serif;font-size:16px;line-height:1.4}
@@ -1248,12 +1248,15 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       Object.keys(cache).forEach(p => { if (!seen.has(p)) apply(p, null, true); });
     } catch (e) { console.warn('sync', e); }
   }
+  const pre = { p: null, t: 0 };
+  const usePre = async () => (pre.p && Date.now() - pre.t < 15000) ? await pre.p : null;
   const db = {
     doc(path) {
       return {
         path, id: path.split('/').pop(),
         async get() {
           if (!role) { if (path.startsWith('pub/')) { const { data, error } = await sb.rpc('get_pub', { p_code: path.slice(4) }); if (error) throw error; return snap(path, data); } return snap(path, null); }
+          const rows = await usePre(); if (rows) { const r = rows.find(x => x.path === path); return snap(path, r ? r.data : null); }
           const { data, error } = await sb.from('docs').select('data').eq('path', path).maybeSingle(); if (error) throw error; return snap(path, data ? data.data : null);
         },
         async set(d) { const v = JSON.parse(JSON.stringify(d)); const { error } = await sb.from('docs').upsert({ path, data: v }); if (error) throw error; apply(path, v, false); },
@@ -1265,7 +1268,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       return {
         onSnapshot(next, err) {
           const s = { coll: c, next }; subs.push(s);
-          sb.from('docs').select('path,data').like('path', c + '/%').then(({ data, error }) => {
+          (async () => { const rows = await usePre(); return rows ? { data: rows.filter(r => r.path.startsWith(c + '/')), error: null } : await sb.from('docs').select('path,data').like('path', c + '/%'); })().then(({ data, error }) => {
             if (error) return err && err(error);
             const rows = (data || []).filter(r => isColl(c, r.path)); rows.forEach(r => { cache[r.path] = JSON.stringify(r.data); });
             next({ docChanges: () => rows.map(r => ({ type: 'added', doc: snap(r.path, r.data) })), docs: rows.map(r => snap(r.path, r.data)) });
@@ -1290,7 +1293,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   const ready = (async () => {
     let { data: { session } } = await sb.auth.getSession();
     if (!session && wantTeacher()) { if (await loginScreen()) ({ data: { session } } = await sb.auth.getSession()); }
-    if (session) { role = await getRole(); if (!role) { await sb.auth.signOut(); session = null; await loginScreen('This account is not a Little Scholars teacher.'); location.reload(); return new Promise(() => { }); } }
+    if (session) { pre.t = Date.now(); pre.p = sb.from('docs').select('path,data').then(r => r.error ? null : r.data, () => null); role = await getRole(); if (!role) { await sb.auth.signOut(); session = null; await loginScreen('This account is not a Little Scholars teacher.'); location.reload(); return new Promise(() => { }); } }
     if (role) { sb.auth.getUser().then(r => { window.__ACCOUNT.mail = (r.data.user || {}).email || ''; }); live(); setInterval(resync, 60000); document.addEventListener('visibilitychange', () => { if (!document.hidden) resync(); }); }
   })();
   const user = { isOwner: async () => { await ready; return role === 'owner'; }, canEdit: async () => { await ready; return role === 'editor'; } };
