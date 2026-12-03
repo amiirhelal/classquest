@@ -1073,6 +1073,16 @@ html{--vx:0px}html[data-nav=fwd]{--vx:36px}html[data-nav=back]{--vx:-36px}
 /* reading pack and result screens: allow selecting/copying text and long-press */
 .qzg.pkm,.qzg.pkm *,.qzg.done,.qzg.done *{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 .qzg.pkm button,.qzg.pkm .hear,.qzg.done button{-webkit-user-select:none;user-select:none}
+
+/* show/hide the reading text while answering */
+.pk-tog{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:60;font-family:inherit;font-weight:800;font-size:17px;border:0;border-radius:999px;padding:14px 22px;background:#FFC83D;color:#1B2150;box-shadow:0 10px 24px rgba(0,0,0,.35);cursor:pointer;transition:transform var(--t-fast) var(--e-out)}
+.pk-tog:active{transform:scale(.96)}
+.pk-sheet{position:fixed;left:0;right:0;bottom:0;z-index:55;height:58vh;display:flex;flex-direction:column;background:#EEF2FA;border-radius:24px 24px 0 0;box-shadow:0 -12px 36px rgba(0,0,0,.4);transform:translateY(105%);visibility:hidden;transition:transform var(--t-base) var(--e-out),visibility 0s linear var(--t-base);padding:12px 12px 84px;overflow-y:auto;color:#1B2150}
+.pk-sheet.open{transform:none;visibility:visible;transition:transform var(--t-base) var(--e-out)}
+.pk-sheet-h{font-family:"Carter One",sans-serif;font-size:20px;padding:2px 6px 8px}
+.pk-sheet .pk-card{box-shadow:none;margin:0}
+body.pk-sheet-on .pk{padding-bottom:62vh}
+@media(prefers-reduced-motion:reduce){.pk-sheet{transition:none}}
 </style></head><body>
 <div id="cqload" class="on" role="status" aria-live="polite" aria-label="Loading"><div class="lw"><i class="ring"></i><i class="ring r2"></i><div class="lo"><svg viewBox="14 22 312 296" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lsn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E5BE8"/><stop offset="1" stop-color="#1B2682"/></linearGradient><linearGradient id="lsg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset=".55" stop-color="#FFC21A"/><stop offset="1" stop-color="#F29A00"/></linearGradient><linearGradient id="lsh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="lgr"><path d="M20 238h300l-16 28 16 28H20l16-28z"/></clipPath></defs><g class="lg-burst"><path d="M306.0 170.0L284.0 200.5L287.8 238.0L253.4 253.4L238.0 287.8L200.5 284.0L170.0 306.0L139.5 284.0L102.0 287.8L86.6 253.4L52.2 238.0L56.0 200.5L34.0 170.0L56.0 139.5L52.2 102.0L86.6 86.6L102.0 52.2L139.5 56.0L170.0 34.0L200.5 56.0L238.0 52.2L253.4 86.6L287.8 102.0L284.0 139.5z" fill="url(#lsg)"/></g><g class="lg-disc"><circle cx="170" cy="170" r="108" fill="url(#lsn)"/><circle cx="170" cy="170" r="108" fill="none" stroke="#fff" stroke-width="3" stroke-opacity=".7"/><g transform="translate(106 82) scale(2)"><circle cx="32" cy="32" r="31" fill="#24349E"/><circle cx="32" cy="32" r="31" fill="none" stroke="#FFC83D" stroke-width="2.4"/><path d="M14 40q-4 9 3 15 3-6 5-12z" fill="#F0B13E"/><path d="M50 40q4 9-3 15-3-6-5-12z" fill="#F0B13E"/><ellipse cx="32" cy="41" rx="15.5" ry="16.5" fill="#FFE2A0"/><path d="M24 50q2 3 4 0M30 53q2 3 4 0M36 50q2 3 4 0" stroke="#F0B13E" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="24.5" cy="34" r="8" fill="#fff"/><circle cx="39.5" cy="34" r="8" fill="#fff"/><circle cx="25.6" cy="34.6" r="4" fill="#16205F"/><circle cx="38.4" cy="34.6" r="4" fill="#16205F"/><circle cx="26.9" cy="33.2" r="1.3" fill="#fff"/><circle cx="39.7" cy="33.2" r="1.3" fill="#fff"/><path d="M29.4 39.2h5.2L32 44.4z" fill="#FF9A1F"/><path d="M20.5 20.5v6.5q11.5 6.5 23 0v-6.5z" fill="#141B55"/><path d="M32 8.5 56 17.5 32 26.5 8 17.5z" fill="#1B2475"/><path d="M32 8.5 56 17.5 32 20 8 17.5z" fill="#2E3BA8"/><circle cx="32" cy="17.8" r="1.8" fill="#FFC83D"/><path d="M32 17.8 52 20.2v8" stroke="#FFC83D" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="52" cy="30" r="2.6" fill="#FFC83D"/>
 </g></g><g class="lg-rib"><path d="M20 238h300l-16 28 16 28H20l16-28z" fill="#fff"/><path d="M20 238h300l-16 28 16 28H20l16-28z" fill="none" stroke="#E3E8FA" stroke-width="2"/><text x="170" y="277" text-anchor="middle" style="font-family:'Baloo 2',sans-serif;font-weight:800" font-size="38" fill="url(#lsn)">Little Scholars</text><g clip-path="url(#lgr)"><rect class="lg-sheen" x="20" y="236" width="90" height="62" fill="url(#lsh)"/></g></g><path class="lg-tw" d="M268 52l5 15 15 5-15 5-5 15-5-15-15-5 15-5z" fill="#fff"/></svg></div><span class="bar"><i></i></span></div></div>
@@ -4455,12 +4465,15 @@ async function soloBoot(code) { window.__solo = true;
     };
     const build = (i, q) => q.type === 'match' ? matchQ(i, q) : q.type === 'order' ? orderQ(i, q) : mcQ(i, q);
     /* reading part */
-    const meaning = h('div', { class: 'pk-mean' }, 'Tap a ', h('b', null, 'highlighted'), ' word to hear it and see what it means.');
-    const showW = v => { meaning.innerHTML = ''; meaning.classList.add('on'); meaning.append(h('b', null, v.w), ' ', v.d, v.e ? h('em', null, 'Example: ' + v.e) : null); TTSX.say([{ t: v.w, rate: .55 }, { t: v.w }, v.d, 'For example: ' + v.e]); };
     const re = V.length ? new RegExp('\\b(' + V.map(v => v.w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')\\b', 'gi') : null;
-    const storyCard = h('div', { class: 'pk-card pk-story' }, h('div', { class: 'pk-ls' }, TTSX.ok ? [TTSX.btn(() => STORY, 'Listen to the text'), TTSX.slowBtn(), TTSX.stopBtn()] : null));
-    STORY.forEach((t, k) => { const p = h('p', null, h('span', { class: 'pn' }, k + 1)); let last = 0, m; if (re) re.lastIndex = 0; while (re && (m = re.exec(t))) { p.append(t.slice(last, m.index)); const v = byW[m[0].toLowerCase()]; p.append(h('button', { class: 'vw', type: 'button', onclick: () => showW(v) }, m[0])); last = m.index + m[0].length; } p.append(t.slice(last)); storyCard.append(p); });
-    storyCard.append(meaning);
+    const mkStory = () => {
+      const meaning = h('div', { class: 'pk-mean' }, 'Tap a ', h('b', null, 'highlighted'), ' word to hear it and see what it means.');
+      const showW = v => { meaning.innerHTML = ''; meaning.classList.add('on'); meaning.append(h('b', null, v.w), ' ', v.d, v.e ? h('em', null, 'Example: ' + v.e) : null); TTSX.say([{ t: v.w, rate: .55 }, { t: v.w }, v.d, 'For example: ' + v.e]); };
+      const card = h('div', { class: 'pk-card pk-story' }, h('div', { class: 'pk-ls' }, TTSX.ok ? [TTSX.btn(() => STORY, 'Listen to the text'), TTSX.slowBtn(), TTSX.stopBtn()] : null));
+      STORY.forEach((t, k) => { const p = h('p', null, h('span', { class: 'pn' }, k + 1)); let last = 0, m; if (re) re.lastIndex = 0; while (re && (m = re.exec(t))) { p.append(t.slice(last, m.index)); const v = byW[m[0].toLowerCase()]; p.append(h('button', { class: 'vw', type: 'button', onclick: () => showW(v) }, m[0])); last = m.index + m[0].length; } p.append(t.slice(last)); card.append(p); });
+      card.append(meaning); return card;
+    };
+    const storyCard = mkStory();
     const skillsCard = (A.skills || []).length ? h('div', { class: 'pk-card' }, h('h3', null, 'Skills in this pack'), h('p', { class: 'pk-note' }, 'Read how each skill works. The questions will check them.'), A.skills.map(x => h('div', { class: 'pk-sk' }, h('b', null, x.t), h('p', null, x.x)))) : null;
     const wordsCard = V.length ? h('div', { class: 'pk-card' }, h('h3', null, 'Power Words'), TTSX.ok ? h('div', { class: 'pk-ls' }, TTSX.btn(() => V.flatMap(v => [{ t: v.w, rate: .5 }, { t: v.w }, v.d, 'For example: ' + v.e]), 'Listen to all the words')) : null,
       V.map(v => h('div', { class: 'pk-w' }, h('div', { class: 'wh' }, h('b', null, v.w), TTSX.ok ? TTSX.btn(() => [{ t: v.w, rate: .5 }, { t: v.w }, v.d, 'For example: ' + v.e], 'Hear it') : null), h('span', null, v.d), v.e ? h('em', null, 'Example: ' + v.e) : null))) : null;
@@ -4468,11 +4481,13 @@ async function soloBoot(code) { window.__solo = true;
     const sect = {}; (A.sect || []).forEach(x => { sect[x.at] = x; });
     Q.forEach((q, i) => { if (sect[i]) qwrap.append(h('div', { class: 'pk-sect' }, h('h2', null, sect[i].t), h('p', null, sect[i].s))); qwrap.append(build(i, q)); });
     const done = h('button', { class: 'qbig go', style: { margin: '18px auto 8px', display: 'block' }, onclick: () => results() }, 'See my results'); qwrap.append(done);
-    const ready = h('button', { class: 'qbig go pk-ready', onclick: () => { ready.remove(); qwrap.classList.remove('hide'); TTSX.stop(); setTimeout(() => qwrap.scrollIntoView({ behavior: calmMo() ? 'auto' : 'smooth', block: 'start' }), 60); } }, 'I have read everything. Show the questions');
+    const sheet = h('div', { class: 'pk-sheet', role: 'region', 'aria-label': 'The text' }, h('div', { class: 'pk-sheet-h' }, h('b', null, 'The text')), (() => { const c = mkStory(); c.classList.add('in'); return c; })());
+    const tog = h('button', { class: 'pk-tog hide', type: 'button', 'aria-expanded': 'false', onclick: () => { const on = !sheet.classList.contains('open'); sheet.classList.toggle('open', on); tog.setAttribute('aria-expanded', String(on)); tog.textContent = on ? 'Hide the text' : 'Show the text'; document.body.classList.toggle('pk-sheet-on', on); if (!on) TTSX.stop(); SND.tap(); } }, 'Show the text');
+    const ready = h('button', { class: 'qbig go pk-ready', onclick: () => { ready.remove(); qwrap.classList.remove('hide'); tog.classList.remove('hide'); TTSX.stop(); setTimeout(() => qwrap.scrollIntoView({ behavior: calmMo() ? 'auto' : 'smooth', block: 'start' }), 60); } }, 'I have read everything. Show the questions');
     screen(top, h('div', { class: 'pk' }, h('h2', { class: 'pk-title' }, A.title), h('p', { class: 'pk-sub' }, 'Read first. Then answer the questions below. Tap any word to hear it.'),
       TTSX.ok ? h('div', { class: 'pk-ls c' }, TTSX.btn(() => [A.title, ...STORY, ...V.flatMap(v => [v.w, v.d, 'For example: ' + v.e]), ...Q.flatMap((q, i) => qSpeech(i + 1, q))], 'Listen to everything'), TTSX.slowBtn(), TTSX.stopBtn()) : null,
       skillsCard, storyCard, wordsCard, ready, qwrap), foot());
-    root.classList.add('pkm'); hud();
+    root.append(sheet, tog); root.classList.add('pkm'); hud();
     async function results() {
       TTSX.stop(); clearInterval(st.timer);
       screen(h('div', { class: 'qzg-top' }, brand()), h('div', { class: 'scenter' }, h('div', { class: 'scard' }, h('div', { class: 'slogo spinning', html: LOGOF }), h('h2', null, 'Sending your answers…'))), foot());
