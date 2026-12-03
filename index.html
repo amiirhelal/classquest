@@ -3485,7 +3485,7 @@ function gOrderEl(q, i) {
 function gGo(i, rev) {
   G.i = Math.max(0, i); clearInterval(G.timer); clearTimeout(G.spinT); G.paused = false;
   if ((G.mode === 'seat' || (G.mode === 'team' && G.turns)) && !rev && !G.spun[G.i]) { G.phase = 'spin'; return gSpin(); }
-  G.phase = rev ? 'rev' : 'ask';
+  G.phase = rev ? 'rev' : 'ask'; if (!rev) G.left = G.secs;
   const q = G.qs[G.i], sp = gSpeakers(G.i), ty = qType(q), judge = G.mode === 'seat' || (G.mode === 'team' && G.turns);
   G.root.innerHTML = ''; G.root.classList.remove('done');
   const top = gTopBar(rev);
