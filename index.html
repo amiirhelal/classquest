@@ -939,6 +939,42 @@ html{--vx:0px}html[data-nav=fwd]{--vx:36px}html[data-nav=back]{--vx:-36px}
 .spw.bounce{animation:bnc .5s var(--e-out)}
 .spw .pop{top:30px;z-index:9;color:#FFC83D;font-size:24px}
 @media(max-width:520px){.spw .spwa{width:32px;height:32px}.spw .spwn{font-size:17px}.qzg.solo .qzg-top .prog{min-width:30px}}
+
+/* ===== skills progress: rings + dashboard ===== */
+.skr{margin:12px 0 4px;padding:14px 14px 12px;border-radius:24px;color:#fff;background:linear-gradient(135deg,var(--brand),color-mix(in srgb,var(--brand) 62%,#14173f));box-shadow:var(--sh)}
+.skr-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.skr-h b{font-family:"Carter One",sans-serif;font-weight:400;font-size:18px}
+.seg.sm{display:inline-flex;background:rgba(255,255,255,.16);border-radius:12px;padding:3px}
+.seg.sm button,.seg.dk button{border:0;background:none;color:#fff;font:700 13px inherit;font-family:inherit;padding:6px 12px;border-radius:9px;cursor:pointer;transition:background var(--t-fast) var(--e-out),color var(--t-fast) var(--e-out)}
+.seg.sm button.on,.seg.dk button.on{background:#fff;color:var(--brand)}
+.skr-row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 2px 4px;scrollbar-width:none}
+.skr-row::-webkit-scrollbar{display:none}
+.skr-i{flex:none;width:72px;display:flex;flex-direction:column;align-items:center;gap:6px;scroll-snap-align:start;text-align:center}
+.skr-i span{font-size:12px;font-weight:700;line-height:1.15;max-width:72px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ringb{position:relative;width:62px;height:62px}
+.ringb svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ringb .rb{fill:none;stroke:rgba(255,255,255,.22);stroke-width:9}
+.ringb .rf{fill:none;stroke-width:9;stroke-linecap:round;transition:stroke-dasharray var(--t-slow) var(--e-out)}
+.ringb b{position:absolute;inset:0;display:grid;place-items:center;font-size:14px;font-weight:800}
+.skr-i.em{opacity:.7}
+.dsh{display:grid;gap:14px;padding:4px 0 24px}
+.dsh-hero{padding:20px;border-radius:24px;color:#fff;background:linear-gradient(135deg,#1c2250,#0f1230);box-shadow:var(--sh)}
+.dsh-hero small{opacity:.8;font-size:14px;font-weight:600}
+.dsh-hero h1{font-size:30px;margin:2px 0 14px}
+.seg.dk{display:inline-flex;background:rgba(255,255,255,.12);border-radius:14px;padding:4px}
+.dsh-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+@media(max-width:560px){.dsh-g{grid-template-columns:1fr 1fr}.dsh-t b{font-size:14px}.dsh-n{font-size:34px}}
+.dsh-c{position:relative;background:var(--card);border-radius:22px;padding:16px 16px 14px;box-shadow:var(--sh);overflow:hidden;animation:cardIn var(--t-enter) var(--e-out) both}
+.dsh-c::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--cc)}
+.dsh-t{display:flex;align-items:center;gap:10px;min-width:0}
+.dsh-t b{font-size:15px;line-height:1.15}
+.dsh-i{flex:none;width:34px;height:34px;border-radius:11px;background:var(--cc);color:#fff;display:grid;place-items:center}
+.dsh-i .ic{width:19px;height:19px;stroke:#fff;fill:none}
+.dsh-n{font-family:"Carter One",sans-serif;font-size:40px;line-height:1.1;margin:10px 0 6px;color:var(--ink)}
+.dsh-n small{font-size:18px;opacity:.7;margin-left:2px}
+.dsh-b{height:9px;border-radius:9px;background:var(--bg2);overflow:hidden}
+.dsh-b i{display:block;height:100%;border-radius:9px;background:var(--cc);transition:width var(--t-slow) var(--e-out)}
+.dsh-s{margin-top:8px;font-size:13px;font-weight:600;color:var(--ink2)}
 </style></head><body>
 <div id="cqload" class="on" role="status" aria-live="polite" aria-label="Loading"><div class="lw"><i class="ring"></i><i class="ring r2"></i><div class="lo"><svg viewBox="14 22 312 296" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lsn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E5BE8"/><stop offset="1" stop-color="#1B2682"/></linearGradient><linearGradient id="lsg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset=".55" stop-color="#FFC21A"/><stop offset="1" stop-color="#F29A00"/></linearGradient><linearGradient id="lsh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="lgr"><path d="M20 238h300l-16 28 16 28H20l16-28z"/></clipPath></defs><g class="lg-burst"><path d="M306.0 170.0L284.0 200.5L287.8 238.0L253.4 253.4L238.0 287.8L200.5 284.0L170.0 306.0L139.5 284.0L102.0 287.8L86.6 253.4L52.2 238.0L56.0 200.5L34.0 170.0L56.0 139.5L52.2 102.0L86.6 86.6L102.0 52.2L139.5 56.0L170.0 34.0L200.5 56.0L238.0 52.2L253.4 86.6L287.8 102.0L284.0 139.5z" fill="url(#lsg)"/></g><g class="lg-disc"><circle cx="170" cy="170" r="108" fill="url(#lsn)"/><circle cx="170" cy="170" r="108" fill="none" stroke="#fff" stroke-width="3" stroke-opacity=".7"/><g transform="translate(106 82) scale(2)"><circle cx="32" cy="32" r="31" fill="#24349E"/><circle cx="32" cy="32" r="31" fill="none" stroke="#FFC83D" stroke-width="2.4"/><path d="M14 40q-4 9 3 15 3-6 5-12z" fill="#F0B13E"/><path d="M50 40q4 9-3 15-3-6-5-12z" fill="#F0B13E"/><ellipse cx="32" cy="41" rx="15.5" ry="16.5" fill="#FFE2A0"/><path d="M24 50q2 3 4 0M30 53q2 3 4 0M36 50q2 3 4 0" stroke="#F0B13E" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="24.5" cy="34" r="8" fill="#fff"/><circle cx="39.5" cy="34" r="8" fill="#fff"/><circle cx="25.6" cy="34.6" r="4" fill="#16205F"/><circle cx="38.4" cy="34.6" r="4" fill="#16205F"/><circle cx="26.9" cy="33.2" r="1.3" fill="#fff"/><circle cx="39.7" cy="33.2" r="1.3" fill="#fff"/><path d="M29.4 39.2h5.2L32 44.4z" fill="#FF9A1F"/><path d="M20.5 20.5v6.5q11.5 6.5 23 0v-6.5z" fill="#141B55"/><path d="M32 8.5 56 17.5 32 26.5 8 17.5z" fill="#1B2475"/><path d="M32 8.5 56 17.5 32 20 8 17.5z" fill="#2E3BA8"/><circle cx="32" cy="17.8" r="1.8" fill="#FFC83D"/><path d="M32 17.8 52 20.2v8" stroke="#FFC83D" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="52" cy="30" r="2.6" fill="#FFC83D"/>
 </g></g><g class="lg-rib"><path d="M20 238h300l-16 28 16 28H20l16-28z" fill="#fff"/><path d="M20 238h300l-16 28 16 28H20l16-28z" fill="none" stroke="#E3E8FA" stroke-width="2"/><text x="170" y="277" text-anchor="middle" style="font-family:'Baloo 2',sans-serif;font-weight:800" font-size="38" fill="url(#lsn)">Little Scholars</text><g clip-path="url(#lgr)"><rect class="lg-sheen" x="20" y="236" width="90" height="62" fill="url(#lsh)"/></g></g><path class="lg-tw" d="M268 52l5 15 15 5-15 5-5 15-5-15-15-5 15-5z" fill="#fff"/></svg></div><span class="bar"><i></i></span></div></div>
@@ -2051,7 +2087,7 @@ function h(tag, attrs, ...kids) {
     if (v == null || v === false) continue;
     if (k === 'class') e.className = v; else if (k === 'html') e.innerHTML = v;
     else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
-    else if (k === 'style' && typeof v === 'object') Object.assign(e.style, v);
+    else if (k === 'style' && typeof v === 'object') { for (const [sk, sv] of Object.entries(v)) { if (sk.startsWith('--')) e.style.setProperty(sk, sv); else e.style[sk] = sv; } }
     else e.setAttribute(k, v === true ? '' : v);
   }
   for (const c of kids.flat(3)) { if (c == null || c === false) continue; e.append(c.nodeType ? c : document.createTextNode(c)); }
@@ -2174,7 +2210,7 @@ const RATE_COL = ['#B8BFDA', '#EF5668', '#F2A413', '#4FA3E8', '#1F9D55'];
 /* ================= state ================= */
 const S = { base: {},
   role: 'loading', cfg: clone(DEFAULT_CFG), students: {}, recs: {}, wks: {},
-  cls: null, date: null, mode: (LS.get('mode') === 'fast' ? 'fast' : 'stu'), sel: 'participation', sign: 1, view: 'board', tot: {},
+  cls: null, date: null, mode: (LS.get('mode') === 'fast' ? 'fast' : 'stu'), rp: (LS.get('rp') === 'week' ? 'week' : 'day'), dp: (['week', 'month', 'term'].includes(LS.get('dp')) ? LS.get('dp') : 'month'), sel: 'participation', sign: 1, view: 'board', tot: {},
   dirty: new Set(), hist: [], hp: 0, saving: false, pubAll: false, removedCodes: [], loaded: 0, parent: null
 };
 const isAdmin = () => S.role === 'owner' || S.role === 'editor';
@@ -2528,7 +2564,7 @@ function renderTop() { if (window.__solo) return;
   if (S.role === 'owner' || S.role === 'editor') top.append(h('span', { class: 'pill', style: { background: '#E1F6E9', color: '#0B7A3E', fontSize: '12px' } }, (S.role === 'owner' ? 'Owner' : 'Editor') + ' · ' + (window.CQ_BUILD || '')));
   const HOME = S.view === 'home';
   const tabs = h('div', { class: 'tabs vt' });
-  [['board', 'Class board'], ...(isAdmin() ? [['quiz', 'Quiz Arena']] : []), ['reports', 'Reports'], ...(isAdmin() ? [['manage', 'Manage']] : [])].forEach(([v, t]) => tabs.append(h('button', { class: S.view === v ? 'on' : '', onclick: () => { S.view = v; renderAll(); } }, t)));
+  [['board', 'Class board'], ['dash', 'Dashboard'], ...(isAdmin() ? [['quiz', 'Quiz Arena']] : []), ['reports', 'Reports'], ...(isAdmin() ? [['manage', 'Manage']] : [])].forEach(([v, t]) => tabs.append(h('button', { class: S.view === v ? 'on' : '', onclick: () => { S.view = v; renderAll(); } }, t)));
   if (!HOME) top.append(tabs);
   const cl = h('div', { class: 'tabs ct' });
   activeClasses().forEach(c => cl.append(h('button', { class: S.cls === c.id ? 'on' : '', onclick: () => { S.cls = c.id; renderAll(); } }, c.name)));
@@ -2599,7 +2635,7 @@ function fx(sid, eff, cat, lvlUp, lvl) {
 }
 
 /* ---- main board ---- */
-function renderAll() { if (window.__solo) return; ensureClass(); renderTop(); if (S.role === 'parent') return renderParent(); const v = S.view; if (v === 'home') renderHome(); else if (v === 'board') renderBoard(); else if (v === 'quiz' && isAdmin()) renderQuiz(); else if (v === 'reports') renderReports(); else if (v === 'manage' && isAdmin()) renderManage(); else { S.view = 'home'; renderHome(); } }
+function renderAll() { if (window.__solo) return; ensureClass(); renderTop(); if (S.role === 'parent') return renderParent(); const v = S.view; if (v === 'home') renderHome(); else if (v === 'board') renderBoard(); else if (v === 'dash') renderDash(); else if (v === 'quiz' && isAdmin()) renderQuiz(); else if (v === 'reports') renderReports(); else if (v === 'manage' && isAdmin()) renderManage(); else { S.view = 'home'; renderHome(); } }
 function renderBoard() {
   const bar = $('#bar'), main = $('#main'); bar.innerHTML = ''; main.innerHTML = '';
   const ids = classStudents(S.cls), wk = weekStart(S.date), admin = isAdmin();
@@ -2609,7 +2645,7 @@ function renderBoard() {
   const hero = h('div', { class: 'hero' }, h('h1', null, 'Class ' + (cl ? cl.name : '')), h('span', { class: 'meta' }, `${ids.length} students · ${present} present on ${fmtDay(S.date)}`));
   const wc = cats().filter(c => c.weekly && c.on !== false);
   if (wc.length) wc.forEach(c => { const n = S.wks[wk] && S.wks[wk].names && S.wks[wk].names[c.id]; hero.append(h('button', { class: 'wkskill', disabled: !admin, onclick: () => nameWeekly(c, wk), html: icon(c.icon) + `<span>${esc(c.name)} this week: <b>${esc(n || (admin ? 'tap to name it' : 'not set'))}</b></span>` })); });
-  bar.append(hero);
+  bar.append(hero); if (ids.length) bar.append(skillRings(ids));
   if (!isSchoolDay(S.date)) bar.append(h('div', { class: 'hint' }, 'This is not a school day in your settings, but you can still record.'));
   if (admin) {
     if (!catById(S.sel) || catById(S.sel).on === false) S.sel = (activeCats()[0] || {}).id;
@@ -2861,6 +2897,83 @@ function renderHome() {
   wrap.append(tools);
   wrap.append(h('div', { class: 'sig lt' }, h('small', null, 'Little Scholars · Owner'), h('b', null, (S.cfg.teacher || 'Mr. Amir Helal'))));
   main.append(wrap);
+}
+
+/* ===== Skills progress: rings on the class board + Dashboard tab ===== */
+function periodDays(kind, date) {
+  const dow = S.cfg.days || [0, 1, 2, 3, 4], t = date, out = [];
+  let from;
+  if (kind === 'day') from = t;
+  else if (kind === 'week') from = weekStart(t);
+  else if (kind === 'month') from = t.slice(0, 8) + '01';
+  else from = S.cfg.week1 || addDays(t, -120);
+  for (let d = from; d <= t; d = addDays(d, 1)) if (dow.includes(fromISO(d).getDay())) out.push(d);
+  return out;
+}
+function skillAgg(ids, days) {
+  const out = {};
+  activeCats().forEach(c => { out[c.id] = { cat: c, done: 0, total: 0, pts: 0, who: 0, days: 0 }; });
+  const seen = {};
+  for (const day of days) {
+    const wk = weekStart(day);
+    for (const sid of ids) {
+      const r = getRec(sid, wk), d = r && r.days && r.days[day]; if (!d) continue;
+      for (const c of activeCats()) {
+        const o = out[c.id];
+        if (c.type === 'attendance') { if (d.att) { o.total++; if (d.att === 'p' || d.att === 'l') o.done++; seen[c.id + day] = 1; } continue; }
+        const e = d.c && d.c[c.id]; if (!e) continue;
+        const p = e.p || 0, n = e.n || 0;
+        if (c.type === 'check') { if (p || n) { o.total++; if (p) o.done++; } }
+        else { o.pts += (p - n) * (c.w ?? 1); if (p) o.who++; }
+        seen[c.id + day] = 1;
+      }
+    }
+  }
+  activeCats().forEach(c => { out[c.id].days = days.filter(d => seen[c.id + d]).length; });
+  return out;
+}
+function ringSVG(frac, col) {
+  const f = Math.max(0, Math.min(1, frac));
+  return `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" class="rb"/><circle cx="50" cy="50" r="42" class="rf" pathLength="100" style="stroke:${col};stroke-dasharray:${(f * 100).toFixed(1)} 100"/></svg>`;
+}
+/* class board: one ring per skill */
+function skillRings(ids) {
+  const kind = S.rp === 'week' ? 'week' : 'day', days = periodDays(kind, S.date), A = skillAgg(ids, days), N = ids.length;
+  const wrap = h('div', { class: 'skr' });
+  wrap.append(h('div', { class: 'skr-h' }, h('b', null, kind === 'day' ? (S.date === today() ? 'Today' : fmtDay(S.date)) + ' at a glance' : 'This week at a glance'),
+    h('div', { class: 'seg sm' }, [['day', 'Day'], ['week', 'Week']].map(([k, t]) => h('button', { class: kind === k ? 'on' : '', onclick: () => { S.rp = k; LS.set('rp', k); const bx = wrap.parentNode; renderBoard(); } }, t)))));
+  const row = h('div', { class: 'skr-row' });
+  activeCats().forEach(c => {
+    const a = A[c.id]; let done, total, lab;
+    if (c.type === 'check' || c.type === 'attendance') { done = a.done; total = c.type === 'attendance' && kind === 'day' ? N : a.total; }
+    else if (kind === 'day') { done = a.who; total = N; }
+    else { done = a.pts; total = 0; }
+    const empty = c.type === 'count' && kind === 'week' ? !a.pts && !a.days : !total;
+    const txt = empty ? '–' : c.type === 'count' && kind === 'week' ? String(a.pts) : done + '/' + total;
+    const frac = empty ? 0 : c.type === 'count' && kind === 'week' ? Math.min(1, a.who / Math.max(1, N * Math.max(1, days.length)) * 3) : done / total;
+    row.append(h('div', { class: 'skr-i' + (empty ? ' em' : ''), title: c.name }, h('div', { class: 'ringb', html: ringSVG(frac, '#fff') + '<b>' + esc(txt) + '</b>' }), h('span', null, (c.short || c.name).replace(/^Homework: /, 'HW ').split(/ & | and /)[0])));
+  });
+  wrap.append(row);
+  return wrap;
+}
+/* Dashboard tab */
+function renderDash() {
+  const bar = $('#bar'), main = $('#main'); bar.innerHTML = ''; main.innerHTML = '';
+  const ids = classStudents(S.cls); if (!S.cls) { main.append(h('div', { class: 'empty' }, h('h2', null, 'No classes yet'))); return; }
+  const kind = S.dp || 'month', t = today(), days = periodDays(kind, t), A = skillAgg(ids, days), cl = (S.cfg.classes || []).find(c => c.id === S.cls);
+  const MN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const sub = (cl ? cl.name : '') + ' · ' + (kind === 'week' ? 'This week' : kind === 'month' ? MN[fromISO(t).getMonth()] + ' ' + fromISO(t).getFullYear() : 'This term');
+  main.append(h('div', { class: 'dsh' },
+    h('div', { class: 'dsh-hero' }, h('small', null, sub), h('h1', null, 'Class dashboard'),
+      h('div', { class: 'seg dk' }, [['week', 'This week'], ['month', 'Month'], ['term', 'Term']].map(([k, tt]) => h('button', { class: kind === k ? 'on' : '', onclick: () => { S.dp = k; LS.set('dp', k); renderDash(); } }, tt)))),
+    h('div', { class: 'dsh-g' }, ...activeCats().map(c => {
+      const a = A[c.id], pc = c.type === 'check' || c.type === 'attendance', per = a.total ? Math.round(100 * a.done / a.total) : null;
+      let big, note;
+      if (pc) { big = per == null ? '–' : per + '%'; note = a.total ? (c.type === 'attendance' ? `${a.done} of ${a.total} student-days` : `${a.done} of ${a.total} checked`) : 'Not recorded yet'; if (c.type === 'check' && a.total) { const miss = a.total - a.done; if (miss) note += ` · ${miss} missed`; } }
+      else { big = a.days ? String(a.pts) : '–'; note = a.days ? `${(a.pts / Math.max(1, ids.length) / a.days).toFixed(1)} per student per lesson` : 'Not recorded yet'; }
+      return h('div', { class: 'dsh-c', style: { '--cc': c.color } }, h('div', { class: 'dsh-t' }, h('span', { class: 'dsh-i', html: icon(c.icon) }), h('b', null, c.name)), h('div', { class: 'dsh-n' }, big.replace('%', ''), big.includes('%') ? h('small', null, '%') : null),
+        pc ? h('div', { class: 'dsh-b' }, h('i', { style: { width: (per || 0) + '%' } })) : null, h('div', { class: 'dsh-s' }, note));
+    }))));
 }
 
 /* ================= manage (admin) ================= */
