@@ -3350,7 +3350,7 @@ function edToQ(x) {
   if (x.type === 'order') return { ...b, items: x.items.split('\n') };
   return { ...b, ans: x.ans };
 }
-function openQuizEditor(id, seed) {
+function openQuizEditor(id, seed, ext) {
   const old = seed ? clone(seed) : id ? clone(S.quizzes[id]) : { title: '', topic: '', secs: 20, q: [{ type: 'mc', t: '', o: ['', '', '', ''], a: 0 }] };
   const q = old.q.map(edFromQ);
   const title = h('input', { type: 'text', value: old.title, placeholder: 'Quiz title', style: { width: '100%' }, maxlength: 80 });
@@ -3377,10 +3377,10 @@ function openQuizEditor(id, seed) {
     box.append(h('button', { class: 'btn', onclick: () => { q.push({ type: 'mc', t: '', o: ['', '', '', ''], a: 0, ans: '', pairs: [['', ''], ['', ''], ['', ''], ['', '']], items: '', why: '' }); draw(); setTimeout(() => box.lastChild.previousSibling.querySelector('textarea').focus(), 30); } }, '+ Add question'));
   };
   draw();
-  modal(seed ? 'Check your quiz' : id ? 'Edit quiz' : 'New quiz', h('div', null, seed ? h('p', { class: 'hint', style: { marginTop: 0 } }, 'The AI wrote these questions from your request. Read them, change anything you like, then press Save quiz. Nothing is saved until you do.') : null, h('div', { class: 'fld' }, h('label', null, 'Title'), title), h('div', { class: 'qz-row' }, h('div', { class: 'fld' }, h('label', null, 'Topic'), topic), h('div', { class: 'fld' }, h('label', null, 'Timer'), secs)), box), {
+  modal(ext ? ext.title : seed ? 'Check your quiz' : id ? 'Edit quiz' : 'New quiz', h('div', null, seed && !ext ? h('p', { class: 'hint', style: { marginTop: 0 } }, 'The AI wrote these questions from your request. Read them, change anything you like, then press Save quiz. Nothing is saved until you do.') : null, h('div', { class: 'fld' }, h('label', null, 'Title'), title), h('div', { class: 'qz-row' }, h('div', { class: 'fld' }, h('label', null, 'Topic'), topic), h('div', { class: 'fld' }, h('label', null, 'Timer'), secs)), box), {
     size: 'mid', sticky: true, footer: close => [h('button', { class: 'btn', onclick: close }, 'Cancel'), h('button', {
       class: 'btn pri', onclick: async () => {
-        try { const doc = qNormQuiz({ title: title.value || 'Untitled quiz', topic: topic.value, secs: +secs.value, q: q.map(edToQ) }); if (id) doc.made = old.made || doc.made; if (await qSave(id || uid(), doc)) { close(); toast('Quiz saved'); } }
+        try { const doc = qNormQuiz({ title: title.value || 'Untitled quiz', topic: topic.value, secs: +secs.value, q: q.map(edToQ) }); if (ext) { if (await ext.save(doc)) { close(); toast('Changes saved'); } return; } if (id) doc.made = old.made || doc.made; if (await qSave(id || uid(), doc)) { close(); toast('Quiz saved'); } }
         catch (e) { toast(e.message); }
       }
     }, 'Save quiz')]
@@ -3745,6 +3745,36 @@ function openAssign(id) {
     form.classList.add('hide'); b.remove(); if (S.view === 'quiz') { const bx = $('#asgBox'); if (bx) loadAsg(bx); }
   } }, 'Create link')] });
 }
+async function openAsgEdit(x, box, nDone) {
+  const { data: row, error } = await window.__sb.from('asg').select('title,quiz,reveal,pts,cat,kind').eq('code', x.code).single();
+  if (error || !row) return toast('Could not open it: ' + (error ? error.message : 'not found'));
+  const isC = row.kind === 'class', play = (S.cfg.cats || []).filter(c => c.on !== false && c.type !== 'attendance');
+  const st = { title: row.title, secs: Number((row.quiz || {}).secs) || 0, rev: !!row.reveal, pts: row.pts || 0, cat: row.cat || ((play.find(c => c.id === 'participation') || play[0]) || {}).id };
+  const upd = async patch => { const { error: er } = await window.__sb.from('asg').update(patch).eq('code', x.code); if (er) { toast('Could not save: ' + er.message); return false; } loadAsg(box); return true; };
+  const seg = (opts, cur, on) => h('div', { class: 'seg' }, opts.map(([v, l]) => h('button', { class: v === cur ? 'on' : '', onclick: () => { on(v); draw(); } }, l)));
+  const form = h('div'), ti = h('input', { type: 'text', value: st.title, maxlength: 80, style: { width: '100%' }, oninput: e => { st.title = e.target.value; } });
+  const draw = () => {
+    form.innerHTML = '';
+    form.append(h('div', { class: 'fld' }, h('label', null, 'Title'), ti),
+      h('div', { class: 'fld' }, h('label', null, 'Time per question'), seg(QSECS.map(v => [v, v ? v + 's' : 'Off']), st.secs, v => { st.secs = v; })));
+    if (isC) form.append(h('div', { class: 'qz-row' }, h('div', { class: 'fld' }, h('label', null, 'Points for a right answer'), seg([[0, 'No points'], [1, '+1'], [2, '+2'], [3, '+3']], st.pts, v => { st.pts = v; })),
+      st.pts ? h('div', { class: 'fld' }, h('label', null, 'Save the points to'), h('select', { onchange: e => { st.cat = e.target.value; } }, play.map(c => h('option', { value: c.id, selected: c.id === st.cat }, c.name)))) : null));
+    form.append(h('label', { class: 'chk' }, h('input', { type: 'checkbox', checked: st.rev, onchange: e => { st.rev = e.target.checked; } }), 'Show the correct answers after they submit'));
+  };
+  draw();
+  const note = nDone ? h('p', { class: 'hint' }, `${nDone} ${nDone === 1 ? 'student has' : 'students have'} already finished. Changes apply to students who open the link or submit from now on. Results and points already given do not change.`) : null;
+  modal('Edit shared quiz', h('div', null, h('p', { style: { marginTop: 0 } }, 'The link stays the same. Students who already have it will see your changes next time they open it.'), form, note,
+    h('div', { class: 'row', style: { marginTop: '10px' } }, h('button', { class: 'btn', onclick: () => {
+      const q = row.quiz || {};
+      st.close(); openQuizEditor(null, { title: st.title, topic: '', secs: st.secs, q: q.q || [], made: Date.now() }, { title: 'Edit the questions', save: doc => upd({ title: doc.title, quiz: { ...q, q: doc.q, secs: doc.secs } }) });
+    } }, 'Edit questions…'))),
+    { footer: close => { st.close = close; return [h('button', { class: 'btn', onclick: close }, 'Cancel'), h('button', { class: 'btn pri', onclick: async e => {
+      const b = e.currentTarget; b.disabled = true;
+      const patch = { title: st.title.trim() || row.title, quiz: { ...(row.quiz || {}), secs: st.secs }, reveal: st.rev };
+      if (isC) { patch.pts = st.pts; patch.cat = st.pts ? st.cat : null; }
+      if (await upd(patch)) { close(); toast('Saved. The same link now has your changes'); } else b.disabled = false;
+    } }, 'Save changes')]; } });
+}
 async function loadAsg(box) {
   box.innerHTML = ''; box.append(h('h2', { class: 'qz-h2' }, 'Shared by link'), h('div', { class: 'hint' }, 'Loading…'));
   const [a, r] = await Promise.all([window.__sb.from('asg').select('code,title,student,closed,reveal,created_at,kind,classes,roster,cat,pts').order('created_at', { ascending: false }), window.__sb.from('asg_res').select('id,code,name,score,total,created_at,sid,pts,applied').order('created_at', { ascending: false })]);
@@ -3765,6 +3795,7 @@ async function loadAsg(box) {
       h('div', { class: 'row' }, rs.length ? h('span', { class: 'pill ok' }, 'Best ' + Math.max(...rs.map(v => v.score)) + ' / ' + rs[0].total) : null,
         h('button', { class: 'btn sm', onclick: () => det.classList.toggle('hide') }, 'Results'),
         h('button', { class: 'btn sm', onclick: () => copyText(link) }, 'Copy link'),
+        h('button', { class: 'btn sm', onclick: () => openAsgEdit(x, box, rs.length) }, 'Edit'),
         h('button', { class: 'btn sm', onclick: async () => { await window.__sb.from('asg').update({ closed: !x.closed }).eq('code', x.code); loadAsg(box); } }, x.closed ? 'Open again' : 'Close'),
         h('button', { class: 'btn sm bad', onclick: async () => { if (await ask('Delete this link?', 'The link stops working and its results are deleted. Points already added to students stay.', 'Delete', true)) { await window.__sb.from('asg').delete().eq('code', x.code); loadAsg(box); } } }, 'Delete'))), det));
   });
