@@ -945,7 +945,7 @@ html{--vx:0px}html[data-nav=fwd]{--vx:36px}html[data-nav=back]{--vx:-36px}
 .skr-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
 .skr-h b{font-family:"Carter One",sans-serif;font-weight:400;font-size:18px}
 .seg.sm{display:inline-flex;background:rgba(255,255,255,.16);border-radius:12px;padding:3px}
-.seg.sm button,.seg.dk button{border:0;background:none;color:#fff;font:700 13px inherit;font-family:inherit;padding:6px 12px;border-radius:9px;cursor:pointer;transition:background var(--t-fast) var(--e-out),color var(--t-fast) var(--e-out)}
+.seg.sm button,.seg.dk button{border:0;background:none;color:#fff;font-weight:700;font-size:13px;font-family:inherit;padding:6px 12px;border-radius:9px;cursor:pointer;transition:background var(--t-fast) var(--e-out),color var(--t-fast) var(--e-out)}
 .seg.sm button.on,.seg.dk button.on{background:#fff;color:var(--brand)}
 .skr-row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 2px 4px;scrollbar-width:none}
 .skr-row::-webkit-scrollbar{display:none}
@@ -1008,7 +1008,7 @@ html{--vx:0px}html[data-nav=fwd]{--vx:36px}html[data-nav=back]{--vx:-36px}
 .gd-note{font-size:16px;color:#5A6190;margin:0 0 10px}
 .gd-sk{background:#EEF2FA;border-radius:16px;padding:12px 14px;margin:0 0 10px}.gd-sk b{font-size:18px}.gd-sk p{margin:4px 0 0;font-size:17px;line-height:1.45}
 .gd-bar{display:flex;gap:8px;margin:0 0 10px}.gd-bar .qb,.gd-wh .qb{background:#E7EBFB;color:#2B3FC2}
-.gd-story p{position:relative;padding-left:30px}.gd-story .pn{position:absolute;left:0;top:3px;width:22px;height:22px;border-radius:50%;background:#2B3FC2;color:#fff;font:800 12px/22px inherit;text-align:center}
+.gd-story p{position:relative;padding-left:30px}.gd-story .pn{position:absolute;left:0;top:3px;width:22px;height:22px;border-radius:50%;background:#2B3FC2;color:#fff;font-weight:800;font-size:12px;line-height:22px;text-align:center}
 .vw{font:inherit;color:#1B2150;background:#FFE08A;border:0;border-bottom:3px solid #F5A524;border-radius:6px;padding:0 4px;cursor:pointer}
 .vw:active{background:#FFC83D}
 .gd-mean{position:sticky;bottom:0;margin-top:8px;background:#EEF2FA;border-radius:14px;padding:12px 14px;font-size:17px;line-height:1.4}
@@ -1017,6 +1017,19 @@ html{--vx:0px}html[data-nav=fwd]{--vx:36px}html[data-nav=back]{--vx:-36px}
 .gd-wh{display:flex;align-items:center;justify-content:space-between;gap:8px}.gd-wh b{font-size:20px;color:#2B3FC2}
 .gd-ready{margin-top:6px;width:100%}
 .gd-open{width:100%;margin-bottom:12px}.gd-open.dn{opacity:.75}
+
+.listen{font-weight:700;font-size:14px;font-family:inherit;border:0;border-radius:999px;padding:7px 14px;background:#E7EBFB;color:#2B3FC2;cursor:pointer;transition:background var(--t-fast) var(--e-out)}
+.listen.on{background:#2B3FC2;color:#fff}
+.abar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;justify-content:center}
+.hear{flex:none;width:34px;height:34px;border-radius:50%;display:inline-grid;place-items:center;background:rgba(255,255,255,.25);color:#fff;margin-left:auto;cursor:pointer;font-style:normal}
+.hear .ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.qzo .hear{margin-left:auto}
+.smrow span,.sord .qzm span{min-width:0}
+.smrow .hear{background:#E7EBFB;color:#2B3FC2;width:28px;height:28px;margin-left:6px;vertical-align:middle}.qzm .hear{background:rgba(0,0,0,.08);color:inherit}
+
+.qzg.solo .qzo-grid{grid-template-columns:repeat(auto-fit,minmax(0,1fr))}.qzg.solo .qzo{min-width:0}.qzg.solo .qzo span{min-width:0;flex:1 1 auto;overflow-wrap:break-word}
+.listen{font-family:inherit}
+@media(max-width:620px){.qzg.solo .qzo-grid,.qzg.solo .qzo-grid.n2,.qzg.solo .qzo-grid.n3,.qzg.solo .qzo-grid.n4{grid-template-columns:1fr}.qzg.solo .qzo{padding:12px 14px;gap:10px;min-height:64px;font-size:clamp(17px,4.6vw,22px)}.qzg.solo .qzo b{width:38px;height:38px;font-size:20px}}
 </style></head><body>
 <div id="cqload" class="on" role="status" aria-live="polite" aria-label="Loading"><div class="lw"><i class="ring"></i><i class="ring r2"></i><div class="lo"><svg viewBox="14 22 312 296" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lsn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E5BE8"/><stop offset="1" stop-color="#1B2682"/></linearGradient><linearGradient id="lsg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset=".55" stop-color="#FFC21A"/><stop offset="1" stop-color="#F29A00"/></linearGradient><linearGradient id="lsh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="lgr"><path d="M20 238h300l-16 28 16 28H20l16-28z"/></clipPath></defs><g class="lg-burst"><path d="M306.0 170.0L284.0 200.5L287.8 238.0L253.4 253.4L238.0 287.8L200.5 284.0L170.0 306.0L139.5 284.0L102.0 287.8L86.6 253.4L52.2 238.0L56.0 200.5L34.0 170.0L56.0 139.5L52.2 102.0L86.6 86.6L102.0 52.2L139.5 56.0L170.0 34.0L200.5 56.0L238.0 52.2L253.4 86.6L287.8 102.0L284.0 139.5z" fill="url(#lsg)"/></g><g class="lg-disc"><circle cx="170" cy="170" r="108" fill="url(#lsn)"/><circle cx="170" cy="170" r="108" fill="none" stroke="#fff" stroke-width="3" stroke-opacity=".7"/><g transform="translate(106 82) scale(2)"><circle cx="32" cy="32" r="31" fill="#24349E"/><circle cx="32" cy="32" r="31" fill="none" stroke="#FFC83D" stroke-width="2.4"/><path d="M14 40q-4 9 3 15 3-6 5-12z" fill="#F0B13E"/><path d="M50 40q4 9-3 15-3-6-5-12z" fill="#F0B13E"/><ellipse cx="32" cy="41" rx="15.5" ry="16.5" fill="#FFE2A0"/><path d="M24 50q2 3 4 0M30 53q2 3 4 0M36 50q2 3 4 0" stroke="#F0B13E" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="24.5" cy="34" r="8" fill="#fff"/><circle cx="39.5" cy="34" r="8" fill="#fff"/><circle cx="25.6" cy="34.6" r="4" fill="#16205F"/><circle cx="38.4" cy="34.6" r="4" fill="#16205F"/><circle cx="26.9" cy="33.2" r="1.3" fill="#fff"/><circle cx="39.7" cy="33.2" r="1.3" fill="#fff"/><path d="M29.4 39.2h5.2L32 44.4z" fill="#FF9A1F"/><path d="M20.5 20.5v6.5q11.5 6.5 23 0v-6.5z" fill="#141B55"/><path d="M32 8.5 56 17.5 32 26.5 8 17.5z" fill="#1B2475"/><path d="M32 8.5 56 17.5 32 20 8 17.5z" fill="#2E3BA8"/><circle cx="32" cy="17.8" r="1.8" fill="#FFC83D"/><path d="M32 17.8 52 20.2v8" stroke="#FFC83D" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="52" cy="30" r="2.6" fill="#FFC83D"/>
 </g></g><g class="lg-rib"><path d="M20 238h300l-16 28 16 28H20l16-28z" fill="#fff"/><path d="M20 238h300l-16 28 16 28H20l16-28z" fill="none" stroke="#E3E8FA" stroke-width="2"/><text x="170" y="277" text-anchor="middle" style="font-family:'Baloo 2',sans-serif;font-weight:800" font-size="38" fill="url(#lsn)">Little Scholars</text><g clip-path="url(#lgr)"><rect class="lg-sheen" x="20" y="236" width="90" height="62" fill="url(#lsh)"/></g></g><path class="lg-tw" d="M268 52l5 15 15 5-15 5-5 15-5-15-15-5 15-5z" fill="#fff"/></svg></div><span class="bar"><i></i></span></div></div>
@@ -4099,12 +4112,37 @@ async function openAsgDetail(v) {
   modal(v.name + ' · ' + v.score + ' / ' + v.total, lst, { size: 'mid' });
 }
 
+/* read-aloud (same idea as the practice packs): speak lists of lines, slow voice, tap any word to hear it */
+const TTSX = {
+  ok: 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined', slow: false, voice: null, tok: 0,
+  clean: t => String(t == null ? '' : t).replace(/_{2,}/g, ' blank ').replace(/<[^>]+>/g, ' ').replace(/[“”]/g, '"').replace(/\s+/g, ' ').trim(),
+  pick() { try { const vs = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang)); const pref = [v => /en[-_]US/i.test(v.lang) && /natural|online|google|aria|jenny|samantha/i.test(v.name), v => /en[-_]GB/i.test(v.lang) && /natural|online|google|daniel/i.test(v.name), v => /en[-_]US/i.test(v.lang), () => true]; for (const p of pref) { const v = vs.find(p); if (v) return v; } } catch (e) { } return null; },
+  stop() { this.tok++; if (this.ok) try { speechSynthesis.cancel(); } catch (e) { } document.querySelectorAll('.listen.on').forEach(e => e.classList.remove('on')); },
+  say(list, btn) {
+    if (!this.ok) { if (typeof toast === 'function') toast('Sound is not available on this device'); return; }
+    this.stop(); if (btn) btn.classList.add('on'); const tok = this.tok, items = list.map(x => typeof x === 'string' ? { t: x } : x).filter(x => this.clean(x.t)); let i = 0;
+    const next = () => { if (tok !== this.tok) return; if (i >= items.length) { if (btn) btn.classList.remove('on'); return; } const it = items[i++], u = new SpeechSynthesisUtterance(this.clean(it.t)); u.lang = 'en-US'; u.rate = it.rate || (this.slow ? .62 : .9); const v = this.voice || (this.voice = this.pick()); if (v) u.voice = v; u.onend = next; u.onerror = next; speechSynthesis.speak(u); };
+    setTimeout(next, 50);
+  },
+  btn(get, label) { const b = h('button', { class: 'listen', type: 'button' }, label); b.onclick = () => { if (b.classList.contains('on')) { this.stop(); return; } this.say(get(), b); }; return b; },
+  slowBtn() { const b = h('button', { class: 'listen', type: 'button', 'aria-pressed': String(this.slow) }, 'Slow voice: ' + (this.slow ? 'on' : 'off')); b.onclick = () => { this.slow = !this.slow; b.textContent = 'Slow voice: ' + (this.slow ? 'on' : 'off'); b.setAttribute('aria-pressed', this.slow); b.classList.toggle('on', this.slow); }; return b; },
+  stopBtn() { const b = h('button', { class: 'listen', type: 'button' }, 'Stop'); b.onclick = () => this.stop(); return b; },
+  hear(t) { const s = h('i', { class: 'hear', role: 'button', tabindex: 0, 'aria-label': 'Hear this', html: icon('sound') }); s.onclick = e => { e.stopPropagation(); this.say([t]); }; s.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); this.say([t]); } }; return s; }
+};
+function wordAtPoint(x, y) {
+  let r = null; if (document.caretRangeFromPoint) r = document.caretRangeFromPoint(x, y); else if (document.caretPositionFromPoint) { const p = document.caretPositionFromPoint(x, y); if (p) { r = document.createRange(); r.setStart(p.offsetNode, p.offset); } }
+  if (!r || r.startContainer.nodeType !== 3) return null; const t = r.startContainer.textContent; let a = r.startOffset, b = a; const W = c => /[A-Za-z0-9’'-]/.test(c || '');
+  while (a > 0 && W(t[a - 1])) a--; while (b < t.length && W(t[b])) b++; const rg = document.createRange(); rg.setStart(r.startContainer, a); rg.setEnd(r.startContainer, b);
+  if (![...rg.getClientRects()].some(q => x >= q.left - 3 && x <= q.right + 3 && y >= q.top - 3 && y <= q.bottom + 3)) return null;
+  const w = t.slice(a, b).replace(/^['’-]+|['’-]+$/g, ''); return w && /[A-Za-z]/.test(w) ? w : null;
+}
+document.addEventListener('click', e => { if (!window.__solo && !document.querySelector('.qzg')) return; if (e.target.closest('button,select,textarea,input,a,.hear,.listen,.toast,.qzo,.qzm,.vw')) return; if (!e.target.closest('.qzg-q,.gd-story,.stoy-b,.srv')) return; const w = wordAtPoint(e.clientX, e.clientY); if (w) TTSX.say([w]); });
+
 /* learn-first guide that belongs to a quiz: skills explained, the story with tap-to-learn key words, then the word list */
 function showGuide(doc, o = {}) {
   const old = document.querySelector('.stoy'); if (old) old.remove();
-  const TTS = 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
-  const say = (t, rate) => { if (!TTS) return; try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(String(t).replace(/<[^>]+>/g, ' ')); u.lang = 'en-US'; u.rate = rate || .9; speechSynthesis.speak(u); } catch (e) { } };
-  const stop = () => { if (TTS) try { speechSynthesis.cancel(); } catch (e) { } };
+  const TTS = TTSX.ok;
+  const say = (t, rate) => TTSX.say([{ t, rate }]), stop = () => TTSX.stop();
   const close = () => { stop(); ov.classList.add('out'); setTimeout(() => ov.remove(), 190); };
   const V = doc.vocab || [], byW = {}; V.forEach(v => { byW[v.w.toLowerCase()] = v; });
   const meaning = h('div', { class: 'gd-mean' }, 'Tap a ', h('b', null, 'highlighted'), ' word to see what it means and hear it.');
@@ -4119,7 +4157,7 @@ function showGuide(doc, o = {}) {
   const sec = (title, ...kids) => h('section', { class: 'gd-s' }, h('h3', null, title), ...kids);
   const body = h('div', { class: 'stoy-b' });
   if ((doc.skills || []).length) body.append(sec('Skills in this quiz', h('p', { class: 'gd-note' }, 'Read how each skill works. The questions will check them.'), ...doc.skills.map(s => h('div', { class: 'gd-sk' }, h('b', null, s.t), h('p', null, s.x)))));
-  if ((doc.story || []).length) body.append(sec('The story', h('div', { class: 'gd-bar' }, TTS ? h('button', { class: 'qb', onclick: () => say(doc.story.join(' ')) }, 'Listen') : null, TTS ? h('button', { class: 'qb', onclick: stop }, 'Stop') : null), storyBox, meaning));
+  if ((doc.story || []).length) body.append(sec('The story', h('div', { class: 'gd-bar' }, TTS ? [TTSX.btn(() => doc.story, 'Listen to the story'), TTSX.slowBtn(), TTSX.stopBtn()] : null), storyBox, meaning));
   if (V.length) body.append(sec('Key words', ...V.map(v => h('div', { class: 'gd-w' }, h('div', { class: 'gd-wh' }, h('b', null, v.w), TTS ? h('button', { class: 'qb', onclick: () => { say(v.w, .6); setTimeout(() => say(v.d + (v.e ? '. For example: ' + v.e : '')), 1200); } }, 'Hear it') : null), h('span', null, v.d), v.e ? h('em', null, 'Example: ' + v.e) : null))));
   if (o.gate) body.append(h('button', { class: 'qbig go gd-ready', onclick: () => { close(); if (o.onReady) o.onReady(); } }, 'I have read everything. Start the questions'));
   const ov = h('div', { class: 'stoy', role: 'dialog', 'aria-label': 'Learn first', onclick: e => { if (e.target === ov && !o.gate) close(); } },
@@ -4248,8 +4286,9 @@ async function soloBoot(code) { window.__solo = true;
     if (!cls) { const chk = () => upd(); inp.oninput = chk; chk(); inp.onkeydown = e => { if (e.key === 'Enter') go.click(); }; }
   }
 
+  const qSpeech = (n, q) => { const a = ['Question ' + n + '.', q.t], L = 'ABCDEF'; const ty = q.type || 'mc'; if (ty === 'match') { a.push('Match each one. Choose from: ' + [...new Set(q.right)].join('. ')); q.left.forEach(t => a.push(t)); } else if (ty === 'order') { a.push('Put these in order.'); q.items.forEach(t => a.push(t)); } else if (q.o) q.o.forEach((t, k) => a.push(L[k] + '. ' + t)); return a; };
   function ask() {
-    clearInterval(st.timer);
+    clearInterval(st.timer); TTSX.stop();
     const i = st.i, q = Q[i], ty = q.type || 'mc', tiles = !!q.o, last = i === Q.length - 1;
     let locked = false, cur = null, tileEls = [], ansBox = null;
     const ring = h('div', { class: 'ring' + (secs ? '' : ' hide') }, h('span', { class: 'rsv', html: '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" class="bg"/><circle cx="50" cy="50" r="44" class="fg" pathLength="100"/></svg>' }), h('b', null, secs));
@@ -4258,13 +4297,13 @@ async function soloBoot(code) { window.__solo = true;
     let body, qt = [q.t];
     if (ty === 'gap' && /_{3,}/.test(q.t)) { const parts = q.t.split(/_{3,}/); qt = []; parts.forEach((p, k) => { qt.push(p); if (k < parts.length - 1) qt.push(h('span', { class: 'gapb' }, '')); }); }
     if (tiles) {
-      tileEls = q.o.map((t, k) => h('div', { class: 'qzo tap', role: 'button', tabindex: 0, style: { background: QCOL[k % 4], animationDelay: k * 70 + 'ms' }, onclick: () => { if (!locked) { cur = t; SND.tap(); lock(); } }, onkeydown: e => { if ((e.key === 'Enter' || e.key === ' ') && !locked) { e.preventDefault(); cur = t; lock(); } } }, h('b', null, 'ABCD'[k]), h('span', null, t)));
+      tileEls = q.o.map((t, k) => h('div', { class: 'qzo tap', role: 'button', tabindex: 0, style: { background: QCOL[k % 4], animationDelay: k * 70 + 'ms' }, onclick: () => { if (!locked) { cur = t; SND.tap(); lock(); } }, onkeydown: e => { if ((e.key === 'Enter' || e.key === ' ') && !locked) { e.preventDefault(); cur = t; lock(); } } }, h('b', null, 'ABCD'[k]), h('span', null, t), TTSX.ok ? TTSX.hear(t) : null));
       body = h('div', { class: 'qzo-grid n' + q.o.length }, tileEls);
     } else if (ty === 'match') {
-      cur = q.left.map(() => ''); const sels = q.left.map((l, k) => { const s = h('select', { 'aria-label': l, onchange: e => { cur[k] = e.target.value; lockBtn.disabled = cur.some(v => !v); SND.tap(); } }, h('option', { value: '' }, 'Choose…'), q.right.map(r => h('option', { value: r }, r))); return h('div', { class: 'smrow' }, h('span', null, l), s); });
+      cur = q.left.map(() => ''); const sels = q.left.map((l, k) => { const s = h('select', { 'aria-label': l, onchange: e => { cur[k] = e.target.value; lockBtn.disabled = cur.some(v => !v); SND.tap(); } }, h('option', { value: '' }, 'Choose…'), q.right.map(r => h('option', { value: r }, r))); return h('div', { class: 'smrow' }, h('span', null, l, TTSX.ok ? [' ', TTSX.hear(l)] : null), s); });
       body = h('div', { class: 'smatch' }, h('div', { class: 'qz-mh' }, 'Pick the match for each one'), sels);
     } else if (ty === 'order') {
-      cur = []; const row = h('div', { class: 'sord' }), paint = () => { row.innerHTML = ''; q.items.forEach((t, k) => { const pos = cur.indexOf(t); row.append(h('div', { class: 'qzm tap' + (pos >= 0 ? ' sel' : ''), onclick: () => { if (locked) return; if (pos >= 0) cur.splice(pos, 1); else cur.push(t); SND.tap(); paint(); lockBtn.disabled = cur.length !== q.items.length; } }, h('b', null, pos >= 0 ? pos + 1 : 'ABCDEFG'[k]), h('span', null, t))); }); };
+      cur = []; const row = h('div', { class: 'sord' }), paint = () => { row.innerHTML = ''; q.items.forEach((t, k) => { const pos = cur.indexOf(t); row.append(h('div', { class: 'qzm tap' + (pos >= 0 ? ' sel' : ''), onclick: () => { if (locked) return; if (pos >= 0) cur.splice(pos, 1); else cur.push(t); SND.tap(); paint(); lockBtn.disabled = cur.length !== q.items.length; } }, h('b', null, pos >= 0 ? pos + 1 : 'ABCDEFG'[k]), h('span', null, t), TTSX.ok ? TTSX.hear(t) : null)); }); };
       paint(); body = h('div', { class: 'qz-ord' }, h('div', { class: 'qz-mh' }, 'Tap the items in the right order: 1st, 2nd, 3rd…'), row);
     } else {
       const inp = h('input', { type: 'text', class: 'sans', placeholder: 'Type your answer', autocomplete: 'off', autocapitalize: 'off', 'aria-label': 'Your answer', oninput: e => { cur = e.target.value; lockBtn.disabled = !cur.trim(); }, onkeydown: e => { if (e.key === 'Enter' && !lockBtn.disabled) lock(); } });
@@ -4272,7 +4311,7 @@ async function soloBoot(code) { window.__solo = true;
     }
     const sound = h('button', { class: 'qb', html: icon(SND.muted ? 'mute' : 'sound'), 'aria-label': 'Sound', onclick: e => { SND.muted = !SND.muted; e.currentTarget.innerHTML = icon(SND.muted ? 'mute' : 'sound'); } });
     const top = h('div', { class: 'qzg-top' }, brand(), h('span', { class: 'cnt' }, (i + 1) + ' / ' + Q.length), h('div', { class: 'prog' }, h('i', { style: { width: (i / Q.length * 100) + '%' } })), reveal ? h('span', { class: 'cnt' }, 'Score ' + st.ok) : null, h('div', { class: 'sp' }), HASG ? h('button', { class: 'qb', onclick: () => showGuide(GUIDE) }, 'Guide') : null, live() ? petWidget() : null, sound);
-    const qbox = h('div', { class: 'qzg-q' }, h('div', { class: 'qtype' }, typeLabel(ty)), h('div', null, qt), why);
+    const qbox = h('div', { class: 'qzg-q' }, h('div', { class: 'qtype' }, typeLabel(ty)), h('div', null, qt), TTSX.ok ? h('div', { class: 'abar' }, TTSX.btn(() => qSpeech(i + 1, q), 'Listen to question'), TTSX.slowBtn()) : null, why);
     const main = h('div', { class: 'qzg-main' }, qbox, ring, body, fb, ctl);
     if (!tiles) ctl.append(lockBtn);
     screen(top, h('div', { class: 'qzg-body' }, main), foot());
