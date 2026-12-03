@@ -1030,6 +1030,46 @@ html{--vx:0px}html[data-nav=fwd]{--vx:36px}html[data-nav=back]{--vx:-36px}
 .qzg.solo .qzo-grid{grid-template-columns:repeat(auto-fit,minmax(0,1fr))}.qzg.solo .qzo{min-width:0}.qzg.solo .qzo span{min-width:0;flex:1 1 auto;overflow-wrap:break-word}
 .listen{font-family:inherit}
 @media(max-width:620px){.qzg.solo .qzo-grid,.qzg.solo .qzo-grid.n2,.qzg.solo .qzo-grid.n3,.qzg.solo .qzo-grid.n4{grid-template-columns:1fr}.qzg.solo .qzo{padding:12px 14px;gap:10px;min-height:64px;font-size:clamp(17px,4.6vw,22px)}.qzg.solo .qzo b{width:38px;height:38px;font-size:20px}}
+
+/* ===== reading pack page ===== */
+.qzg.pkm,.qzg.pkm.done{overflow-y:auto}
+.pk-hud{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 14px 12px;background:#0B3140;color:#fff}
+.pk-hud b{font-family:"Carter One",sans-serif;font-weight:400;font-size:22px}.pk-hud .rk{margin-left:auto;font-weight:700;font-size:17px}
+.pk-hud .xp{background:#FFC83D;color:#1B2150;font-weight:800;border-radius:999px;padding:6px 14px}
+.pk-pb{flex:1 0 100%;height:10px;border-radius:9px;background:rgba(255,255,255,.18);overflow:hidden}.pk-pb i{display:block;height:100%;background:#FFC83D;border-radius:9px;transition:width var(--t-slow) var(--e-out)}
+.pk{max-width:760px;margin:0 auto;padding:16px 14px 90px;color:#fff}
+.pk-title{font-size:30px;color:#fff;margin:6px 0 2px}.pk-sub{margin:0 0 12px;opacity:.9;font-size:17px}
+.pk-card{background:#fff;color:#1B2150;border-radius:22px;padding:16px 16px 14px;margin:0 0 14px;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.pk-card.c{text-align:center}.pk-card h3{font-family:"Carter One",sans-serif;font-weight:400;font-size:22px;margin:0 0 8px;color:#0E7C86}
+.pk-card h1{font-size:30px;margin:4px 0}.pk-note{font-size:16px;color:#5A6190;margin:0 0 10px}
+.pk-ls{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}.pk-ls.c{justify-content:center;margin-bottom:12px}
+.pk-sk{background:#EEF2FA;border-radius:16px;padding:12px 14px;margin:0 0 10px}.pk-sk b{font-size:18px}.pk-sk p{margin:4px 0 0;font-size:17px;line-height:1.45}
+.pk-story p{position:relative;margin:0 0 14px;padding-left:32px;font-size:19px;line-height:1.7}
+.pk-story .pn{position:absolute;left:0;top:5px;width:24px;height:24px;border-radius:50%;background:#0E7C86;color:#fff;font-weight:800;font-size:13px;line-height:24px;text-align:center}
+.pk-mean{position:sticky;bottom:8px;background:#EEF2FA;border-radius:14px;padding:12px 14px;font-size:17px;line-height:1.4}.pk-mean.on{background:#FFF3CC;box-shadow:0 0 0 2px #F5A524}.pk-mean em{display:block;margin-top:4px;color:#5A6190}
+.pk-w{border:2px solid #E7EBFB;border-radius:16px;padding:10px 14px;margin:0 0 10px;font-size:17px}.pk-w em{display:block;color:#5A6190;margin-top:3px}.pk-w .wh{display:flex;align-items:center;justify-content:space-between;gap:8px}.pk-w b{font-size:20px;color:#0E7C86}
+.pk-ready{display:block;margin:6px auto 18px}
+.pk-sect{margin:22px 0 12px;padding:12px 16px;border-radius:18px;background:rgba(255,255,255,.14);color:#fff}.pk-sect h2{font-size:24px;margin:0}.pk-sect p{margin:4px 0 0;opacity:.9}
+.pk-q .qh{display:flex;gap:12px;align-items:flex-start;margin-bottom:8px}.pk-q .qn{flex:none;width:34px;height:34px;border-radius:50%;background:#0E7C86;color:#fff;display:grid;place-items:center;font-weight:800}
+.pk-q .qt{font-weight:700;font-size:19px;line-height:1.4}.tag{display:inline-block;margin-left:8px;font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px;background:#E7EBFB;color:#2B3FC2;vertical-align:middle}
+.tag.tT{background:#D8F2F4;color:#0E7C86}.tag.tC{background:#E9E0FA;color:#6D4BB5}.tag.tR{background:#FFE6D5;color:#C2410C}
+.pk-opts{display:grid;gap:8px}
+.pk-opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font-family:inherit;font-size:18px;font-weight:600;line-height:1.35;color:#1B2150;background:#F4F6FC;border:2px solid #DDE4F3;border-radius:14px;padding:11px 12px;cursor:pointer;transition:background var(--t-fast) var(--e-out),border-color var(--t-fast) var(--e-out)}
+.pk-opt .l{flex:none;width:30px;height:30px;border-radius:9px;background:#fff;border:2px solid #DDE4F3;display:grid;place-items:center;font-weight:800;font-size:15px}.pk-opt .tx{flex:1;min-width:0}
+.pk-opt.ok{background:#E3F6EC;border-color:#1F9D55}.pk-opt.bad{background:#FDE8EB;border-color:#EF5668;opacity:.75}.pk-opt.pick{border-color:#0E7C86;background:#D8F2F4}
+.pk-opt .hear{background:#E7EBFB;color:#2B3FC2;margin-left:0}
+.pk-ri{display:grid;gap:6px;margin:0 0 12px;font-size:18px;line-height:1.4}.pk-ri select{width:100%;font-family:inherit;font-size:17px;padding:10px;border-radius:12px;border:2px solid #DDE4F3;background:#fff;color:#1B2150}
+.pk-ri select.ok{border-color:#1F9D55;background:#E3F6EC}.pk-ri select.bad{border-color:#EF5668;background:#FDE8EB}.pk-ri .hear{background:#E7EBFB;color:#2B3FC2;width:28px;height:28px;margin-left:4px;vertical-align:middle}
+.pk-btn{font-family:inherit;font-weight:800;font-size:17px;border:0;border-radius:14px;padding:12px 20px;background:#0E7C86;color:#fff;cursor:pointer}.pk-btn:disabled{opacity:.5}.pk-go{margin-top:6px}
+.pk-fb{display:none;margin-top:12px;padding:10px 14px;border-radius:14px;font-weight:700;font-size:17px;line-height:1.4}.pk-fb.show{display:block}.pk-fb.g{background:#E3F6EC;color:#0B7A3E}.pk-fb.t{background:#FFF3CC;color:#8A5A00}.pk-fb small{display:block;font-weight:600;font-size:16px;margin-top:3px;color:#1B2150}
+.pk-card.shake{animation:shk .4s}
+.pk-bn>div{margin:0 0 12px}.pk-bn .bt{display:flex;justify-content:space-between;font-weight:700;margin-bottom:4px}.pk-bn .bb{height:12px;border-radius:9px;background:#E7EBFB;overflow:hidden}.pk-bn .bb i{display:block;height:100%;background:#0E7C86;border-radius:9px}
+.pk-big{font-family:"Carter One",sans-serif;font-size:44px;color:#0E7C86}.pk-card .cfx{font-family:"Carter One",sans-serif;font-size:22px;margin:0}
+.pk-badge{display:inline-block;background:#FFC83D;color:#1B2150;font-weight:800;border-radius:999px;padding:7px 14px;margin:0 8px 8px 0}.pk-badge.off{background:#E7EBFB;color:#8A90B5}
+.pk-faces{display:flex;gap:10px;margin:0 0 12px}.pk-faces .pk-opt{justify-content:center;font-size:28px;padding:6px 14px;width:auto}
+.pk-chip{font-family:inherit;font-weight:700;font-size:16px;border:2px solid #DDE4F3;background:#fff;color:#1B2150;border-radius:999px;padding:7px 14px;margin:0 8px 8px 0;cursor:pointer}.pk-chip.on{background:#0E7C86;border-color:#0E7C86;color:#fff}
+.pk-res textarea{width:100%;font-family:inherit;font-size:16px;border:2px solid #DDE4F3;border-radius:12px;padding:10px;color:#1B2150;background:#F4F6FC}
+.pk .listen{background:#E7EBFB;color:#2B3FC2}.pk .listen.on{background:#2B3FC2;color:#fff}.pk-ls.c .listen{background:#fff}
 </style></head><body>
 <div id="cqload" class="on" role="status" aria-live="polite" aria-label="Loading"><div class="lw"><i class="ring"></i><i class="ring r2"></i><div class="lo"><svg viewBox="14 22 312 296" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lsn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E5BE8"/><stop offset="1" stop-color="#1B2682"/></linearGradient><linearGradient id="lsg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset=".55" stop-color="#FFC21A"/><stop offset="1" stop-color="#F29A00"/></linearGradient><linearGradient id="lsh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="lgr"><path d="M20 238h300l-16 28 16 28H20l16-28z"/></clipPath></defs><g class="lg-burst"><path d="M306.0 170.0L284.0 200.5L287.8 238.0L253.4 253.4L238.0 287.8L200.5 284.0L170.0 306.0L139.5 284.0L102.0 287.8L86.6 253.4L52.2 238.0L56.0 200.5L34.0 170.0L56.0 139.5L52.2 102.0L86.6 86.6L102.0 52.2L139.5 56.0L170.0 34.0L200.5 56.0L238.0 52.2L253.4 86.6L287.8 102.0L284.0 139.5z" fill="url(#lsg)"/></g><g class="lg-disc"><circle cx="170" cy="170" r="108" fill="url(#lsn)"/><circle cx="170" cy="170" r="108" fill="none" stroke="#fff" stroke-width="3" stroke-opacity=".7"/><g transform="translate(106 82) scale(2)"><circle cx="32" cy="32" r="31" fill="#24349E"/><circle cx="32" cy="32" r="31" fill="none" stroke="#FFC83D" stroke-width="2.4"/><path d="M14 40q-4 9 3 15 3-6 5-12z" fill="#F0B13E"/><path d="M50 40q4 9-3 15-3-6-5-12z" fill="#F0B13E"/><ellipse cx="32" cy="41" rx="15.5" ry="16.5" fill="#FFE2A0"/><path d="M24 50q2 3 4 0M30 53q2 3 4 0M36 50q2 3 4 0" stroke="#F0B13E" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="24.5" cy="34" r="8" fill="#fff"/><circle cx="39.5" cy="34" r="8" fill="#fff"/><circle cx="25.6" cy="34.6" r="4" fill="#16205F"/><circle cx="38.4" cy="34.6" r="4" fill="#16205F"/><circle cx="26.9" cy="33.2" r="1.3" fill="#fff"/><circle cx="39.7" cy="33.2" r="1.3" fill="#fff"/><path d="M29.4 39.2h5.2L32 44.4z" fill="#FF9A1F"/><path d="M20.5 20.5v6.5q11.5 6.5 23 0v-6.5z" fill="#141B55"/><path d="M32 8.5 56 17.5 32 26.5 8 17.5z" fill="#1B2475"/><path d="M32 8.5 56 17.5 32 20 8 17.5z" fill="#2E3BA8"/><circle cx="32" cy="17.8" r="1.8" fill="#FFC83D"/><path d="M32 17.8 52 20.2v8" stroke="#FFC83D" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="52" cy="30" r="2.6" fill="#FFC83D"/>
 </g></g><g class="lg-rib"><path d="M20 238h300l-16 28 16 28H20l16-28z" fill="#fff"/><path d="M20 238h300l-16 28 16 28H20l16-28z" fill="none" stroke="#E3E8FA" stroke-width="2"/><text x="170" y="277" text-anchor="middle" style="font-family:'Baloo 2',sans-serif;font-weight:800" font-size="38" fill="url(#lsn)">Little Scholars</text><g clip-path="url(#lgr)"><rect class="lg-sheen" x="20" y="236" width="90" height="62" fill="url(#lsh)"/></g></g><path class="lg-tw" d="M268 52l5 15 15 5-15 5-5 15-5-15-15-5 15-5z" fill="#fff"/></svg></div><span class="bar"><i></i></span></div></div>
@@ -3389,7 +3429,7 @@ const qAnsText = q => qTiles(q) ? q.o[q.a] : ['open', 'gap'].includes(qType(q)) 
 function qNormQ(x) {
   if (!x || typeof x !== 'object') return null;
   const t = String(x.t ?? x.q ?? x.question ?? '').trim(); if (!t) return null;
-  const why = String(x.why ?? x.explain ?? x.explanation ?? '').trim(), fin = o => (why ? { ...o, why } : o);
+  const why = String(x.why ?? x.explain ?? x.explanation ?? '').trim(), sk = String(x.skill ?? '').trim(), hint = String(x.hint ?? '').trim(), fin = o => ({ ...o, ...(why ? { why } : {}), ...(sk ? { skill: sk } : {}), ...(hint ? { hint } : {}) });
   const opts = x.o ?? x.options ?? x.choices ?? x.answers, ans0 = x.a ?? x.answer ?? x.correct ?? x.c ?? x.ans, pr = x.pairs ?? x.matches, it = x.items ?? x.order ?? x.sequence;
   let ty = String(x.type || '').toLowerCase().replace(/[^a-z]/g, '');
   ty = { truefalse: 'tf', fill: 'gap', fillgap: 'gap', fillintheblank: 'gap', fillinthegap: 'gap', blank: 'gap', matching: 'match', ordering: 'order', sequence: 'order', short: 'open', shortanswer: 'open', quick: 'open', multiplechoice: 'mc', mcq: 'mc' }[ty] || ty;
@@ -3406,6 +3446,7 @@ function qNormQ(x) {
   if (o.length < 2 || !Number.isInteger(a) || a < 0 || a >= o.length) return null;
   return fin(ty === 'gap' ? { type: 'gap', t, o, a } : { type: 'mc', t, o, a });
 }
+const packX = o => ({ story: o.story, vocab: o.vocab, skills: o.skills, pack: o.pack, sect: o.sect, skn: o.skn, badges: o.badges });
 function qNormQuiz(raw) {
   if (Array.isArray(raw)) raw = { q: raw };
   const list = raw && (raw.q || raw.questions); if (!Array.isArray(list) || !list.length) throw new Error('No questions found');
@@ -3415,7 +3456,8 @@ function qNormQuiz(raw) {
   const story = (Array.isArray(raw.story) ? raw.story : typeof raw.story === 'string' ? raw.story.split(/\n+/) : []).map(v => String(v ?? '').trim()).filter(Boolean).slice(0, 30);
   const vocab = (Array.isArray(raw.vocab) ? raw.vocab : []).map(v => Array.isArray(v) ? { w: v[0], d: v[1], e: v[2] } : v).filter(v => v && String(v.w || '').trim()).map(v => ({ w: String(v.w).trim(), d: String(v.d || '').trim(), e: String(v.e || '').trim() })).slice(0, 20);
   const skills = (Array.isArray(raw.skills) ? raw.skills : []).filter(v => v && String(v.t || '').trim()).map(v => ({ t: String(v.t).trim(), x: String(v.x || '').trim() })).slice(0, 10);
-  return { ...(story.length ? { story } : {}), ...(vocab.length ? { vocab } : {}), ...(skills.length ? { skills } : {}), title: String(raw.title || 'Untitled quiz').trim().slice(0, 80), topic: String(raw.topic || '').trim().slice(0, 60), secs: QSECS.includes(secs) ? secs : 20, q, made: Date.now() };
+  const pk = raw.pack === true ? { pack: true, ...(Array.isArray(raw.sect) ? { sect: raw.sect.filter(v => v && Number.isInteger(v.at)).map(v => ({ at: v.at, t: String(v.t || ''), s: String(v.s || '') })) } : {}), ...(raw.skn && typeof raw.skn === 'object' ? { skn: raw.skn } : {}), ...(raw.badges && typeof raw.badges === 'object' ? { badges: raw.badges } : {}) } : {};
+  return { ...pk, ...(story.length ? { story } : {}), ...(vocab.length ? { vocab } : {}), ...(skills.length ? { skills } : {}), title: String(raw.title || 'Untitled quiz').trim().slice(0, 80), topic: String(raw.topic || '').trim().slice(0, 60), secs: QSECS.includes(secs) ? secs : 20, q, made: Date.now() };
 }
 async function qSave(id, doc) {
   try { await DB.doc('quiz/' + id).set(doc); S.quizzes[id] = doc; if (S.view === 'quiz' && !G) renderQuiz(); return true; }
@@ -3606,13 +3648,13 @@ function openQuizImport() {
   });
 }
 function edFromQ(q) {
-  const x = { type: qType(q), t: q.t, o: ['', '', '', ''], a: 0, ans: q.ans || '', pairs: [['', ''], ['', ''], ['', ''], ['', '']], items: '', why: q.why || '' };
+  const x = { type: qType(q), t: q.t, o: ['', '', '', ''], a: 0, ans: q.ans || '', pairs: [['', ''], ['', ''], ['', ''], ['', '']], items: '', why: q.why || '', skill: q.skill || '', hint: q.hint || '' };
   if (q.o) q.o.forEach((v, k) => { if (k < 4) x.o[k] = v; }); if (typeof q.a === 'number') x.a = q.a;
   if (q.pairs) { x.pairs = q.pairs.map(p => [...p]); while (x.pairs.length < 4) x.pairs.push(['', '']); }
   if (q.items) x.items = q.items.join('\n'); return x;
 }
 function edToQ(x) {
-  const b = { type: x.type, t: x.t, why: x.why }, pick = () => { const c = String(x.o[x.a] || '').trim(), o = x.o.map(v => v.trim()).filter(Boolean); return { o, a: o.indexOf(c) }; };
+  const b = { type: x.type, t: x.t, why: x.why, skill: x.skill, hint: x.hint }, pick = () => { const c = String(x.o[x.a] || '').trim(), o = x.o.map(v => v.trim()).filter(Boolean); return { o, a: o.indexOf(c) }; };
   if (x.type === 'tf') return { ...b, a: x.a === 0 };
   if (x.type === 'mc') return { ...b, ...pick() };
   if (x.type === 'gap') { const p = pick(); return p.o.length >= 2 ? { ...b, ...p } : { ...b, ans: x.ans }; }
@@ -3650,7 +3692,7 @@ function openQuizEditor(id, seed, ext) {
   modal(ext ? ext.title : seed ? 'Check your quiz' : id ? 'Edit quiz' : 'New quiz', h('div', null, seed && !ext ? h('p', { class: 'hint', style: { marginTop: 0 } }, 'The AI wrote these questions from your request. Read them, change anything you like, then press Save quiz. Nothing is saved until you do.') : null, h('div', { class: 'fld' }, h('label', null, 'Title'), title), h('div', { class: 'qz-row' }, h('div', { class: 'fld' }, h('label', null, 'Topic'), topic), h('div', { class: 'fld' }, h('label', null, 'Timer'), secs)), box), {
     size: 'mid', sticky: true, footer: close => [h('button', { class: 'btn', onclick: close }, 'Cancel'), h('button', {
       class: 'btn pri', onclick: async () => {
-        try { const doc = qNormQuiz({ title: title.value || 'Untitled quiz', topic: topic.value, secs: +secs.value, q: q.map(edToQ), story: old.story, vocab: old.vocab, skills: old.skills }); if (ext) { if (await ext.save(doc)) { close(); toast('Changes saved'); } return; } if (id) doc.made = old.made || doc.made; if (await qSave(id || uid(), doc)) { close(); toast('Quiz saved'); } }
+        try { const doc = qNormQuiz({ title: title.value || 'Untitled quiz', topic: topic.value, secs: +secs.value, q: q.map(edToQ), ...packX(old) }); if (ext) { if (await ext.save(doc)) { close(); toast('Changes saved'); } return; } if (id) doc.made = old.made || doc.made; if (await qSave(id || uid(), doc)) { close(); toast('Quiz saved'); } }
         catch (e) { toast(e.message); }
       }
     }, 'Save quiz')]
@@ -4005,7 +4047,7 @@ function openAssign(id) {
     const ids = clsIds(), roster = isClass ? Object.keys(S.students).filter(sid => ids.includes(S.students[sid].cls)).sort((x, y) => (S.students[x].cls + S.students[x].name).localeCompare(S.students[y].cls + S.students[y].name)).map(sid => ({ id: sid, name: S.students[sid].name, cls: S.students[sid].cls, av: S.students[sid].av || null, lv: levelOf(S.tot[sid] || 0), tot: S.tot[sid] || 0 })) : [];
     if (isClass && !roster.length) return toast('There are no students in that class yet');
     b.disabled = true; const code = asgCode(), nm = who.value.trim();
-    const row = { code, title: qz.title, student: isClass ? '' : nm, quiz: { q: qz.q, secs: qz.secs || 0, ...(qz.story ? { story: qz.story } : {}), ...(qz.vocab ? { vocab: qz.vocab } : {}), ...(qz.skills ? { skills: qz.skills } : {}) }, reveal: st.rev };
+    const row = { code, title: qz.title, student: isClass ? '' : nm, quiz: { q: qz.q, secs: qz.secs || 0, ...packX(qz) }, reveal: st.rev };
     if (isClass) Object.assign(row, { kind: 'class', cat: st.pts ? st.cat : null, pts: st.pts, classes: ids, roster });
     const { error } = await window.__sb.from('asg').insert(row);
     if (error) { toast('Could not create the link: ' + error.message); b.disabled = false; return; }
@@ -4234,7 +4276,7 @@ async function soloBoot(code) { window.__solo = true;
   if (!A || A.error === 'notfound') return msg('Quiz not found', 'This link is not right. Ask your teacher for a new one.');
   if (A.error === 'closed') return msg('This quiz is closed', 'Your teacher has closed it. Ask them if you still need to take it.');
   document.title = A.title + ' · Little Scholars';
-  const STORY = Array.isArray(A.story) ? A.story : [], GUIDE = { title: A.title, story: STORY, vocab: A.vocab || [], skills: A.skills || [] }, HASG = STORY.length || GUIDE.vocab.length || GUIDE.skills.length;
+  const STORY = Array.isArray(A.story) ? A.story : [], GUIDE = { title: A.title, story: STORY, vocab: A.vocab || [], skills: A.skills || [] }, HASG = !A.pack && (STORY.length || GUIDE.vocab.length || GUIDE.skills.length);
   const Q = A.q, secs = A.secs || 0, reveal = !!A.reveal;
   const st = { i: 0, ans: [], streak: 0, ok: 0, name: '', timer: null, earn: 0 };
   const LV = [0, 10, 25, 50, 80, 120, 170];
@@ -4266,7 +4308,7 @@ async function soloBoot(code) { window.__solo = true;
   function start() {
     const cls = A.kind === 'class', R = A.roster || [];
     const inp = h('input', { type: 'text', maxlength: 60, placeholder: 'Type your name', autocomplete: 'name', value: A.student || '', 'aria-label': 'Your name' });
-    const go = h('button', { class: 'qbig go', onclick: () => { if (cls) { const r = R.find(x => x.id === st.sid); if (!r) return; st.name = r.name; } else st.name = inp.value.trim(); if (!st.name) return; SND.unlock(); SND.tap(); st.i = 0; st.ans = []; st.streak = 0; st.ok = 0; ask(); } }, 'Start the quiz');
+    const go = h('button', { class: 'qbig go', onclick: () => { if (cls) { const r = R.find(x => x.id === st.sid); if (!r) return; st.name = r.name; } else st.name = inp.value.trim(); if (!st.name) return; SND.unlock(); SND.tap(); st.i = 0; st.ans = []; st.streak = 0; st.ok = 0; if (A.pack) packPlay(); else ask(); } }, A.pack ? 'Start the final round' : 'Start the quiz');
     let pick = null, readDone = !HASG;
     const canGo = () => readDone && (cls ? !!st.sid : !!inp.value.trim()), upd = () => { go.disabled = !canGo(); };
     const gbtn = h('button', { class: 'qbig gd-open', onclick: () => showGuide(GUIDE, { gate: !readDone, onReady: () => { readDone = true; gbtn.textContent = 'Read it again'; gbtn.classList.add('dn'); upd(); } }) }, 'Open the guide');
@@ -4344,6 +4386,113 @@ async function soloBoot(code) { window.__solo = true;
         if (ok) burst(root);
       } else { fb.className = 'qz-fb' + (reveal ? ' bad' : ' good'); fb.textContent = timeUp && !given ? 'Time’s up!' : 'Answer locked in!'; if (!reveal && !pok) SND.reveal(); }
       ctl.innerHTML = ''; ctl.append(h('div', { class: 'sp' }), h('button', { class: 'qbig go', onclick: () => { SND.tap(); if (last) finish(); else { st.i++; ask(); } } }, last ? 'See my result' : 'Next question'));
+    }
+  }
+
+
+  /* ===== reading pack: one page like the practice packs: skills, story with key words, word list, then the questions with retry, hints and XP ===== */
+  function packPlay() {
+    const L = 'ABCDEF', skn = A.skn || {}, V = A.vocab || [], byW = {}; V.forEach(v => { byW[v.w.toLowerCase()] = v; });
+    const P = { xp: 0, done: 0, first: [], ease: null, rev: new Set(), sk: {} }; Object.keys(skn).forEach(k => { P.sk[k] = { c: 0, t: 0 }; });
+    const unit = (s, ok) => { if (!s || !P.sk[s]) return; P.sk[s].t++; if (ok) P.sk[s].c++; };
+    const maxXp = Q.reduce((n, q) => n + (q.type === 'match' ? 4 * q.left.length : q.type === 'order' ? 15 : 10), 0);
+    const rank = () => P.xp >= .95 * maxXp ? 'Legend' : P.xp >= .62 * maxXp ? 'Pro' : 'Rookie';
+    const hRank = h('span', { class: 'rk' }, 'Rank: Rookie'), hXp = h('span', { class: 'xp' }, '0 XP'), hBar = h('i', { style: { width: '0%' } });
+    const hud = () => { hRank.textContent = 'Rank: ' + rank(); hXp.textContent = P.xp + ' XP'; hBar.style.width = (P.done / Q.length * 100) + '%'; };
+    const add = n => { P.xp += n; hud(); };
+    const top = h('div', { class: 'pk-hud' }, h('b', null, st.name), hRank, hXp, h('div', { class: 'pk-pb' }, hBar));
+    const fb = (el, ok, m, sub) => { el.className = 'pk-fb show ' + (ok ? 'g' : 't'); el.textContent = m; if (sub) el.append(h('small', null, sub)); if (ok) SND.plus(); else SND.minus(); };
+    const shake = c => { c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake'); };
+    const chk = async (i, ans) => { try { return await rpc('asg_pack', { p_code: code, p_i: i, p_ans: ans }); } catch (e) { return null; } };
+    const card = (i, q, body) => {
+      const f = h('div', { class: 'pk-fb', 'aria-live': 'polite' });
+      const c = h('div', { class: 'pk-card pk-q' }, h('div', { class: 'qh' }, h('div', { class: 'qn' }, i + 1), h('div', { class: 'qt' }, q.t, q.skill && skn[q.skill] ? h('span', { class: 'tag t' + q.skill }, skn[q.skill]) : null)),
+        TTSX.ok ? h('div', { class: 'pk-ls' }, TTSX.btn(() => qSpeech(i + 1, q), 'Listen to question')) : null, body, f);
+      return { c, f };
+    };
+    const mcQ = (i, q) => {
+      let at = 0, fin = false; const bs = [], body = h('div', { class: 'pk-opts' }), { c, f } = card(i, q, body);
+      q.o.forEach((t, k) => {
+        const b = h('button', { class: 'pk-opt', type: 'button', onclick: async () => {
+          if (fin || b.disabled) return; if (P.first[i] === undefined) P.first[i] = t;
+          const r = await chk(i, t); if (!r || r.error) { toast('No connection. Try again.'); return; }
+          if (r.ok) { b.classList.add('ok'); fin = true; bs.forEach(x => { x.disabled = true; }); if (at === 0) { unit(q.skill, true); add(10); } else add(4); fb(f, true, at === 0 ? 'Perfect! +10 XP' : 'Got it!', q.why); P.done++; hud(); }
+          else { at++; if (at === 1) unit(q.skill, false); b.classList.add('bad'); b.disabled = true; fb(f, false, 'Not this one. Try again!', q.hint ? 'Hint: ' + q.hint : ''); shake(c); }
+        } }, h('span', { class: 'l' }, L[k]), h('span', { class: 'tx' }, t), TTSX.ok ? TTSX.hear(t) : null);
+        bs.push(b); body.append(b);
+      });
+      return c;
+    };
+    const matchQ = (i, q) => {
+      const body = h('div', null), { c, f } = card(i, q, body), ss = [], mk = []; let chn = 0;
+      const opts = q.right.slice();
+      q.left.forEach((l, k) => { const sel = h('select', { 'aria-label': l }, h('option', { value: '' }, 'Choose…'), opts.map(o => h('option', { value: o }, o))); ss.push(sel); body.append(h('div', { class: 'pk-ri' }, h('div', null, l, TTSX.ok ? [' ', TTSX.hear(l)] : null), sel)); });
+      const go = h('button', { class: 'pk-btn', type: 'button', onclick: async () => {
+        const vals = ss.map(x => x.value); chn++; if (P.first[i] === undefined) P.first[i] = vals.slice();
+        const r = await chk(i, vals); if (!r || r.error) { chn--; toast('No connection. Try again.'); return; }
+        let all = true;
+        q.left.forEach((l, k) => { const sel = ss[k]; if (sel.disabled) return; if (r.rows[k]) { sel.classList.remove('bad'); sel.classList.add('ok'); sel.disabled = true; if (!mk[k]) { mk[k] = 1; if (chn === 1) { unit(q.skill, true); add(4); } else add(2); } } else { all = false; sel.classList.add('bad'); if (!mk[k]) { mk[k] = 1; unit(q.skill, false); } } });
+        if (all) { go.disabled = true; fb(f, true, chn === 1 ? 'All matched first time!' : 'All matched!', q.why); P.done++; hud(); } else { fb(f, false, 'Some are not right yet. Fix the red ones.'); shake(c); }
+      } }, 'Check answers');
+      body.append(h('div', { class: 'pk-go' }, go)); return c;
+    };
+    const orderQ = (i, q) => {
+      const pool = h('div', { class: 'pk-opts' }), { c, f } = card(i, q, pool); const chosen = []; let mi = 0;
+      q.items.forEach(t => {
+        const nm = h('span', { class: 'l' }, '');
+        const b = h('button', { class: 'pk-opt', type: 'button', onclick: async () => {
+          if (b.disabled) return; const r = await chk(i, [...chosen, t]); if (!r || r.error) { toast('No connection. Try again.'); return; }
+          if (r.ok) { chosen.push(t); b.disabled = true; b.classList.add('ok'); nm.textContent = chosen.length;
+            if (r.done) { const ans = chosen.slice(); if (mi > 0 && ans.length > 1) [ans[0], ans[1]] = [ans[1], ans[0]]; P.first[i] = ans; unit(q.skill, mi === 0); add(mi === 0 ? 15 : 6); fb(f, true, mi === 0 ? 'Perfect order! +15 XP' : 'In order now!', q.why); P.done++; hud(); } else f.className = 'pk-fb'; }
+          else { mi++; fb(f, false, 'Not the next event.', q.hint ? 'Hint: ' + q.hint : ''); shake(c); }
+        } }, nm, h('span', { class: 'tx' }, t), TTSX.ok ? TTSX.hear(t) : null);
+        pool.append(b);
+      });
+      return c;
+    };
+    const build = (i, q) => q.type === 'match' ? matchQ(i, q) : q.type === 'order' ? orderQ(i, q) : mcQ(i, q);
+    /* reading part */
+    const meaning = h('div', { class: 'pk-mean' }, 'Tap a ', h('b', null, 'highlighted'), ' word to hear it and see what it means.');
+    const showW = v => { meaning.innerHTML = ''; meaning.classList.add('on'); meaning.append(h('b', null, v.w), ' ', v.d, v.e ? h('em', null, 'Example: ' + v.e) : null); TTSX.say([{ t: v.w, rate: .55 }, { t: v.w }, v.d, 'For example: ' + v.e]); };
+    const re = V.length ? new RegExp('\\b(' + V.map(v => v.w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')\\b', 'gi') : null;
+    const storyCard = h('div', { class: 'pk-card pk-story' }, h('div', { class: 'pk-ls' }, TTSX.ok ? [TTSX.btn(() => STORY, 'Listen to the text'), TTSX.slowBtn(), TTSX.stopBtn()] : null));
+    STORY.forEach((t, k) => { const p = h('p', null, h('span', { class: 'pn' }, k + 1)); let last = 0, m; if (re) re.lastIndex = 0; while (re && (m = re.exec(t))) { p.append(t.slice(last, m.index)); const v = byW[m[0].toLowerCase()]; p.append(h('button', { class: 'vw', type: 'button', onclick: () => showW(v) }, m[0])); last = m.index + m[0].length; } p.append(t.slice(last)); storyCard.append(p); });
+    storyCard.append(meaning);
+    const skillsCard = (A.skills || []).length ? h('div', { class: 'pk-card' }, h('h3', null, 'Skills in this pack'), h('p', { class: 'pk-note' }, 'Read how each skill works. The questions will check them.'), A.skills.map(x => h('div', { class: 'pk-sk' }, h('b', null, x.t), h('p', null, x.x)))) : null;
+    const wordsCard = V.length ? h('div', { class: 'pk-card' }, h('h3', null, 'Power Words'), TTSX.ok ? h('div', { class: 'pk-ls' }, TTSX.btn(() => V.flatMap(v => [{ t: v.w, rate: .5 }, { t: v.w }, v.d, 'For example: ' + v.e]), 'Listen to all the words')) : null,
+      V.map(v => h('div', { class: 'pk-w' }, h('div', { class: 'wh' }, h('b', null, v.w), TTSX.ok ? TTSX.btn(() => [{ t: v.w, rate: .5 }, { t: v.w }, v.d, 'For example: ' + v.e], 'Hear it') : null), h('span', null, v.d), v.e ? h('em', null, 'Example: ' + v.e) : null))) : null;
+    const qwrap = h('div', { class: 'pk-qs hide' });
+    const sect = {}; (A.sect || []).forEach(x => { sect[x.at] = x; });
+    Q.forEach((q, i) => { if (sect[i]) qwrap.append(h('div', { class: 'pk-sect' }, h('h2', null, sect[i].t), h('p', null, sect[i].s))); qwrap.append(build(i, q)); });
+    const done = h('button', { class: 'qbig go', style: { margin: '18px auto 8px', display: 'block' }, onclick: () => results() }, 'See my results'); qwrap.append(done);
+    const ready = h('button', { class: 'qbig go pk-ready', onclick: () => { ready.remove(); qwrap.classList.remove('hide'); TTSX.stop(); setTimeout(() => qwrap.scrollIntoView({ behavior: calmMo() ? 'auto' : 'smooth', block: 'start' }), 60); } }, 'I have read everything. Show the questions');
+    screen(top, h('div', { class: 'pk' }, h('h2', { class: 'pk-title' }, A.title), h('p', { class: 'pk-sub' }, 'Read first. Then answer the questions below. Tap any word to hear it.'),
+      TTSX.ok ? h('div', { class: 'pk-ls c' }, TTSX.btn(() => [A.title, ...STORY, ...V.flatMap(v => [v.w, v.d, 'For example: ' + v.e]), ...Q.flatMap((q, i) => qSpeech(i + 1, q))], 'Listen to everything'), TTSX.slowBtn(), TTSX.stopBtn()) : null,
+      skillsCard, storyCard, wordsCard, ready, qwrap), foot());
+    root.classList.add('pkm'); hud();
+    async function results() {
+      TTSX.stop(); clearInterval(st.timer);
+      screen(h('div', { class: 'qzg-top' }, brand()), h('div', { class: 'scenter' }, h('div', { class: 'scard' }, h('div', { class: 'slogo spinning', html: LOGOF }), h('h2', null, 'Sending your answers…'))), foot());
+      let r; try { r = await rpc('asg_submit', { p_code: code, p_name: st.name, p_ans: Q.map((q, i) => P.first[i] === undefined ? null : P.first[i]), p_sid: st.sid || null }); } catch (e) { r = null; }
+      if (!r) { screen(h('div', { class: 'qzg-top' }, brand()), h('div', { class: 'scenter' }, h('div', { class: 'scard' }, h('h2', null, 'Could not send'), h('p', null, 'Check your internet. Your answers are still here.'), h('button', { class: 'qbig go', onclick: results }, 'Try again'))), foot()); return; }
+      if (r.error) return msg(r.error === 'done' ? 'Already done' : 'Could not send', r.error === 'closed' ? 'This quiz was closed by your teacher.' : r.error === 'done' ? 'You already finished this quiz. Well done!' : 'Please check your name and try again.');
+      const pc = k => P.sk[k] && P.sk[k].t ? Math.round(P.sk[k].c / P.sk[k].t * 100) : 0, bad = A.badges || {};
+      const bars = h('div', { class: 'pk-bn' }, Object.keys(skn).map(k => h('div', null, h('div', { class: 'bt' }, h('span', null, skn[k]), h('span', null, P.sk[k].c + ' / ' + P.sk[k].t + ' first-try')), h('div', { class: 'bb' }, h('i', { style: { width: pc(k) + '%' } })))));
+      const out = h('textarea', { readonly: 'true', 'aria-label': 'Results summary', rows: 8 });
+      const weak = Object.keys(skn).filter(k => bad[k]).sort((a, b) => pc(a) - pc(b))[0] || Object.keys(skn)[0];
+      const upd = () => { out.value = 'Name: ' + st.name + '\nPack: ' + A.title + '\nXP: ' + P.xp + ' | Rank: ' + rank() + '\nScore (first try): ' + r.score + ' / ' + r.total + '\n' + Object.keys(skn).map(k => skn[k] + ': ' + P.sk[k].c + '/' + P.sk[k].t + ' (' + pc(k) + '%)').join('\n') + '\nReading felt: ' + (P.ease || 'not answered') + '\nWords to practise: ' + (P.rev.size ? [...P.rev].join(', ') : 'none chosen') + '\nBiggest area to grow: ' + (pc(weak) >= 90 ? 'all strong, ready for the next pack' : skn[weak]); };
+      const faces = h('div', { class: 'pk-faces' }, [['😟', 'Hard'], ['😐', 'OK'], ['😀', 'Easy']].map(([fc, l]) => { const b = h('button', { class: 'pk-opt', type: 'button', 'aria-label': l, onclick: () => { P.ease = l; faces.querySelectorAll('.pk-opt').forEach(x => x.classList.remove('pick')); b.classList.add('pick'); upd(); } }, fc); return b; }));
+      const chips = h('div', null, V.map(v => { const c = h('button', { class: 'pk-chip', type: 'button', onclick: () => { if (P.rev.has(v.w)) { P.rev.delete(v.w); c.classList.remove('on'); } else { P.rev.add(v.w); c.classList.add('on'); } upd(); } }, v.w); return c; }));
+      const copy = h('button', { class: 'pk-btn', type: 'button', onclick: () => { upd(); try { navigator.clipboard.writeText(out.value).then(() => { copy.textContent = 'Copied!'; }).catch(() => { out.removeAttribute('readonly'); out.select(); document.execCommand('copy'); copy.textContent = 'Copied!'; }); } catch (e) { out.removeAttribute('readonly'); out.select(); try { document.execCommand('copy'); copy.textContent = 'Copied!'; } catch (_) { } } } }, 'Copy results for my teacher');
+      const me = (A.roster || []).find(x => x.id === st.sid);
+      const pet = me && typeof AV !== 'undefined' ? h('div', { class: 'spetw' }, h('div', { class: 'spet' + (r.pts ? ' got' : ''), html: AV.svg(me.av, me.lv || 0, me.id) }), r.pts ? h('div', { class: 'spfly' }, '+' + r.pts) : null) : null;
+      screen(h('div', { class: 'qzg-top' }, brand()), h('div', { class: 'pk pk-res' },
+        h('div', { class: 'pk-card c' }, h('div', { style: { fontSize: '56px' } }, '🏆'), h('h1', null, 'Round complete'), h('p', null, st.name + ' finished ' + A.title + '!'), h('div', { class: 'pk-big' }, P.xp + ' XP'), h('p', { class: 'cfx' }, 'Rank: ' + rank()), h('p', null, 'First-try score: ' + r.score + ' / ' + r.total), pet, r.pts ? h('div', { class: 'spts' }, h('b', null, '+' + r.pts), h('span', null, 'added to your monster')) : null),
+        h('div', { class: 'pk-card' }, h('h3', null, 'Skill scores'), bars),
+        Object.keys(bad).length ? h('div', { class: 'pk-card' }, h('h3', null, 'Badges'), Object.keys(bad).map(k => h('span', { class: 'pk-badge' + (pc(k) >= 80 ? '' : ' off') }, bad[k])), h('p', { class: 'pk-note' }, 'Grey badges are waiting for you. Score 80% or more in a skill to unlock them.')) : null,
+        h('div', { class: 'pk-card' }, h('h3', null, 'My progress check'), h('p', null, 'How easy was the text to read?'), faces, V.length ? [h('p', null, 'Tap the words I still need to practise:'), chips] : null),
+        h('div', { class: 'pk-card' }, h('h3', null, 'Send this to your teacher'), out, h('div', { style: { marginTop: '10px' } }, copy))), foot());
+      upd(); root.classList.add('done'); SND.level(); burst(root, 70);
     }
   }
 
