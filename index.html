@@ -930,6 +930,15 @@ html{--vx:0px}html[data-nav=fwd]{--vx:36px}html[data-nav=back]{--vx:-36px}
  .spin{animation:sp 1.2s linear infinite!important}
 }
 .sig{padding:12px clamp(18px,6vw,34px) 14px}.sig b{white-space:nowrap;font-size:clamp(24px,7vw,40px)}
+
+/* live monster in the student quiz top bar */
+.spw{position:relative;display:flex;align-items:center;gap:6px;padding:3px 10px 3px 4px;border-radius:999px;background:rgba(255,255,255,.16);flex:none}
+.spw .spwa{width:38px;height:38px;display:block}.spw .spwa svg{width:100%;height:100%;display:block}
+.spw .spwn{display:flex;align-items:baseline;gap:3px;color:#fff;font-family:"Carter One",sans-serif;font-size:20px;line-height:1}
+.spw .spwn small{font-size:11px;opacity:.8}
+.spw.bounce{animation:bnc .5s var(--e-out)}
+.spw .pop{top:30px;z-index:9;color:#FFC83D;font-size:24px}
+@media(max-width:520px){.spw .spwa{width:32px;height:32px}.spw .spwn{font-size:17px}.qzg.solo .qzg-top .prog{min-width:30px}}
 </style></head><body>
 <div id="cqload" class="on" role="status" aria-live="polite" aria-label="Loading"><div class="lw"><i class="ring"></i><i class="ring r2"></i><div class="lo"><svg viewBox="14 22 312 296" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lsn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E5BE8"/><stop offset="1" stop-color="#1B2682"/></linearGradient><linearGradient id="lsg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset=".55" stop-color="#FFC21A"/><stop offset="1" stop-color="#F29A00"/></linearGradient><linearGradient id="lsh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="lgr"><path d="M20 238h300l-16 28 16 28H20l16-28z"/></clipPath></defs><g class="lg-burst"><path d="M306.0 170.0L284.0 200.5L287.8 238.0L253.4 253.4L238.0 287.8L200.5 284.0L170.0 306.0L139.5 284.0L102.0 287.8L86.6 253.4L52.2 238.0L56.0 200.5L34.0 170.0L56.0 139.5L52.2 102.0L86.6 86.6L102.0 52.2L139.5 56.0L170.0 34.0L200.5 56.0L238.0 52.2L253.4 86.6L287.8 102.0L284.0 139.5z" fill="url(#lsg)"/></g><g class="lg-disc"><circle cx="170" cy="170" r="108" fill="url(#lsn)"/><circle cx="170" cy="170" r="108" fill="none" stroke="#fff" stroke-width="3" stroke-opacity=".7"/><g transform="translate(106 82) scale(2)"><circle cx="32" cy="32" r="31" fill="#24349E"/><circle cx="32" cy="32" r="31" fill="none" stroke="#FFC83D" stroke-width="2.4"/><path d="M14 40q-4 9 3 15 3-6 5-12z" fill="#F0B13E"/><path d="M50 40q4 9-3 15-3-6-5-12z" fill="#F0B13E"/><ellipse cx="32" cy="41" rx="15.5" ry="16.5" fill="#FFE2A0"/><path d="M24 50q2 3 4 0M30 53q2 3 4 0M36 50q2 3 4 0" stroke="#F0B13E" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="24.5" cy="34" r="8" fill="#fff"/><circle cx="39.5" cy="34" r="8" fill="#fff"/><circle cx="25.6" cy="34.6" r="4" fill="#16205F"/><circle cx="38.4" cy="34.6" r="4" fill="#16205F"/><circle cx="26.9" cy="33.2" r="1.3" fill="#fff"/><circle cx="39.7" cy="33.2" r="1.3" fill="#fff"/><path d="M29.4 39.2h5.2L32 44.4z" fill="#FF9A1F"/><path d="M20.5 20.5v6.5q11.5 6.5 23 0v-6.5z" fill="#141B55"/><path d="M32 8.5 56 17.5 32 26.5 8 17.5z" fill="#1B2475"/><path d="M32 8.5 56 17.5 32 20 8 17.5z" fill="#2E3BA8"/><circle cx="32" cy="17.8" r="1.8" fill="#FFC83D"/><path d="M32 17.8 52 20.2v8" stroke="#FFC83D" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="52" cy="30" r="2.6" fill="#FFC83D"/>
 </g></g><g class="lg-rib"><path d="M20 238h300l-16 28 16 28H20l16-28z" fill="#fff"/><path d="M20 238h300l-16 28 16 28H20l16-28z" fill="none" stroke="#E3E8FA" stroke-width="2"/><text x="170" y="277" text-anchor="middle" style="font-family:'Baloo 2',sans-serif;font-weight:800" font-size="38" fill="url(#lsn)">Little Scholars</text><g clip-path="url(#lgr)"><rect class="lg-sheen" x="20" y="236" width="90" height="62" fill="url(#lsh)"/></g></g><path class="lg-tw" d="M268 52l5 15 15 5-15 5-5 15-5-15-15-5 15-5z" fill="#fff"/></svg></div><span class="bar"><i></i></span></div></div>
@@ -3820,7 +3829,7 @@ function openAssign(id) {
   const body = h('div', null, h('p', { style: { marginTop: 0 } }, 'Share “' + qz.title + '” by link. Nobody needs to log in.'), form, out);
   modal('Share a quiz', body, { footer: close => [h('button', { class: 'btn', onclick: close }, 'Close'), h('button', { class: 'btn pri', id: 'mkLink', onclick: async e => {
     const b = e.currentTarget, isClass = st.mode !== 'one';
-    const ids = clsIds(), roster = isClass ? Object.keys(S.students).filter(sid => ids.includes(S.students[sid].cls)).sort((x, y) => (S.students[x].cls + S.students[x].name).localeCompare(S.students[y].cls + S.students[y].name)).map(sid => ({ id: sid, name: S.students[sid].name, cls: S.students[sid].cls, av: S.students[sid].av || null, lv: levelOf(S.tot[sid] || 0) })) : [];
+    const ids = clsIds(), roster = isClass ? Object.keys(S.students).filter(sid => ids.includes(S.students[sid].cls)).sort((x, y) => (S.students[x].cls + S.students[x].name).localeCompare(S.students[y].cls + S.students[y].name)).map(sid => ({ id: sid, name: S.students[sid].name, cls: S.students[sid].cls, av: S.students[sid].av || null, lv: levelOf(S.tot[sid] || 0), tot: S.tot[sid] || 0 })) : [];
     if (isClass && !roster.length) return toast('There are no students in that class yet');
     b.disabled = true; const code = asgCode(), nm = who.value.trim();
     const row = { code, title: qz.title, student: isClass ? '' : nm, quiz: { q: qz.q, secs: qz.secs || 0 }, reveal: st.rev };
@@ -3906,7 +3915,18 @@ async function homeSync() {
       if (S.students[r.sid] && r.pts > 0 && x.cat && catById(x.cat)) { quizAward({ [r.sid]: r.pts }, x.cat, iso(new Date(r.created_at)), 'Home quiz (' + x.title + ')'); got.push(r); }
     }
     if (got.length) { toast(got.length === 1 ? `${got[0].name.split(' ')[0]} earned +${got[0].pts} at home` : `${got.length} students earned points from a home quiz`); SND.plus(); if (S.view === 'quiz') { const bx = $('#asgBox'); if (bx) loadAsg(bx); } }
-  } catch (e) { console.error(e); } finally { _hsBusy = false; }
+  } catch (e) { console.error(e); } finally { _hsBusy = false; syncRosters(); }
+}
+async function syncRosters() {
+  if (!window.__sb || !isAdmin() || !Object.keys(S.students).length) return;
+  try {
+    const { data } = await window.__sb.from('asg').select('code,roster').eq('kind', 'class').eq('closed', false);
+    for (const x of data || []) {
+      let ch = false;
+      const ros = (x.roster || []).map(p => { const s = S.students[p.id]; if (!s) return p; const t = S.tot[p.id] || 0, n = { ...p, av: s.av || null, lv: levelOf(t), tot: t }; if (n.av !== p.av || n.lv !== p.lv || n.tot !== p.tot) ch = true; return n; });
+      if (ch) await window.__sb.from('asg').update({ roster: ros }).eq('code', x.code);
+    }
+  } catch (e) { console.error(e); }
 }
 function startHomeSync() {
   if (_hs) return; homeSync();
@@ -3988,7 +4008,31 @@ async function soloBoot(code) { window.__solo = true;
   if (A.error === 'closed') return msg('This quiz is closed', 'Your teacher has closed it. Ask them if you still need to take it.');
   document.title = A.title + ' · Little Scholars';
   const Q = A.q, secs = A.secs || 0, reveal = !!A.reveal;
-  const st = { i: 0, ans: [], streak: 0, ok: 0, name: '', timer: null };
+  const st = { i: 0, ans: [], streak: 0, ok: 0, name: '', timer: null, earn: 0 };
+  const LV = [0, 10, 25, 50, 80, 120, 170];
+  const lvOf = t => { try { return levelOf(t); } catch (e) { let l = 0; LV.forEach((v, k) => { if (t >= v) l = k; }); return l; } };
+  const calmMo = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let petEl = null, petNum = null;
+  const live = () => A.kind === 'class' && A.pts > 0 && typeof AV !== 'undefined' && (A.roster || []).some(x => x.id === st.sid);
+  const myTot = () => { const m = (A.roster || []).find(x => x.id === st.sid); return (m && m.tot || 0) + st.earn; };
+  function petWidget() {
+    const m = (A.roster || []).find(x => x.id === st.sid);
+    petNum = h('b', null, String(myTot()));
+    petEl = h('div', { class: 'spw', 'aria-label': 'Your monster, ' + myTot() + ' points' }, h('span', { class: 'spwa', html: AV.svg(m.av, lvOf(myTot()), m.id) }), h('span', { class: 'spwn' }, petNum, h('small', null, 'pts')));
+    return petEl;
+  }
+  function petEarn(n) {
+    if (!petEl) return; const m = (A.roster || []).find(x => x.id === st.sid), before = lvOf(myTot());
+    st.earn += n; const t = myTot(), up = lvOf(t) > before;
+    petNum.textContent = t; SND.plus(); if (up) setTimeout(() => SND.level(), 250);
+    if (up) petEl.querySelector('.spwa').innerHTML = AV.svg(m.av, lvOf(t), m.id);
+    if (calmMo()) return;
+    petEl.classList.remove('bounce'); void petEl.offsetWidth; petEl.classList.add('bounce');
+    petEl.append(h('span', { class: 'pop p' }, '+' + n));
+    const cols = ['#FFC83D', '#2B3FC2', '#1F9D55', '#F06FA3', '#3E9BE0'];
+    for (let i = 0; i < 9; i++) { const a = Math.random() * 6.28, d = 30 + Math.random() * 36; petEl.append(h('i', { class: 'spark', style: { left: '50%', top: '50%', background: cols[i % 5], '--dx': Math.cos(a) * d + 'px', '--dy': Math.sin(a) * d + 'px' } })); }
+    setTimeout(() => petEl.querySelectorAll('.pop,.spark').forEach(x => x.remove()), 1100);
+  }
   const typeLabel = ty => ({ mc: 'Multiple choice', tf: 'True or false', gap: 'Fill in the gap', match: 'Matching', order: 'Put in order', open: 'Quick question' }[ty] || 'Question');
 
   function start() {
@@ -4035,7 +4079,7 @@ async function soloBoot(code) { window.__solo = true;
       body = h('div', { class: 'stext' }, inp); setTimeout(() => { try { inp.focus({ preventScroll: true }); } catch (e) { } }, 350);
     }
     const sound = h('button', { class: 'qb', html: icon(SND.muted ? 'mute' : 'sound'), 'aria-label': 'Sound', onclick: e => { SND.muted = !SND.muted; e.currentTarget.innerHTML = icon(SND.muted ? 'mute' : 'sound'); } });
-    const top = h('div', { class: 'qzg-top' }, brand(), h('span', { class: 'cnt' }, (i + 1) + ' / ' + Q.length), h('div', { class: 'prog' }, h('i', { style: { width: (i / Q.length * 100) + '%' } })), reveal ? h('span', { class: 'cnt' }, 'Score ' + st.ok) : null, h('div', { class: 'sp' }), sound);
+    const top = h('div', { class: 'qzg-top' }, brand(), h('span', { class: 'cnt' }, (i + 1) + ' / ' + Q.length), h('div', { class: 'prog' }, h('i', { style: { width: (i / Q.length * 100) + '%' } })), reveal ? h('span', { class: 'cnt' }, 'Score ' + st.ok) : null, h('div', { class: 'sp' }), live() ? petWidget() : null, sound);
     const qbox = h('div', { class: 'qzg-q' }, h('div', { class: 'qtype' }, typeLabel(ty)), h('div', null, qt), why);
     const main = h('div', { class: 'qzg-main' }, qbox, ring, body, fb, ctl);
     if (!tiles) ctl.append(lockBtn);
@@ -4055,18 +4099,19 @@ async function soloBoot(code) { window.__solo = true;
       if (locked) return; locked = true; clearInterval(st.timer); ring.classList.remove('low');
       const given = timeUp && !(Array.isArray(cur) ? cur.every(v => v) : cur) ? null : cur;
       st.ans[i] = given; root.classList.add('locked'); tileEls.forEach(t => t.classList.add('lk')); lockBtn.disabled = true;
-      let r = null;
+      let r = null, pok = null;
+      if (!reveal && live()) { try { const v = await rpc('asg_ok', { p_code: code, p_i: i, p_ans: given }); pok = v && !v.error ? !!v.ok : null; } catch (e) { pok = null; } if (pok) { st.streak++; petEarn(A.pts); } else if (pok === false) st.streak = 0; }
       if (reveal) { fb.className = 'qz-fb'; fb.textContent = 'Checking…'; try { r = await rpc('asg_check', { p_code: code, p_i: i, p_ans: given }); } catch (e) { r = null; } }
       if (r && !r.error) {
         root.classList.add('rev'); const ok = !!r.ok, cor = r.correct;
-        if (ok) { st.ok++; st.streak++; SND.plus(); } else { st.streak = 0; if (timeUp) SND.buzz(); else SND.minus(); }
+        if (ok) { st.ok++; st.streak++; if (live()) petEarn(A.pts); else SND.plus(); } else { st.streak = 0; if (timeUp) SND.buzz(); else SND.minus(); }
         if (tiles) tileEls.forEach((t, k) => { const isC = q.o[k] === cor; t.classList.add(isC ? 'ok' : 'dim'); if (!ok && q.o[k] === given) t.classList.add('wrong'); });
         else { const txt = Array.isArray(cor) ? cor.join(', ') : cor; if (!ok) body.append(h('div', { class: 'qz-ans' }, h('small', null, 'Answer'), h('b', null, txt))); }
         fb.className = 'qz-fb ' + (ok ? 'good' : 'bad');
         fb.textContent = timeUp && !given ? 'Time’s up!' : ok ? (st.streak >= 3 ? `Correct! ${st.streak} in a row!` : 'Correct! Well done!') : 'Not quite. Good try!';
         if (r.why) { why.textContent = r.why; why.classList.remove('hide'); }
         if (ok) burst(root);
-      } else { fb.className = 'qz-fb' + (reveal ? ' bad' : ' good'); fb.textContent = timeUp && !given ? 'Time’s up!' : 'Answer locked in!'; if (!reveal) SND.reveal(); }
+      } else { fb.className = 'qz-fb' + (reveal ? ' bad' : ' good'); fb.textContent = timeUp && !given ? 'Time’s up!' : 'Answer locked in!'; if (!reveal && !pok) SND.reveal(); }
       ctl.innerHTML = ''; ctl.append(h('div', { class: 'sp' }), h('button', { class: 'qbig go', onclick: () => { SND.tap(); if (last) finish(); else { st.i++; ask(); } } }, last ? 'See my result' : 'Next question'));
     }
   }
@@ -4083,7 +4128,7 @@ async function soloBoot(code) { window.__solo = true;
     const pet = me && typeof AV !== 'undefined' ? h('div', { class: 'spetw' }, h('div', { class: 'spet' + (r.pts ? ' got' : ''), html: AV.svg(me.av, me.lv || 0, me.id) }), r.pts ? h('div', { class: 'spfly' }, '+' + r.pts) : null) : null;
     const rv = r.review ? h('div', { class: 'srv' }, h('h3', null, 'Your answers'), r.review.map((x, k) => h('div', { class: x.ok ? 'ok' : 'no' }, h('b', null, (k + 1) + '.'), x.ok ? 'Correct' : 'Not quite. Answer: ' + (Array.isArray(x.correct) ? x.correct.join(', ') : x.correct)))) : null;
     screen(h('div', { class: 'qzg-top' }, brand()), h('div', { class: 'scenter res' }, h('div', { class: 'scard sopen' }, h('div', { class: 'sstars' }, [0, 1, 2].map(k => h('i', { class: k < stars ? 'on' : '', style: { animationDelay: .5 + k * .25 + 's' }, html: '<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg>' }))),
-      h('h1', null, big), h('div', { class: 'sscore' }, num, h('small', null, ' / ' + r.total)), pet, h('p', null, st.name + ', your teacher can see your result.'), r.pts ? h('div', { class: 'spts' }, h('b', null, '+' + r.pts), h('span', null, 'points on their way to your monster')) : null, rv)), foot());
+      h('h1', null, big), h('div', { class: 'sscore' }, num, h('small', null, ' / ' + r.total)), pet, h('p', null, st.name + ', your teacher can see your result.'), r.pts ? h('div', { class: 'spts' }, h('b', null, '+' + r.pts), h('span', null, 'added to your monster')) : null, rv)), foot());
     root.classList.add('done'); SND.level(); burst(root, 70);
     let n = 0; const step = () => { n = Math.min(r.score, n + Math.max(1, Math.ceil(r.score / 25))); num.textContent = n; if (n < r.score) setTimeout(step, 45); }; if (calm) num.textContent = r.score; else if (r.score) setTimeout(step, 400); else num.textContent = 0;
   }
