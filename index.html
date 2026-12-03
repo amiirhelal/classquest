@@ -842,19 +842,19 @@ html{--vx:0px}html[data-nav=fwd]{--vx:36px}html[data-nav=back]{--vx:-36px}
 
 /* ================= LOGO MOTION (corner badge) ================= */
 .lg-tw{opacity:0}
-.brand .logo .lg-burst,.brand .logo .lg-disc,.brand .logo .lg-tw{transform-box:fill-box;transform-origin:50% 50%}
-.brand .logo{animation:lgFloat 6s ease-in-out infinite;animation-delay:var(--ld,0s);will-change:translate,rotate}
+.brand .logo .lg-burst,.hm-big svg .lg-burst,.slogo svg .lg-burst,.brand .logo .lg-disc,.hm-big svg .lg-disc,.slogo svg .lg-disc,.brand .logo .lg-tw,.hm-big svg .lg-tw,.slogo svg .lg-tw{transform-box:fill-box;transform-origin:50% 50%}
+.brand .logo,.hm-big svg,.slogo svg{animation:lgFloat 6s ease-in-out infinite;animation-delay:var(--ld,0s);will-change:translate,rotate}
 @keyframes lgFloat{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -3px;rotate:-1.6deg}}
-.brand .logo .lg-burst{animation:lgSpin 30s linear infinite;animation-delay:var(--ld,0s)}
+.brand .logo .lg-burst,.hm-big svg .lg-burst,.slogo svg .lg-burst{animation:lgSpin 30s linear infinite;animation-delay:var(--ld,0s)}
 @keyframes lgSpin{to{transform:rotate(360deg)}}
-.brand .logo .lg-disc{animation:lgCoin 6s infinite;animation-delay:var(--ld,0s)}
+.brand .logo .lg-disc,.hm-big svg .lg-disc,.slogo svg .lg-disc{animation:lgCoin 6s infinite;animation-delay:var(--ld,0s)}
 @keyframes lgCoin{0%,70%{transform:scaleX(1);animation-timing-function:ease-in}76%{transform:scaleX(0);animation-timing-function:ease-out}82%{transform:scaleX(-1);animation-timing-function:ease-in}88%{transform:scaleX(0);animation-timing-function:ease-out}94%,100%{transform:scaleX(1)}}
-.brand .logo .lg-sheen{animation:lgSheen 6s ease-in-out infinite;animation-delay:var(--ld,0s);transform:translateX(-130px)}
+.brand .logo .lg-sheen,.hm-big svg .lg-sheen,.slogo svg .lg-sheen{animation:lgSheen 6s ease-in-out infinite;animation-delay:var(--ld,0s);transform:translateX(-130px)}
 @keyframes lgSheen{0%,86%{transform:translateX(-130px)}98%,100%{transform:translateX(350px)}}
-.brand .logo .lg-tw{animation:lgTw 6s ease-in-out infinite;animation-delay:var(--ld,0s)}
+.brand .logo .lg-tw,.hm-big svg .lg-tw,.slogo svg .lg-tw{animation:lgTw 6s ease-in-out infinite;animation-delay:var(--ld,0s)}
 @keyframes lgTw{0%,84%{opacity:0;transform:scale(0) rotate(0deg)}90%{opacity:1;transform:scale(1.15) rotate(70deg)}97%,100%{opacity:0;transform:scale(0) rotate(160deg)}}
 @keyframes hmFloat{50%{transform:translateY(-7px) rotate(-1.2deg)}}
-.hm-big svg{animation-duration:6s;animation-delay:var(--ld,0s)}
+
 
 /* ================= MOTION SYSTEM (final layer) =================
    One easing family, four durations, no blur filters, no overshoot except rewards.
