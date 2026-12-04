@@ -4287,14 +4287,27 @@ async function pgPng(x, rs, cls, part, marks) {
   };
   const sec = (ttl, col, list, ok) => list.length ? `<div style="margin-top:22px"><div style="display:flex;align-items:center;gap:8px;font-weight:800;font-size:19px;color:${col};margin-bottom:10px">${ttl}<span style="margin-left:auto;padding:3px 12px;border-radius:99px;background:${ok ? '#DDF5EA' : '#FFE1E5'};font-size:16px">${list.length}</span></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${list.map(e => row(e, ok)).join('')}</div></div>` : '';
   const when = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-  const html = `<div style="width:700px;padding:30px 28px 26px;background:#fff;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#17204D;box-sizing:border-box">
-    <div style="display:flex;align-items:center;gap:20px;padding:20px;border-radius:22px;background:#EEF1FB">
+  const logo = await pgSvgPng(window.LOGO_FULL || '', 420, 399), sigName = pgEsc((S.cfg && S.cfg.teacher) || 'Mr. Amir Helal');
+  const html = `<div style="width:700px;background:#fff;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#17204D;box-sizing:border-box;overflow:hidden">
+    <div style="position:relative;padding:26px 28px 70px;background:linear-gradient(150deg,#1B2A86 0%,#24349E 45%,#3553D9 100%);color:#fff">
+      <div style="position:absolute;right:-60px;top:-70px;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.07)"></div>
+      <div style="position:absolute;right:70px;bottom:-90px;width:170px;height:170px;border-radius:50%;background:rgba(255,200,40,.14)"></div>
+      <div style="position:relative;display:flex;align-items:center;gap:18px">
+        ${logo ? `<img src="${logo}" width="104" height="99" style="flex:none;display:block">` : ''}
+        <div style="min-width:0"><div style="font-family:'Carter One','Plus Jakarta Sans',sans-serif;font-size:31px;line-height:1.1;color:#FFD23F">Little Scholars</div>
+        <div style="margin-top:4px;font-size:15px;font-weight:700;color:#C9D3FF">Quiz progress report</div></div></div></div>
+    <div style="margin:-48px 28px 0;position:relative;display:flex;align-items:center;gap:20px;padding:20px;border-radius:24px;background:#fff;border:2px solid #E3E8F8;box-shadow:0 14px 30px -14px rgba(36,52,158,.45)">
       <div style="position:relative;width:110px;height:110px;flex:none"><img src="${pgRingPng(frac, 220)}" width="110" height="110" style="display:block"><b style="position:absolute;left:0;top:0;width:110px;height:110px;line-height:110px;text-align:center;font-size:25px;font-weight:800">${pct}%</b></div>
-      <div style="min-width:0"><div style="font-family:'Carter One','Plus Jakarta Sans',sans-serif;font-size:27px;line-height:1.15">${pgEsc(x.title)}</div>
+      <div style="min-width:0"><div style="font-family:'Carter One','Plus Jakarta Sans',sans-serif;font-size:26px;line-height:1.15;color:#1B2A86">${pgEsc(x.title)}</div>
       <div style="margin-top:6px;font-size:16px;color:#5B6491;font-weight:600">${cls ? 'Class ' + pgEsc(cls) + ' · ' : ''}${when}</div>
       <div style="margin-top:8px;font-size:21px;font-weight:800">${d.fin.length} of ${d.ros.length} finished <span style="color:#0E9F6E">(${pct}%)</span></div></div></div>
-    ${part !== 'not' ? sec('✓ Finished', '#0A7A55', d.fin, true) : ''}${part !== 'fin' ? sec('Not finished yet', '#C0243C', d.not, false) : ''}
-    <div style="margin-top:22px;text-align:center;font-size:13px;color:#8A93B8;font-weight:600">Little Scholars</div></div>`;
+    <div style="padding:0 28px 6px">
+    ${part !== 'not' ? sec('✓ Finished', '#0A7A55', d.fin, true) : ''}${part !== 'fin' ? sec('Not finished yet', '#C0243C', d.not, false) : ''}</div>
+    <div style="margin-top:30px;padding:24px 28px 26px;background:linear-gradient(150deg,#1B2A86,#24349E 55%,#3553D9);text-align:center;position:relative">
+      <div style="display:inline-block;padding:10px 40px 14px;border-radius:24px;border:2px solid rgba(255,214,70,.75);background:rgba(255,255,255,.1)">
+        <div style="font-size:12.5px;font-weight:800;letter-spacing:.06em;color:#FFE59A">Little Scholars · Teacher</div>
+        <div style="font-family:'Carter One','Baloo 2',sans-serif;font-size:38px;line-height:1.15;color:#FFC21A">${sigName}</div></div>
+      <div style="margin-top:12px;font-size:13px;color:#C9D3FF;font-weight:600">English · Al-Ekhaa Schools, International Section</div></div></div>`;
   const w = h('div', { style: { position: 'fixed', left: '-9999px', top: '0' }, html }); document.body.append(w);
   try {
     await Promise.all($$('img[data-av]', w).map(async im => {
