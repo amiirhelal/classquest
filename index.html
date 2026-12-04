@@ -1083,6 +1083,28 @@ html{--vx:0px}html[data-nav=fwd]{--vx:36px}html[data-nav=back]{--vx:-36px}
 .pk-sheet .pk-card{box-shadow:none;margin:0}
 body.pk-sheet-on .pk{padding-bottom:62vh}
 @media(prefers-reduced-motion:reduce){.pk-sheet{transition:none}}
+
+/* who finished */
+.pg-top{display:flex;align-items:center;gap:16px;padding:16px;border-radius:20px;background:var(--bg2,#EEF1FB);margin-bottom:14px}
+.pg-ring{position:relative;width:96px;height:96px;flex:none}
+.pg-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.pg-ring circle{fill:none;stroke-width:13;stroke-linecap:round}
+.pg-ring .pb{stroke:#DCE1F2}.pg-ring .pf{stroke:#0E9F6E;transition:stroke-dasharray var(--t-slow,500ms) var(--e-out,cubic-bezier(.2,.8,.2,1))}
+.pg-ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:22px}
+.pg-sum{display:grid;gap:6px;min-width:0}.pg-sum b{font-size:20px}.pg-sum>span{color:var(--mute,#5B6491);font-size:14px}
+.pg-sec{border:1px solid var(--line);border-radius:18px;padding:10px 12px;margin-bottom:12px;background:#fff}
+.pg-sh{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.pg-sec.ok .pg-sh b{color:#0A7A55}.pg-sec.no .pg-sh b{color:#C0243C}
+.pg-sh span{padding:2px 10px;border-radius:99px;font-weight:800;font-size:14px}
+.pg-sec.ok .pg-sh span{background:#DDF5EA;color:#0A7A55}.pg-sec.no .pg-sh span{background:#FFE1E5;color:#C0243C}
+.pg-row{display:flex;align-items:center;gap:10px;padding:7px 2px;border-top:1px solid var(--line)}
+.pg-row:first-of-type{border-top:0}
+.pg-av{width:40px;height:42px;flex:none;border-radius:50%;overflow:hidden;display:block}.pg-av svg{width:100%;height:100%}
+.pg-nm{flex:1;min-width:0;font-weight:700;display:grid;line-height:1.2}.pg-nm small{font-weight:600;color:var(--mute,#5B6491);font-size:12px}
+.pg-sec.no .pg-nm small{color:#C0243C}
+.pg-opt{display:grid;gap:10px;margin-top:4px}.pg-chk{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px}
+@media(max-width:520px){.pg-top{flex-direction:column;align-items:flex-start}}
+.pg,.pg-top,.pg-sec{box-sizing:border-box;max-width:100%}.pg{min-width:0}
 </style></head><body>
 <div id="cqload" class="on" role="status" aria-live="polite" aria-label="Loading"><div class="lw"><i class="ring"></i><i class="ring r2"></i><div class="lo"><svg viewBox="14 22 312 296" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lsn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E5BE8"/><stop offset="1" stop-color="#1B2682"/></linearGradient><linearGradient id="lsg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset=".55" stop-color="#FFC21A"/><stop offset="1" stop-color="#F29A00"/></linearGradient><linearGradient id="lsh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="lgr"><path d="M20 238h300l-16 28 16 28H20l16-28z"/></clipPath></defs><g class="lg-burst"><path d="M306.0 170.0L284.0 200.5L287.8 238.0L253.4 253.4L238.0 287.8L200.5 284.0L170.0 306.0L139.5 284.0L102.0 287.8L86.6 253.4L52.2 238.0L56.0 200.5L34.0 170.0L56.0 139.5L52.2 102.0L86.6 86.6L102.0 52.2L139.5 56.0L170.0 34.0L200.5 56.0L238.0 52.2L253.4 86.6L287.8 102.0L284.0 139.5z" fill="url(#lsg)"/></g><g class="lg-disc"><circle cx="170" cy="170" r="108" fill="url(#lsn)"/><circle cx="170" cy="170" r="108" fill="none" stroke="#fff" stroke-width="3" stroke-opacity=".7"/><g transform="translate(106 82) scale(2)"><circle cx="32" cy="32" r="31" fill="#24349E"/><circle cx="32" cy="32" r="31" fill="none" stroke="#FFC83D" stroke-width="2.4"/><path d="M14 40q-4 9 3 15 3-6 5-12z" fill="#F0B13E"/><path d="M50 40q4 9-3 15-3-6-5-12z" fill="#F0B13E"/><ellipse cx="32" cy="41" rx="15.5" ry="16.5" fill="#FFE2A0"/><path d="M24 50q2 3 4 0M30 53q2 3 4 0M36 50q2 3 4 0" stroke="#F0B13E" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="24.5" cy="34" r="8" fill="#fff"/><circle cx="39.5" cy="34" r="8" fill="#fff"/><circle cx="25.6" cy="34.6" r="4" fill="#16205F"/><circle cx="38.4" cy="34.6" r="4" fill="#16205F"/><circle cx="26.9" cy="33.2" r="1.3" fill="#fff"/><circle cx="39.7" cy="33.2" r="1.3" fill="#fff"/><path d="M29.4 39.2h5.2L32 44.4z" fill="#FF9A1F"/><path d="M20.5 20.5v6.5q11.5 6.5 23 0v-6.5z" fill="#141B55"/><path d="M32 8.5 56 17.5 32 26.5 8 17.5z" fill="#1B2475"/><path d="M32 8.5 56 17.5 32 20 8 17.5z" fill="#2E3BA8"/><circle cx="32" cy="17.8" r="1.8" fill="#FFC83D"/><path d="M32 17.8 52 20.2v8" stroke="#FFC83D" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="52" cy="30" r="2.6" fill="#FFC83D"/>
 </g></g><g class="lg-rib"><path d="M20 238h300l-16 28 16 28H20l16-28z" fill="#fff"/><path d="M20 238h300l-16 28 16 28H20l16-28z" fill="none" stroke="#E3E8FA" stroke-width="2"/><text x="170" y="277" text-anchor="middle" style="font-family:'Baloo 2',sans-serif;font-weight:800" font-size="38" fill="url(#lsn)">Little Scholars</text><g clip-path="url(#lgr)"><rect class="lg-sheen" x="20" y="236" width="90" height="62" fill="url(#lsh)"/></g></g><path class="lg-tw" d="M268 52l5 15 15 5-15 5-5 15-5-15-15-5 15-5z" fill="#fff"/></svg></div><span class="bar"><i></i></span></div></div>
@@ -4125,6 +4147,7 @@ async function loadAsg(box) {
     const who = isC ? (x.classes && x.classes.length > 1 ? 'Classes ' + x.classes.join(' + ') : 'Class ' + (x.classes || [])[0]) + ' · ' + rs.length + ' of ' + ros.length + ' done' + (x.pts ? ' · +' + x.pts + ' per right answer' : ' · no points') : (x.student ? 'For ' + x.student + ' · ' : '') + rs.length + ' submitted';
     box.append(h('div', { class: 'card' }, h('div', { class: 'row', style: { justifyContent: 'space-between' } }, h('div', null, h('h3', { style: { fontSize: '20px' } }, x.title), h('div', { class: 'hint' }, who + (x.closed ? ' · closed' : ''))),
       h('div', { class: 'row' }, rs.length ? h('span', { class: 'pill ok' }, 'Best ' + Math.max(...rs.map(v => v.score)) + ' / ' + rs[0].total) : null,
+        isC ? h('button', { class: 'btn pri sm', onclick: () => openProgress(x, rs) }, 'Who finished') : null,
         h('button', { class: 'btn sm', onclick: () => det.classList.toggle('hide') }, 'Results'),
         h('button', { class: 'btn sm', onclick: () => copyText(link) }, 'Copy link'),
         h('button', { class: 'btn sm', onclick: () => openAsgEdit(x, box, rs.length) }, 'Edit'),
@@ -4226,6 +4249,100 @@ function showGuide(doc, o = {}) {
   document.body.append(ov);
 }
 const showStory = (paras, title) => showGuide({ story: paras, title });
+
+/* ===== who finished: ring, finished / not finished lists, PNG to save or share ===== */
+const pgFirst = n => String(n || '').trim().split(/\s+/)[0];
+function pgData(x, rs, cls) {
+  const ros = (x.roster || []).filter(p => !cls || p.cls === cls);
+  const fin = [], not = [];
+  ros.forEach(p => { const r = rs.find(v => v.sid === p.id); if (r) fin.push({ p, r }); else not.push({ p }); });
+  fin.sort((a, b) => b.r.score - a.r.score || a.p.name.localeCompare(b.p.name));
+  not.sort((a, b) => a.p.name.localeCompare(b.p.name));
+  return { ros, fin, not };
+}
+const pgAv = p => { try { return AV.svg(p.av || (S.students[p.id] && S.students[p.id].av) || null, p.lv || levelOf(p.tot || S.tot[p.id] || 0), p.id); } catch (e) { return ''; } };
+function pgSvgPng(svg, w, hh) {
+  return new Promise(res => {
+    if (!svg) return res(null);
+    const i = new Image();
+    i.onload = () => { try { const c = document.createElement('canvas'); c.width = w; c.height = hh; c.getContext('2d').drawImage(i, 0, 0, w, hh); res(c.toDataURL('image/png')); } catch (e) { res(null); } };
+    i.onerror = () => res(null);
+    i.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.includes('xmlns') ? svg : svg.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"'));
+  });
+}
+function pgRingPng(frac, size) {
+  const c = document.createElement('canvas'); c.width = c.height = size; const g = c.getContext('2d'), r = size * .42, lw = size * .13;
+  g.lineWidth = lw; g.lineCap = 'round'; g.strokeStyle = '#E4E8F4'; g.beginPath(); g.arc(size / 2, size / 2, r, 0, 7); g.stroke();
+  if (frac > 0) { g.strokeStyle = '#0E9F6E'; g.beginPath(); g.arc(size / 2, size / 2, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.min(1, frac)); g.stroke(); }
+  return c.toDataURL('image/png');
+}
+const pgEsc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+async function pgPng(x, rs, cls, part, marks) {
+  const H = window.html2canvas; if (!H) throw new Error('lib');
+  await (document.fonts && document.fonts.ready);
+  const d = pgData(x, rs, cls), frac = d.ros.length ? d.fin.length / d.ros.length : 0, pct = Math.round(frac * 100);
+  const row = (e, ok) => {
+    const sc = ok && marks ? `<b style="margin-left:auto;padding:4px 10px;border-radius:99px;background:#DDF5EA;color:#0A7A55;font-size:15px">${e.r.score}/${e.r.total}</b>` : '';
+    return `<div style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:14px;background:${ok ? '#F1FBF6' : '#FFF4F5'};min-width:0"><img data-av="${pgEsc(e.p.id)}" width="46" height="48" style="flex:none;border-radius:50%"><span style="font-weight:700;font-size:16px;line-height:1.2;color:#17204D;min-width:0">${pgEsc(e.p.name)}</span>${sc}</div>`;
+  };
+  const sec = (ttl, col, list, ok) => list.length ? `<div style="margin-top:22px"><div style="display:flex;align-items:center;gap:8px;font-weight:800;font-size:19px;color:${col};margin-bottom:10px">${ttl}<span style="margin-left:auto;padding:3px 12px;border-radius:99px;background:${ok ? '#DDF5EA' : '#FFE1E5'};font-size:16px">${list.length}</span></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${list.map(e => row(e, ok)).join('')}</div></div>` : '';
+  const when = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  const html = `<div style="width:700px;padding:30px 28px 26px;background:#fff;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#17204D;box-sizing:border-box">
+    <div style="display:flex;align-items:center;gap:20px;padding:20px;border-radius:22px;background:#EEF1FB">
+      <div style="position:relative;width:110px;height:110px;flex:none"><img src="${pgRingPng(frac, 220)}" width="110" height="110" style="display:block"><b style="position:absolute;left:0;top:0;width:110px;height:110px;line-height:110px;text-align:center;font-size:25px;font-weight:800">${pct}%</b></div>
+      <div style="min-width:0"><div style="font-family:'Carter One','Plus Jakarta Sans',sans-serif;font-size:27px;line-height:1.15">${pgEsc(x.title)}</div>
+      <div style="margin-top:6px;font-size:16px;color:#5B6491;font-weight:600">${cls ? 'Class ' + pgEsc(cls) + ' · ' : ''}${when}</div>
+      <div style="margin-top:8px;font-size:21px;font-weight:800">${d.fin.length} of ${d.ros.length} finished <span style="color:#0E9F6E">(${pct}%)</span></div></div></div>
+    ${part !== 'not' ? sec('✓ Finished', '#0A7A55', d.fin, true) : ''}${part !== 'fin' ? sec('Not finished yet', '#C0243C', d.not, false) : ''}
+    <div style="margin-top:22px;text-align:center;font-size:13px;color:#8A93B8;font-weight:600">Little Scholars</div></div>`;
+  const w = h('div', { style: { position: 'fixed', left: '-9999px', top: '0' }, html }); document.body.append(w);
+  try {
+    await Promise.all($$('img[data-av]', w).map(async im => {
+      const p = d.ros.find(q => q.id === im.dataset.av); const png = await pgSvgPng(p ? pgAv(p) : '', 130, 135);
+      if (png) await new Promise(res => { im.onload = im.onerror = res; im.src = png; }); else im.style.visibility = 'hidden';
+    }));
+    const c = await H(w.firstElementChild, { scale: 2, backgroundColor: '#ffffff', logging: false, useCORS: true });
+    return await new Promise(res => c.toBlob(res, 'image/png'));
+  } finally { w.remove(); }
+}
+function pgReminder(x, rs, cls) {
+  const d = pgData(x, rs, cls), link = asgLink(x.code);
+  return 'Reminder: ' + x.title + '\n' + (d.not.length ? 'These students have not finished the quiz yet:\n' + d.not.map(e => '• ' + e.p.name).join('\n') + '\n\n' : 'Everyone has finished. Well done!\n\n') + 'Quiz link: ' + link + '\nThank you.';
+}
+function openProgress(x, rs) {
+  const classes = [...new Set((x.roster || []).map(p => p.cls))].sort();
+  let cls = classes.length > 1 ? classes[0] : (classes[0] || null), part = 'both', marks = false;
+  const body = h('div', { class: 'pg' });
+  const draw = () => {
+    const d = pgData(x, rs, cls), frac = d.ros.length ? d.fin.length / d.ros.length : 0, pct = Math.round(frac * 100);
+    body.innerHTML = '';
+    if (classes.length > 1) body.append(h('div', { class: 'seg', style: { marginBottom: '12px' } }, classes.map(c => h('button', { class: cls === c ? 'on' : '', onclick: () => { cls = c; draw(); } }, 'Class ' + c))));
+    const ring = h('div', { class: 'pg-ring', html: `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" class="pb"/><circle cx="50" cy="50" r="42" class="pf" pathLength="100" style="stroke-dasharray:0 100"/></svg><b>${pct}%</b>` });
+    requestAnimationFrame(() => requestAnimationFrame(() => { const f = ring.querySelector('.pf'); if (f) f.style.strokeDasharray = (frac * 100).toFixed(1) + ' 100'; }));
+    body.append(h('div', { class: 'pg-top' }, ring, h('div', { class: 'pg-sum' }, h('b', null, d.fin.length + ' of ' + d.ros.length + ' finished'), h('span', null, d.not.length ? d.not.length + ' student' + (d.not.length > 1 ? 's have' : ' has') + ' not finished yet' : 'Everyone has finished'),
+      h('div', { class: 'row', style: { gap: '8px', flexWrap: 'wrap' } }, h('button', { class: 'btn pri sm', onclick: async () => { await copyText(pgReminder(x, rs, cls)); toast('Reminder copied. Paste it in WhatsApp'); } }, 'Copy reminder for WhatsApp'), h('button', { class: 'btn sm', onclick: () => copyText(asgLink(x.code)) }, 'Student link')))));
+    const list = (ttl, ok, arr) => h('div', { class: 'pg-sec ' + (ok ? 'ok' : 'no') }, h('div', { class: 'pg-sh' }, h('b', null, (ok ? '✓ ' : '') + ttl), h('span', null, arr.length)),
+      arr.length ? arr.map(e => h('div', { class: 'pg-row' }, h('span', { class: 'pg-av', html: pgAv(e.p) }), h('span', { class: 'pg-nm' }, e.p.name, h('small', null, ok ? new Date(e.r.created_at).toLocaleString([], { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : 'Missing')), ok ? h('span', { class: 'pill ' + (e.r.score / e.r.total >= .5 ? 'ok' : 'warn') }, e.r.score + '/' + e.r.total) : null)) : h('div', { class: 'hint', style: { padding: '8px 4px' } }, ok ? 'Nobody yet.' : 'Everyone has finished.'));
+    body.append(list('Finished', true, d.fin), list('Not finished', false, d.not));
+  };
+  draw();
+  const mk = async (act) => {
+    try {
+      const blob = await pgPng(x, rs, cls, part, marks); if (!blob) throw new Error('png');
+      const nm = safe(x.title) + (cls ? '_' + cls : '') + '_' + (part === 'both' ? 'status' : part === 'fin' ? 'finished' : 'not_finished') + '.png';
+      if (act === 'share') {
+        const f = new File([blob], nm, { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f], title: x.title }); } catch (e) { if (e && e.name !== 'AbortError') toast('Could not share. Use Save picture instead'); } return; }
+        toast('Sharing is not available here. Saving the picture instead');
+      }
+      await saveFile(nm, blob);
+    } catch (e) { console.error(e); toast(e && e.message === 'lib' ? 'Picture tools did not load. Check your connection.' : 'Could not make the picture. Please try again'); }
+  };
+  const bar = h('div', { class: 'pg-opt' },
+    h('div', { class: 'seg sm' }, [['both', 'Both lists'], ['fin', 'Finished only'], ['not', 'Not finished only']].map(([k, t]) => h('button', { class: part === k ? 'on' : '', onclick: e => { part = k; $$('button', e.currentTarget.parentNode).forEach(b => b.classList.toggle('on', b === e.currentTarget)); } }, t))),
+    h('label', { class: 'pg-chk' }, h('input', { type: 'checkbox', onchange: e => { marks = e.target.checked; } }), 'Show marks in the picture'));
+  modal(x.title, h('div', null, body, bar), { size: 'mid', footer: close => [h('button', { class: 'btn', onclick: close }, 'Close'), h('button', { class: 'btn', onclick: () => busy('Making picture', () => mk('save')) }, 'Save picture (PNG)'), h('button', { class: 'btn pri', onclick: () => busy('Making picture', () => mk('share')) }, 'Share')] });
+}
 
 /* ================= parent portal ================= */
 let parWk = null;
