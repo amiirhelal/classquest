@@ -1106,6 +1106,21 @@ body.pk-sheet-on .pk{padding-bottom:62vh}
 @media(max-width:520px){.pg-top{flex-direction:column;align-items:flex-start}}
 .pg,.pg-top,.pg-sec{box-sizing:border-box;max-width:100%}.pg{min-width:0}
 .pg-try{background:#FFEFD0!important;color:#9A5B00!important;font-weight:800}
+
+/* picture prompts and tap-the-words */
+.qsh{margin:10px auto 4px;text-align:center}
+.qsh.big{font-size:clamp(44px,9vw,84px);line-height:1.1}
+.qsh.word{font-family:"Carter One",sans-serif;font-size:clamp(40px,8vw,76px);line-height:1.1;color:#E8A400}
+.qsh.line{font-size:clamp(22px,4.4vw,38px);font-weight:700;line-height:1.3}
+.qsh.poem{text-align:left;max-width:640px;font-size:clamp(15px,2.6vw,21px);line-height:1.4;background:rgba(36,52,158,.07);border-radius:16px;padding:12px 16px}
+.qsh.poem .pti{text-align:center;font-family:"Carter One",sans-serif;font-size:1.15em;color:#24349E;margin-bottom:6px}
+.qsh.poem p{margin:0 0 8px;padding-left:10px;border-left:4px solid rgba(36,52,158,.25)}
+.qemo{display:flex;flex-direction:column;align-items:center;font-size:clamp(38px,7vw,64px);line-height:1.05}
+.qemo .qcap{font-size:15px;font-weight:700;opacity:.9;margin-top:4px}
+.qmini{display:block;width:clamp(80px,14vw,120px)}.qmini svg{width:100%;height:auto;display:block}
+.qz-pick{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.qz-pick .qzm{min-width:0;padding:10px 18px;font-size:clamp(18px,3.4vw,28px);font-weight:700}
+.rev .qz-pick .qzm.ok{outline:4px solid #1F9D55}.rev .qz-pick .qzm.dim{opacity:.4}
 </style></head><body>
 <div id="cqload" class="on" role="status" aria-live="polite" aria-label="Loading"><div class="lw"><i class="ring"></i><i class="ring r2"></i><div class="lo"><svg viewBox="14 22 312 296" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lsn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E5BE8"/><stop offset="1" stop-color="#1B2682"/></linearGradient><linearGradient id="lsg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset=".55" stop-color="#FFC21A"/><stop offset="1" stop-color="#F29A00"/></linearGradient><linearGradient id="lsh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="lgr"><path d="M20 238h300l-16 28 16 28H20l16-28z"/></clipPath></defs><g class="lg-burst"><path d="M306.0 170.0L284.0 200.5L287.8 238.0L253.4 253.4L238.0 287.8L200.5 284.0L170.0 306.0L139.5 284.0L102.0 287.8L86.6 253.4L52.2 238.0L56.0 200.5L34.0 170.0L56.0 139.5L52.2 102.0L86.6 86.6L102.0 52.2L139.5 56.0L170.0 34.0L200.5 56.0L238.0 52.2L253.4 86.6L287.8 102.0L284.0 139.5z" fill="url(#lsg)"/></g><g class="lg-disc"><circle cx="170" cy="170" r="108" fill="url(#lsn)"/><circle cx="170" cy="170" r="108" fill="none" stroke="#fff" stroke-width="3" stroke-opacity=".7"/><g transform="translate(106 82) scale(2)"><circle cx="32" cy="32" r="31" fill="#24349E"/><circle cx="32" cy="32" r="31" fill="none" stroke="#FFC83D" stroke-width="2.4"/><path d="M14 40q-4 9 3 15 3-6 5-12z" fill="#F0B13E"/><path d="M50 40q4 9-3 15-3-6-5-12z" fill="#F0B13E"/><ellipse cx="32" cy="41" rx="15.5" ry="16.5" fill="#FFE2A0"/><path d="M24 50q2 3 4 0M30 53q2 3 4 0M36 50q2 3 4 0" stroke="#F0B13E" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="24.5" cy="34" r="8" fill="#fff"/><circle cx="39.5" cy="34" r="8" fill="#fff"/><circle cx="25.6" cy="34.6" r="4" fill="#16205F"/><circle cx="38.4" cy="34.6" r="4" fill="#16205F"/><circle cx="26.9" cy="33.2" r="1.3" fill="#fff"/><circle cx="39.7" cy="33.2" r="1.3" fill="#fff"/><path d="M29.4 39.2h5.2L32 44.4z" fill="#FF9A1F"/><path d="M20.5 20.5v6.5q11.5 6.5 23 0v-6.5z" fill="#141B55"/><path d="M32 8.5 56 17.5 32 26.5 8 17.5z" fill="#1B2475"/><path d="M32 8.5 56 17.5 32 20 8 17.5z" fill="#2E3BA8"/><circle cx="32" cy="17.8" r="1.8" fill="#FFC83D"/><path d="M32 17.8 52 20.2v8" stroke="#FFC83D" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="52" cy="30" r="2.6" fill="#FFC83D"/>
 </g></g><g class="lg-rib"><path d="M20 238h300l-16 28 16 28H20l16-28z" fill="#fff"/><path d="M20 238h300l-16 28 16 28H20l16-28z" fill="none" stroke="#E3E8FA" stroke-width="2"/><text x="170" y="277" text-anchor="middle" style="font-family:'Baloo 2',sans-serif;font-weight:800" font-size="38" fill="url(#lsn)">Little Scholars</text><g clip-path="url(#lgr)"><rect class="lg-sheen" x="20" y="236" width="90" height="62" fill="url(#lsh)"/></g></g><path class="lg-tw" d="M268 52l5 15 15 5-15 5-5 15-5-15-15-5 15-5z" fill="#fff"/></svg></div><span class="bar"><i></i></span></div></div>
@@ -3464,18 +3479,20 @@ const qShuffle = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i
 const qAv = sid => h('span', { class: 'qav', html: stuSvg(sid) });
 
 /* ---- quiz data: tolerant reader so pasted or generated quizzes just work ---- */
-const QTYPES = [['mc', 'Multiple choice'], ['tf', 'True or false'], ['gap', 'Fill in the gap'], ['match', 'Matching'], ['order', 'Put in order'], ['open', 'Quick question']];
+const QTYPES = [['mc', 'Multiple choice'], ['tf', 'True or false'], ['gap', 'Fill in the gap'], ['match', 'Matching'], ['order', 'Put in order'], ['pick', 'Tap the words'], ['open', 'Quick question']];
 const qType = q => q.type || 'mc';
 const qTiles = q => ['mc', 'tf'].includes(qType(q)) || (qType(q) === 'gap' && Array.isArray(q.o));
-const qAnsText = q => qTiles(q) ? q.o[q.a] : ['open', 'gap'].includes(qType(q)) ? q.ans : qType(q) === 'order' ? q.items.join(' ') : q.pairs.map(p => p[0] + ' = ' + p[1]).join(', ');
+const qAnsText = q => qTiles(q) ? q.o[q.a] : qType(q) === 'pick' ? q.targets.map(i => q.words[i]).join(', ') : ['open', 'gap'].includes(qType(q)) ? q.ans : qType(q) === 'order' ? q.items.join(' ') : q.pairs.map(p => p[0] + ' = ' + p[1]).join(', ');
 function qNormQ(x) {
   if (!x || typeof x !== 'object') return null;
   const t = String(x.t ?? x.q ?? x.question ?? '').trim(); if (!t) return null;
-  const why = String(x.why ?? x.explain ?? x.explanation ?? '').trim(), sk = String(x.skill ?? '').trim(), hint = String(x.hint ?? '').trim(), fin = o => ({ ...o, ...(why ? { why } : {}), ...(sk ? { skill: sk } : {}), ...(hint ? { hint } : {}) });
+  const lvN = Number(x.lv), shw = x.show && typeof x.show === 'object' && x.show.v !== undefined || (x.show && x.show.k === 'poem') ? x.show : null, xtra = { ...(shw ? { show: shw } : {}), ...(lvN >= 1 && lvN <= 3 ? { lv: lvN } : {}), ...(x.x2 === true ? { x2: true } : {}) };
+  const why = String(x.why ?? x.explain ?? x.explanation ?? '').trim(), sk = String(x.skill ?? '').trim(), hint = String(x.hint ?? '').trim(), fin = o => ({ ...o, ...(why ? { why } : {}), ...(sk ? { skill: sk } : {}), ...(hint ? { hint } : {}), ...xtra });
   const opts = x.o ?? x.options ?? x.choices ?? x.answers, ans0 = x.a ?? x.answer ?? x.correct ?? x.c ?? x.ans, pr = x.pairs ?? x.matches, it = x.items ?? x.order ?? x.sequence;
   let ty = String(x.type || '').toLowerCase().replace(/[^a-z]/g, '');
   ty = { truefalse: 'tf', fill: 'gap', fillgap: 'gap', fillintheblank: 'gap', fillinthegap: 'gap', blank: 'gap', matching: 'match', ordering: 'order', sequence: 'order', short: 'open', shortanswer: 'open', quick: 'open', multiplechoice: 'mc', mcq: 'mc' }[ty] || ty;
-  if (!QTYPES.some(v => v[0] === ty)) ty = Array.isArray(pr) ? 'match' : Array.isArray(it) ? 'order' : /_{3,}/.test(t) ? 'gap' : Array.isArray(opts) ? 'mc' : typeof ans0 === 'boolean' ? 'tf' : 'open';
+  if (!QTYPES.some(v => v[0] === ty)) ty = Array.isArray(x.words) ? 'pick' : Array.isArray(pr) ? 'match' : Array.isArray(it) ? 'order' : /_{3,}/.test(t) ? 'gap' : Array.isArray(opts) ? 'mc' : typeof ans0 === 'boolean' ? 'tf' : 'open';
+  if (ty === 'pick') { const w = (x.words || []).map(v => String(v ?? '').trim()).filter(Boolean).slice(0, 14), tg = [...new Set((x.targets || []).map(Number).filter(n => Number.isInteger(n) && n >= 0 && n < w.length))]; return w.length >= 2 && tg.length >= 1 ? fin({ type: 'pick', t, words: w, targets: tg }) : null; }
   if (ty === 'match') {
     const p = (pr || []).map(v => Array.isArray(v) ? [v[0], v[1]] : v && typeof v === 'object' ? [v.l ?? v.left, v.r ?? v.right] : null).filter(v => v && String(v[0] ?? '').trim() && String(v[1] ?? '').trim()).map(v => [String(v[0]).trim(), String(v[1]).trim()]).slice(0, 6);
     return p.length >= 2 ? fin({ type: 'match', t, pairs: p }) : null;
@@ -3487,6 +3504,21 @@ function qNormQ(x) {
   if (typeof a === 'string') { const z = a.trim(), k = o.findIndex(v => v.toLowerCase() === z.toLowerCase()); a = k >= 0 ? k : /^[A-Da-d]$/.test(z) ? z.toUpperCase().charCodeAt(0) - 65 : Number(z); }
   if (o.length < 2 || !Number.isInteger(a) || a < 0 || a >= o.length) return null;
   return fin(ty === 'gap' ? { type: 'gap', t, o, a } : { type: 'mc', t, o, a });
+}
+
+/* picture prompts, captions and level labels for picture games */
+const QLV = { 1: 'Level 1 · Warm-up', 2: 'Level 2 · Power-up', 3: 'Boss level · double points' };
+const qMini = hi => { const dim = '#6b78c8', on = '#ffd23f', bar = (y, hh) => `<rect x="26" y="${y}" width="68" height="7" rx="3.5" fill="${hh ? on : dim}"/>`; return `<svg viewBox="0 0 120 130" aria-hidden="true"><rect x="4" y="4" width="112" height="122" rx="12" fill="#1a2370" stroke="#8fa0ff" stroke-width="2"/><rect x="34" y="14" width="52" height="11" rx="5" fill="${hi === 'title' ? on : dim}"/><rect x="18" y="33" width="84" height="35" rx="8" fill="none" stroke="${hi === 'stanza' ? on : 'none'}" stroke-width="3" stroke-dasharray="6 4"/>${bar(40, hi === 'line' || hi === 'stanza')}${bar(54, hi === 'stanza')}${bar(86, false)}${bar(100, false)}</svg>`; };
+const qOptSay = t => /^\[\[/.test(t) ? '' : String(t).includes('|') ? String(t).split('|')[1] : /[A-Za-z0-9]/.test(t) ? t : '';
+function qOptNode(t) {
+  const m = /^\[\[(title|stanza|line)\]\]$/.exec(t); if (m) return h('span', { class: 'qmini', html: qMini(m[1]) });
+  if (String(t).includes('|')) { const [e, c] = String(t).split('|'); return h('span', { class: 'qemo' }, e, h('small', { class: 'qcap' }, c)); }
+  return /[A-Za-z0-9]/.test(t) ? h('span', null, t) : h('span', { class: 'qemo' }, t);
+}
+function qShowEl(q) {
+  const s = q && q.show; if (!s || typeof s !== 'object') return null;
+  if (s.k === 'poem') return h('div', { class: 'qsh poem' }, h('div', { class: 'pti' }, s.ti || ''), (s.st || []).map(st => h('p', null, st.map((l, k) => [k ? h('br') : null, l]))));
+  return h('div', { class: 'qsh ' + (s.k === 'word' ? 'word' : s.k === 'line' ? 'line' : 'big') }, String(s.v || ''));
 }
 const packX = o => ({ story: o.story, vocab: o.vocab, skills: o.skills, pack: o.pack, sect: o.sect, skn: o.skn, badges: o.badges });
 function qNormQuiz(raw) {
@@ -3690,18 +3722,19 @@ function openQuizImport() {
   });
 }
 function edFromQ(q) {
-  const x = { type: qType(q), t: q.t, o: ['', '', '', ''], a: 0, ans: q.ans || '', pairs: [['', ''], ['', ''], ['', ''], ['', '']], items: '', why: q.why || '', skill: q.skill || '', hint: q.hint || '' };
+  const x = { type: qType(q), t: q.t, o: ['', '', '', ''], a: 0, ans: q.ans || '', pairs: [['', ''], ['', ''], ['', ''], ['', '']], items: '', why: q.why || '', skill: q.skill || '', hint: q.hint || '', words: (q.words || []).join('\n'), targets: (q.targets || []).map(n => n + 1).join(', '), _: { ...(q.show ? { show: q.show } : {}), ...(q.lv ? { lv: q.lv } : {}), ...(q.x2 ? { x2: true } : {}) } };
   if (q.o) q.o.forEach((v, k) => { if (k < 4) x.o[k] = v; }); if (typeof q.a === 'number') x.a = q.a;
   if (q.pairs) { x.pairs = q.pairs.map(p => [...p]); while (x.pairs.length < 4) x.pairs.push(['', '']); }
   if (q.items) x.items = q.items.join('\n'); return x;
 }
 function edToQ(x) {
-  const b = { type: x.type, t: x.t, why: x.why, skill: x.skill, hint: x.hint }, pick = () => { const c = String(x.o[x.a] || '').trim(), o = x.o.map(v => v.trim()).filter(Boolean); return { o, a: o.indexOf(c) }; };
+  const b = { type: x.type, t: x.t, why: x.why, skill: x.skill, hint: x.hint, ...(x._ || {}) }, pick = () => { const c = String(x.o[x.a] || '').trim(), o = x.o.map(v => v.trim()).filter(Boolean); return { o, a: o.indexOf(c) }; };
   if (x.type === 'tf') return { ...b, a: x.a === 0 };
   if (x.type === 'mc') return { ...b, ...pick() };
   if (x.type === 'gap') { const p = pick(); return p.o.length >= 2 ? { ...b, ...p } : { ...b, ans: x.ans }; }
   if (x.type === 'match') return { ...b, pairs: x.pairs };
   if (x.type === 'order') return { ...b, items: x.items.split('\n') };
+  if (x.type === 'pick') return { ...b, words: x.words.split('\n'), targets: x.targets.split(/[ ,]+/).map(v => Number(v) - 1) };
   return { ...b, ans: x.ans };
 }
 function openQuizEditor(id, seed, ext) {
@@ -3725,6 +3758,7 @@ function openQuizEditor(id, seed, ext) {
       else if (x.type === 'gap') f = [h('span', { class: 'hint' }, 'Add 2 to 4 choices and tick the right one, or leave the choices empty and type the answer'), radios(4), h('div', { class: 'fld', style: { margin: 0 } }, h('label', null, 'Answer (when there are no choices)'), txt(x.ans, 'The missing word', v => { x.ans = v; }))];
       else if (x.type === 'match') f = [h('span', { class: 'hint' }, 'Write the matching pairs. They are shuffled on the board.'), ...x.pairs.map(p => h('div', { class: 'qz-pair' }, txt(p[0], 'Left', v => { p[0] = v; }), h('span', null, '↔'), txt(p[1], 'Right', v => { p[1] = v; })))];
       else if (x.type === 'order') { const it = h('textarea', { rows: 4, style: { width: '100%' }, placeholder: 'Write the items in the CORRECT order, one on each line', oninput: e => { x.items = e.target.value; } }); it.value = x.items; f = [h('span', { class: 'hint' }, 'They are shuffled on the board'), it]; }
+      else if (x.type === 'pick') { const wt = h('textarea', { rows: 4, style: { width: '100%' }, placeholder: 'Words, one on each line', oninput: e => { x.words = e.target.value; } }); wt.value = x.words; f = [h('span', { class: 'hint' }, 'Students tap the right words. Write the numbers of the right words (first word is 1).'), wt, h('div', { class: 'fld', style: { margin: 0 } }, h('label', null, 'Right words (numbers)'), txt(x.targets, 'for example 2, 5, 6', v => { x.targets = v; }))]; }
       else f = [h('div', { class: 'fld', style: { margin: 0 } }, h('label', null, 'Answer shown after the question'), txt(x.ans, 'Answer', v => { x.ans = v; }))];
       box.append(h('div', { class: 'qz-edq' }, h('div', { class: 'qz-edh' }, h('b', null, 'Question ' + (i + 1)), ty, h('div', { class: 'sp' }), q.length > 1 ? h('button', { class: 'ib', 'aria-label': 'Remove question', html: icon('trash'), onclick: () => { q.splice(i, 1); draw(); } }) : null), ta, f));
     });
@@ -3827,7 +3861,8 @@ function gSpeakers(i) {
   else if (G.mode === 'team' && !G.turns) G.sp[i] = G.teams.map((t, k) => t.members.length ? gPick(t.members, 't' + k) : null);
   return G.sp[i];
 }
-const gScore = k => { let n = 0; G.marks.forEach(s => { if (s.has(k)) n++; }); return n * G.pts; };
+const gW = i => (G.qs[i] && G.qs[i].x2 ? 2 : 1), gP = () => G.pts * gW(G.i);
+const gScore = k => { let n = 0; G.marks.forEach((s, i) => { if (s.has(k)) n += gW(i); }); return n * G.pts; };
 function gRows() {
   const r = G.mode === 'team' ? G.teams.map((t, k) => ({ key: k, name: t.name, color: t.color, sub: t.members.length + ' students', pts: gScore(k) })) : G.ids.map(s => ({ key: s, sid: s, name: G.nm(s), pts: gScore(s) }));
   return r.sort((a, b) => b.pts - a.pts || String(a.name).localeCompare(b.name));
@@ -3906,6 +3941,12 @@ function gOrderEl(q, i) {
   G.revealFn = () => key.classList.remove('hide');
   return h('div', { class: 'qz-ord' }, h('div', { class: 'qz-mh' }, 'Tap the items in the right order: 1st, 2nd, 3rd…'), row, key);
 }
+function gPickEl(q) {
+  const els = [], on = new Set();
+  const row = h('div', { class: 'qz-pick' }, q.words.map((w, k) => { const el = h('button', { type: 'button', class: 'qzm tap', onclick: () => { if (G.phase === 'rev') return; on.has(k) ? on.delete(k) : on.add(k); el.classList.toggle('sel', on.has(k)); SND.tap(); } }, h('span', null, w)); els.push(el); return el; }));
+  G.revealFn = () => els.forEach((el, k) => { el.classList.remove('sel'); el.classList.add(q.targets.includes(k) ? 'ok' : 'dim'); });
+  return h('div', { class: 'qz-ord' }, h('div', { class: 'qz-mh' }, 'Tap the right words'), row);
+}
 function gGo(i, rev) {
   G.i = Math.max(0, i); clearInterval(G.timer); clearTimeout(G.spinT); G.paused = false;
   if ((G.mode === 'seat' || (G.mode === 'team' && G.turns)) && !rev && !G.spun[G.i]) { G.phase = 'spin'; return gSpin(); }
@@ -3917,16 +3958,17 @@ function gGo(i, rev) {
   G.tiles = []; G.revealFn = null; G.ansEl = null; G.gapEl = null;
   let body;
   if (qTiles(q)) {
-    G.tiles = q.o.map((t, k) => { const el = h('div', { class: 'qzo' + (judge ? ' tap' : ''), style: { background: QCOL[k] } }, h('b', null, 'ABCD'[k]), h('span', null, t)); if (judge) el.addEventListener('click', () => { if (G.phase === 'ask') gAnswer(k); }); return el; });
+    G.tiles = q.o.map((t, k) => { const el = h('div', { class: 'qzo' + (judge ? ' tap' : ''), style: { background: QCOL[k] } }, h('b', null, 'ABCD'[k]), qOptNode(t)); if (judge) el.addEventListener('click', () => { if (G.phase === 'ask') gAnswer(k); }); return el; });
     body = h('div', { class: 'qzo-grid n' + q.o.length }, G.tiles);
   } else if (ty === 'match') body = gMatchEl(q, G.i);
   else if (ty === 'order') body = gOrderEl(q, G.i);
+  else if (ty === 'pick') body = gPickEl(q);
   else body = G.ansEl = h('div', { class: 'qz-ans hide' }, h('small', null, 'Answer'), h('b', null, q.ans));
   let qt = [q.t];
   if (ty === 'gap') { const parts = q.t.split(/_{3,}/); qt = []; parts.forEach((p, k) => { qt.push(p); if (k < parts.length - 1) { const sp2 = h('span', { class: 'gapb' }, ''); if (k === 0) G.gapEl = sp2; qt.push(sp2); } }); if (parts.length < 2) { qt.push(' '); qt.push(G.gapEl = h('span', { class: 'gapb' }, '')); } }
   const tm = G.mode === 'team' && G.turns && sp ? G.teams[sp.t] : null, who = G.mode === 'seat' ? sp : tm ? sp.sid : null;
-  const qbox = h('div', { class: 'qzg-q' }, h('div', { class: 'qtype' }, QTYPES.find(v => v[0] === ty)[1]),
-    who ? h('div', { class: 'turn', style: tm ? { background: tm.color } : null }, qAv(who), G.nm(who) + '’s turn' + (tm ? ' · ' + tm.name : '')) : null, h('div', null, qt), G.why = h('div', { class: 'why hide' }, q.why || ''));
+  const qbox = h('div', { class: 'qzg-q' }, h('div', { class: 'qtype' }, QTYPES.find(v => v[0] === ty)[1] + (q.lv ? ' · ' + QLV[q.lv] : '')),
+    who ? h('div', { class: 'turn', style: tm ? { background: tm.color } : null }, qAv(who), G.nm(who) + '’s turn' + (tm ? ' · ' + tm.name : '')) : null, h('div', null, qt), qShowEl(q), TTSX.ok ? h('div', { class: 'abar' }, TTSX.btn(() => [q.t, ...(qTiles(q) ? q.o.map(qOptSay).filter(Boolean) : [])], 'Listen to question')) : null, G.why = h('div', { class: 'why hide' }, q.why || ''));
   G.fb = h('div', { class: 'qz-fb hide' });
   G.ctl = h('div', { class: 'qzg-ctl' });
   G.who = h('div', { class: 'qzg-who' });
@@ -3943,7 +3985,7 @@ function gAnswer(k) {
   const el = G.who.querySelector(`[data-k="${key}"]`); if (el) gMark(key, el, ok);
   if (!ok) { SND.minus(); G.tiles[k].classList.add('wrong'); }
   G.fb.className = 'qz-fb ' + (ok ? 'good' : 'bad');
-  G.fb.textContent = ok ? `Correct, ${G.nm(sid)}! +${G.pts}${team ? ' for ' + G.teams[sp.t].name : ''}` : `Not quite, ${G.nm(sid)}. Good try!`;
+  G.fb.textContent = ok ? `Correct, ${G.nm(sid)}! +${gP()}${team ? ' for ' + G.teams[sp.t].name : ''}` : `Not quite, ${G.nm(sid)}. Good try!`;
 }
 function gCtl() {
   G.ctl.innerHTML = '';
@@ -3987,11 +4029,11 @@ function gMark(key, el, force) {
   if (on === s.has(key)) return;
   on ? s.add(key) : s.delete(key);
   el.classList.toggle('on', on); if (on) { SND.plus(); gPop(el); } else SND.tap();
-  const b = el.querySelector('.qk'); if (b) b.textContent = on ? '+' + G.pts : '';
+  const b = el.querySelector('.qk'); if (b) b.textContent = on ? '+' + gP() : '';
   gBoard(false);
 }
 function gPop(el) {
-  el.append(h('div', { class: 'qpop' }, '+' + G.pts));
+  el.append(h('div', { class: 'qpop' }, '+' + gP()));
   const cols = ['#FFC83D', '#2B3FC2', '#1F9D55', '#F06FA3', '#3E9BE0'];
   for (let i = 0; i < 8; i++) { const a = Math.random() * 6.28, d = 40 + Math.random() * 40; el.append(h('i', { class: 'spark', style: { left: '50%', top: '40%', background: cols[i % 5], '--dx': Math.cos(a) * d + 'px', '--dy': Math.sin(a) * d + 'px' } })); }
   setTimeout(() => $$('.qpop,.spark', el).forEach(x => x.remove()), 1000);
@@ -4140,8 +4182,9 @@ async function loadAsg(box) {
     const rs = r.data.filter(v => v.code === x.code), link = asgLink(x.code), isC = x.kind === 'class', ros = x.roster || [];
     const waiting = isC ? ros.filter(p => !rs.some(v => v.sid === p.id)) : [];
     const det = h('div', { class: 'hide', style: { marginTop: '12px' } });
-    rs.forEach(v => det.append(h('div', { class: 'li', style: { cursor: 'pointer' }, onclick: () => openAsgDetail(v) }, h('b', { class: 'grow' }, v.name), (() => { const n = isC ? pgTries(x, v.sid) + 1 : rs.filter(o => String(o.name).trim().toLowerCase() === String(v.name).trim().toLowerCase() && o.created_at <= v.created_at).length; return n > 1 ? h('span', { class: 'pill pg-try' }, pgOrd(n) + ' try') : null; })(), h('span', { class: 'pill ' + (v.score / v.total >= .5 ? 'ok' : 'warn') }, v.score + ' / ' + v.total),
+    rs.forEach(v => det.append(h('div', { class: 'li', style: { cursor: 'pointer' }, onclick: () => openAsgDetail(v) }, h('b', { class: 'grow' }, v.name), (() => { const n = isC ? pgTries(x, v.sid) + 1 : pgAttempt(rs, v); return n > 1 ? h('span', { class: 'pill pg-try' }, pgOrd(n) + ' try') : null; })(), h('span', { class: 'pill ' + (v.score / v.total >= .5 ? 'ok' : 'warn') }, v.score + ' / ' + v.total),
       isC && v.pts ? h('span', { class: 'pill ok' }, '+' + v.pts + (v.applied ? ' added' : ' waiting')) : null, h('span', { class: 'hint' }, new Date(v.created_at).toLocaleString([], { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })),
+      !isC ? h('button', { class: 'btn sm', title: 'Copy a link that lets him do it once more', onclick: async e => { e.stopPropagation(); await copyText(link + '?r=' + (pgAttempt(rs, v) + 1)); toast('Second-chance link copied. Send it only to ' + pgFirst(v.name)); } }, 'Second chance') : null,
       isC ? h('button', { class: 'btn sm', title: 'Let this student do it again', onclick: async e => { e.stopPropagation(); if (await ask('Let ' + v.name + ' try again?', 'His result is removed and the next one is marked as a second chance. Points already added stay in the class points: take them off on the class board if needed.', 'Allow retry', true)) { if (!(await grantRetry(x, v))) toast('Could not allow the retry. Please try again'); loadAsg(box); } } }, 'Retry') : null)));
     if (!rs.length) det.append(h('div', { class: 'hint' }, 'No results yet.'));
     if (waiting.length) det.append(h('div', { class: 'hint', style: { marginTop: '8px' } }, 'Not done yet: ' + waiting.map(p => p.name.split(' ')[0] + (new Set(ros.map(q => q.cls)).size > 1 ? ' (' + p.cls + ')' : '')).join(', ')));
@@ -4262,6 +4305,7 @@ async function grantRetry(x, v) {
   x.roster = ros; return true;
 }
 const pgHist = (x, sid) => { const p = (x.roster || []).find(q => q.id === sid); return p && p.hist && p.hist.length ? ' · earlier: ' + p.hist.map(h0 => h0.s + '/' + h0.t).join(', ') : ''; };
+const pgAttempt = (rs, v) => rs.filter(o => String(o.name).trim().toLowerCase() === String(v.name).trim().toLowerCase() && o.created_at <= v.created_at).length;
 const pgFirst = n => String(n || '').trim().split(/\s+/)[0];
 function pgData(x, rs, cls) {
   const ros = (x.roster || []).filter(p => !cls || p.cls === cls);
@@ -4433,7 +4477,11 @@ async function soloBoot(code) { window.__solo = true;
   const msg = (t, p) => screen(h('div', { class: 'qzg-top' }, brand()), h('div', { class: 'scenter' }, h('div', { class: 'scard' }, h('div', { class: 'slogo', html: LOGOF }), h('h1', null, t), h('p', null, p))), foot());
   let A;
   try { try { A = await rpc('asg_get', { p_code: code }); } catch (e0) { A = await rpc('asg_get', { p_code: code }); } } catch (e) { return msg('No connection', 'Check your internet and reload this page.'); }
+  const DK = 'cq_done_' + code + '_' + ((/[?&]r=(\d+)/.exec(location.hash) || [])[1] || '1');
+  const seen = () => { try { return !!localStorage.getItem(DK); } catch (e) { return false; } };
+  const mark = () => { if (A && A.kind !== 'class') try { localStorage.setItem(DK, '1'); } catch (e) { } };
   if (!A || A.error === 'notfound') return msg('Quiz not found', 'This link is not right. Ask your teacher for a new one.');
+  if (A.kind !== 'class' && seen()) return msg('Already done', 'You already finished this quiz on this device. If you need another try, ask your teacher for a second chance.');
   if (A.error === 'closed') return msg('This quiz is closed', 'Your teacher has closed it. Ask them if you still need to take it.');
   document.title = A.title + ' · Little Scholars';
   const STORY = Array.isArray(A.story) ? A.story : [], GUIDE = { title: A.title, story: STORY, vocab: A.vocab || [], skills: A.skills || [] }, HASG = !A.pack && (STORY.length || GUIDE.vocab.length || GUIDE.skills.length);
@@ -4463,7 +4511,7 @@ async function soloBoot(code) { window.__solo = true;
     for (let i = 0; i < 9; i++) { const a = Math.random() * 6.28, d = 30 + Math.random() * 36; petEl.append(h('i', { class: 'spark', style: { left: '50%', top: '50%', background: cols[i % 5], '--dx': Math.cos(a) * d + 'px', '--dy': Math.sin(a) * d + 'px' } })); }
     setTimeout(() => petEl.querySelectorAll('.pop,.spark').forEach(x => x.remove()), 1100);
   }
-  const typeLabel = ty => ({ mc: 'Multiple choice', tf: 'True or false', gap: 'Fill in the gap', match: 'Matching', order: 'Put in order', open: 'Quick question' }[ty] || 'Question');
+  const typeLabel = ty => ({ mc: 'Multiple choice', tf: 'True or false', gap: 'Fill in the gap', match: 'Matching', order: 'Put in order', pick: 'Tap the words', open: 'Quick question' }[ty] || 'Question');
 
   function start() {
     const cls = A.kind === 'class', R = A.roster || [];
@@ -4488,7 +4536,7 @@ async function soloBoot(code) { window.__solo = true;
     if (!cls) { const chk = () => upd(); inp.oninput = chk; chk(); inp.onkeydown = e => { if (e.key === 'Enter') go.click(); }; }
   }
 
-  const qSpeech = (n, q) => { const a = ['Question ' + n + '.', q.t], L = 'ABCDEF'; const ty = q.type || 'mc'; if (ty === 'match') { a.push('Match each one. Choose from: ' + [...new Set(q.right)].join('. ')); q.left.forEach(t => a.push(t)); } else if (ty === 'order') { a.push('Put these in order.'); q.items.forEach(t => a.push(t)); } else if (q.o) q.o.forEach((t, k) => a.push(L[k] + '. ' + t)); return a; };
+  const qSpeech = (n, q) => { const a = ['Question ' + n + '.', q.t], L = 'ABCDEF'; const ty = q.type || 'mc'; if (ty === 'pick') { a.push('Tap the right words.'); q.words.forEach(w => a.push(w)); return a; } if (ty === 'match') { a.push('Match each one. Choose from: ' + [...new Set(q.right)].join('. ')); q.left.forEach(t => a.push(t)); } else if (ty === 'order') { a.push('Put these in order.'); q.items.forEach(t => a.push(t)); } else if (q.o) q.o.forEach((t, k) => { const sy = qOptSay(t); if (sy) a.push(L[k] + '. ' + sy); }); return a; };
   function ask() {
     clearInterval(st.timer); TTSX.stop();
     const i = st.i, q = Q[i], ty = q.type || 'mc', tiles = !!q.o, last = i === Q.length - 1;
@@ -4499,11 +4547,14 @@ async function soloBoot(code) { window.__solo = true;
     let body, qt = [q.t];
     if (ty === 'gap' && /_{3,}/.test(q.t)) { const parts = q.t.split(/_{3,}/); qt = []; parts.forEach((p, k) => { qt.push(p); if (k < parts.length - 1) qt.push(h('span', { class: 'gapb' }, '')); }); }
     if (tiles) {
-      tileEls = q.o.map((t, k) => h('div', { class: 'qzo tap', role: 'button', tabindex: 0, style: { background: QCOL[k % 4], animationDelay: k * 70 + 'ms' }, onclick: () => { if (!locked) { cur = t; SND.tap(); lock(); } }, onkeydown: e => { if ((e.key === 'Enter' || e.key === ' ') && !locked) { e.preventDefault(); cur = t; lock(); } } }, h('b', null, 'ABCD'[k]), h('span', null, t), TTSX.ok ? TTSX.hear(t) : null));
+      tileEls = q.o.map((t, k) => h('div', { class: 'qzo tap', role: 'button', tabindex: 0, style: { background: QCOL[k % 4], animationDelay: k * 70 + 'ms' }, onclick: () => { if (!locked) { cur = t; SND.tap(); lock(); } }, onkeydown: e => { if ((e.key === 'Enter' || e.key === ' ') && !locked) { e.preventDefault(); cur = t; lock(); } } }, h('b', null, 'ABCD'[k]), qOptNode(t), TTSX.ok && qOptSay(t) ? TTSX.hear(qOptSay(t)) : null));
       body = h('div', { class: 'qzo-grid n' + q.o.length }, tileEls);
     } else if (ty === 'match') {
       cur = q.left.map(() => ''); const sels = q.left.map((l, k) => { const s = h('select', { 'aria-label': l, onchange: e => { cur[k] = e.target.value; lockBtn.disabled = cur.some(v => !v); SND.tap(); } }, h('option', { value: '' }, 'Choose…'), q.right.map(r => h('option', { value: r }, r))); return h('div', { class: 'smrow' }, h('span', null, l, TTSX.ok ? [' ', TTSX.hear(l)] : null), s); });
       body = h('div', { class: 'smatch' }, h('div', { class: 'qz-mh' }, 'Pick the match for each one'), sels);
+    } else if (ty === 'pick') {
+      cur = []; const need = q.n || 1, row = h('div', { class: 'qz-pick' }); const paint = () => { row.innerHTML = ''; q.words.forEach((w, k) => { const on = cur.includes(k); row.append(h('button', { type: 'button', class: 'qzm tap' + (on ? ' sel' : ''), onclick: () => { if (locked) return; if (on) cur.splice(cur.indexOf(k), 1); else cur.push(k); SND.tap(); paint(); lockBtn.disabled = cur.length !== need; } }, h('span', null, w))); }); };
+      paint(); body = h('div', { class: 'qz-ord' }, h('div', { class: 'qz-mh' }, 'Tap ' + need + ' word' + (need > 1 ? 's' : '')), row);
     } else if (ty === 'order') {
       cur = []; const row = h('div', { class: 'sord' }), paint = () => { row.innerHTML = ''; q.items.forEach((t, k) => { const pos = cur.indexOf(t); row.append(h('div', { class: 'qzm tap' + (pos >= 0 ? ' sel' : ''), onclick: () => { if (locked) return; if (pos >= 0) cur.splice(pos, 1); else cur.push(t); SND.tap(); paint(); lockBtn.disabled = cur.length !== q.items.length; } }, h('b', null, pos >= 0 ? pos + 1 : 'ABCDEFG'[k]), h('span', null, t), TTSX.ok ? TTSX.hear(t) : null)); }); };
       paint(); body = h('div', { class: 'qz-ord' }, h('div', { class: 'qz-mh' }, 'Tap the items in the right order: 1st, 2nd, 3rd…'), row);
@@ -4513,7 +4564,7 @@ async function soloBoot(code) { window.__solo = true;
     }
     const sound = h('button', { class: 'qb', html: icon(SND.muted ? 'mute' : 'sound'), 'aria-label': 'Sound', onclick: e => { SND.muted = !SND.muted; e.currentTarget.innerHTML = icon(SND.muted ? 'mute' : 'sound'); } });
     const top = h('div', { class: 'qzg-top' }, brand(), h('span', { class: 'cnt' }, (i + 1) + ' / ' + Q.length), h('div', { class: 'prog' }, h('i', { style: { width: (i / Q.length * 100) + '%' } })), reveal ? h('span', { class: 'cnt' }, 'Score ' + st.ok) : null, h('div', { class: 'sp' }), HASG ? h('button', { class: 'qb', onclick: () => showGuide(GUIDE) }, 'Guide') : null, live() ? petWidget() : null, sound);
-    const qbox = h('div', { class: 'qzg-q' }, h('div', { class: 'qtype' }, typeLabel(ty)), h('div', null, qt), TTSX.ok ? h('div', { class: 'abar' }, TTSX.btn(() => qSpeech(i + 1, q), 'Listen to question'), TTSX.slowBtn()) : null, why);
+    const qbox = h('div', { class: 'qzg-q' }, h('div', { class: 'qtype' }, typeLabel(ty) + (q.lv ? ' · ' + QLV[q.lv] : '')), h('div', null, qt), qShowEl(q), TTSX.ok ? h('div', { class: 'abar' }, TTSX.btn(() => qSpeech(i + 1, q), 'Listen to question'), TTSX.slowBtn()) : null, why);
     const main = h('div', { class: 'qzg-main' }, qbox, ring, body, fb, ctl);
     if (!tiles) ctl.append(lockBtn);
     screen(top, h('div', { class: 'qzg-body' }, main), foot());
@@ -4641,6 +4692,7 @@ async function soloBoot(code) { window.__solo = true;
       let r; try { r = await rpc('asg_submit', { p_code: code, p_name: st.name, p_ans: Q.map((q, i) => P.first[i] === undefined ? null : P.first[i]), p_sid: st.sid || null }); } catch (e) { r = null; }
       if (!r) { screen(h('div', { class: 'qzg-top' }, brand()), h('div', { class: 'scenter' }, h('div', { class: 'scard' }, h('h2', null, 'Could not send'), h('p', null, 'Check your internet. Your answers are still here.'), h('button', { class: 'qbig go', onclick: results }, 'Try again'))), foot()); return; }
       if (r.error) return msg(r.error === 'done' ? 'Already done' : 'Could not send', r.error === 'closed' ? 'This quiz was closed by your teacher.' : r.error === 'done' ? 'You already finished this quiz. Well done!' : 'Please check your name and try again.');
+    mark();
       const pc = k => P.sk[k] && P.sk[k].t ? Math.round(P.sk[k].c / P.sk[k].t * 100) : 0, bad = A.badges || {};
       const bars = h('div', { class: 'pk-bn' }, Object.keys(skn).map(k => h('div', null, h('div', { class: 'bt' }, h('span', null, skn[k]), h('span', null, P.sk[k].c + ' / ' + P.sk[k].t + ' first-try')), h('div', { class: 'bb' }, h('i', { style: { width: pc(k) + '%' } })))));
       const out = h('textarea', { readonly: 'true', 'aria-label': 'Results summary', rows: 8 });
@@ -4667,6 +4719,7 @@ async function soloBoot(code) { window.__solo = true;
     let r; try { r = await rpc('asg_submit', { p_code: code, p_name: st.name, p_ans: st.ans, p_sid: st.sid || null }); } catch (e) { r = null; }
     if (!r) { screen(h('div', { class: 'qzg-top' }, brand()), h('div', { class: 'scenter' }, h('div', { class: 'scard' }, h('div', { class: 'slogo', html: LOGOF }), h('h2', null, 'Could not send'), h('p', null, 'Check your internet. Your answers are still here.'), h('button', { class: 'qbig go', onclick: finish }, 'Try again'))), foot()); return; }
     if (r.error) return msg(r.error === 'done' ? 'Already done' : 'Could not send', r.error === 'closed' ? 'This quiz was closed by your teacher.' : r.error === 'done' ? 'You already finished this quiz. Well done!' : 'Please check your name and try again.');
+    mark();
     const pct = r.score / r.total, stars = pct >= .9 ? 3 : pct >= .6 ? 2 : pct > 0 ? 1 : 0, big = pct === 1 ? 'Perfect score!' : pct >= .8 ? 'Excellent work!' : pct >= .5 ? 'Good job!' : 'Keep practising!';
     const num = h('span', { class: 'sn' }, '0');
     const me = (A.roster || []).find(x => x.id === st.sid), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
