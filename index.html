@@ -1090,7 +1090,7 @@ body.pk-sheet-on .pk{padding-bottom:62vh}
 function show(){clearTimeout(hideT);el.classList.add('on');shownAt=Date.now()}
 function hide(){var w=Math.max(0,350-(Date.now()-shownAt));clearTimeout(hideT);hideT=setTimeout(function(){if(n<=0&&ready)el.classList.remove('on')},w)}
 window.CQL={show:show,hide:hide,ready:function(){ready=true;hide()}};
-var of=window.fetch;if(of)window.fetch=function(){var a=arguments,u=String(a[0]&&a[0].url||a[0]);var track=/supabase\.co/.test(u);if(!track)return of.apply(this,a);n++;
+var of=window.fetch;if(of)window.fetch=function(){var a=arguments,u=String(a[0]&&a[0].url||a[0]);var track=/supabase\.co|netlify\.app\/sb/.test(u);if(!track)return of.apply(this,a);n++;
 var done=function(){n--;if(n<=0){n=0;clearTimeout(t);t=null;if(ready)hide()}};var p;try{if(window.AbortController&&!(a[1]&&a[1].signal)){var ac=new AbortController(),tm=setTimeout(function(){ac.abort()},25000);a[1]=Object.assign({},a[1]||{},{signal:ac.signal});p=of.apply(this,a);p.then(function(){clearTimeout(tm)},function(){clearTimeout(tm)})}else p=of.apply(this,a)}catch(e){done();throw e}p.then(done,done);return p};
 setTimeout(function(){ready=true;if(n<=0)hide()},9000);setTimeout(function(){n=0;ready=true;el.classList.remove('on')},20000);setTimeout(function(){if(el.classList.contains('on')&&!document.getElementById('cqslow')){var d=document.createElement('div');d.id='cqslow';d.style.cssText='position:absolute;left:0;right:0;bottom:12%;text-align:center;font:600 15px Plus Jakarta Sans,system-ui,sans-serif;color:#24349E;padding:0 24px';d.innerHTML='Slow connection. Still trying...<br><button style="margin-top:12px;padding:10px 22px;border:0;border-radius:14px;background:#24349E;color:#fff;font:700 15px inherit" onclick="location.reload()">Try again</button>';el.appendChild(d)}},12000)})();</script>
 <div id="top"></div><div id="bar"></div><div id="main"></div><div id="toasts"></div><div id="modal-root"></div>
@@ -1538,7 +1538,13 @@ window.LOGO_FULL = "<svg viewBox=\"14 22 312 296\" xmlns=\"http://www.w3.org/200
 </script><script id="x-supa">/* Little Scholars on Supabase: same db contract as the Claude version, stored in one table "docs" */
 (function () {
   const URL_ = 'https://jendxvqzmqofjqcbpnjv.supabase.co', KEY_ = 'sb_publishable_e6HRR7vaWQ6JTeWqZjiGPA_xLvSy-wY';
-  const sb = window.supabase.createClient(URL_, KEY_, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false }, realtime: { params: { eventsPerSecond: 20 } } });
+  const PROXY_ = 'https://little-scholars-sync.netlify.app/sb';
+  let via = ''; try { via = localStorage.getItem('cq_route') || ''; } catch (e) {}
+  const probe = (base) => new Promise((ok, no) => { const c = new AbortController(), t = setTimeout(() => c.abort(), 6000); fetch(base + '/auth/v1/health', { headers: { apikey: KEY_ }, signal: c.signal }).then(r => { clearTimeout(t); r.ok || r.status === 401 ? ok(base) : no(); }, () => { clearTimeout(t); no(); }); });
+  const routeP = via ? Promise.resolve() : Promise.any([probe(URL_).then(() => 'direct'), probe(PROXY_).then(() => 'proxy')]).then(v => { via = v; try { localStorage.setItem('cq_route', v); } catch (e) {} }, () => { via = 'direct'; });
+  if (via) setTimeout(() => { Promise.any([probe(via === 'proxy' ? PROXY_ : URL_)]).catch(() => { try { localStorage.removeItem('cq_route'); } catch (e) {} }); }, 4000);
+  const rfetch = async (u, o) => { await routeP; const x = String(u && u.url || u); if (via === 'proxy' && x.startsWith(URL_)) { u = PROXY_ + x.slice(URL_.length); } return fetch(u, o); };
+  const sb = window.supabase.createClient(URL_, KEY_, { global: { fetch: rfetch }, auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false }, realtime: { params: { eventsPerSecond: 20 } } });
   window.__sb = sb;
   window.__SUPA = sb;
   let role = null; const subs = [], cache = {};
@@ -1607,7 +1613,7 @@ window.LOGO_FULL = "<svg viewBox=\"14 22 312 296\" xmlns=\"http://www.w3.org/200
     let { data: { session } } = await sb.auth.getSession();
     if (!session && wantTeacher()) { if (await loginScreen()) ({ data: { session } } = await sb.auth.getSession()); }
     if (session) { pre.t = Date.now(); pre.p = sb.from('docs').select('path,data').then(r => r.error ? null : r.data, () => null); role = await getRole(); if (!role) { await sb.auth.signOut(); session = null; await loginScreen('This account is not a Little Scholars teacher.'); location.reload(); return new Promise(() => { }); } }
-    if (role) { sb.auth.getUser().then(r => { window.__ACCOUNT.mail = (r.data.user || {}).email || ''; }); live(); setInterval(resync, 60000); document.addEventListener('visibilitychange', () => { if (!document.hidden) resync(); }); }
+    if (role) { sb.auth.getUser().then(r => { window.__ACCOUNT.mail = (r.data.user || {}).email || ''; }); live(); setInterval(resync, via === 'proxy' ? 15000 : 60000); document.addEventListener('visibilitychange', () => { if (!document.hidden) resync(); }); }
   })();
   const user = { isOwner: async () => { await ready; return role === 'owner'; }, canEdit: async () => { await ready; return role === 'editor'; } };
   window.__DEV = { db: new Proxy(db, { get: (t, k) => (k === 'doc' || k === 'collection') ? (...a) => t[k](...a) : t[k] }), user, ready };
