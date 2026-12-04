@@ -4689,9 +4689,9 @@ async function soloBoot(code) { window.__solo = true;
     async function results() {
       TTSX.stop(); clearInterval(st.timer);
       screen(h('div', { class: 'qzg-top' }, brand()), h('div', { class: 'scenter' }, h('div', { class: 'scard' }, h('div', { class: 'slogo spinning', html: LOGOF }), h('h2', null, 'Sending your answers…'))), foot());
-      let r; try { r = await rpc('asg_submit', { p_code: code, p_name: st.name, p_ans: Q.map((q, i) => P.first[i] === undefined ? null : P.first[i]), p_sid: st.sid || null }); } catch (e) { r = null; }
+      let r; try { r = await rpc('asg_submit', { p_code: code, p_name: st.name, p_ans: Q.map((q, i) => P.first[i] === undefined ? null : P.first[i]), p_sid: st.sid || null, p_try: +((/[?&]r=(\d+)/.exec(location.hash) || [])[1] || 1) }); } catch (e) { r = null; }
       if (!r) { screen(h('div', { class: 'qzg-top' }, brand()), h('div', { class: 'scenter' }, h('div', { class: 'scard' }, h('h2', null, 'Could not send'), h('p', null, 'Check your internet. Your answers are still here.'), h('button', { class: 'qbig go', onclick: results }, 'Try again'))), foot()); return; }
-      if (r.error) return msg(r.error === 'done' ? 'Already done' : 'Could not send', r.error === 'closed' ? 'This quiz was closed by your teacher.' : r.error === 'done' ? 'You already finished this quiz. Well done!' : 'Please check your name and try again.');
+      if (r.error) return msg(r.error === 'done' ? 'Already done' : 'Could not send', r.error === 'closed' ? 'This quiz was closed by your teacher.' : r.error === 'done' ? (A.kind === 'class' ? 'You already finished this quiz. Well done!' : 'This name already finished this quiz. If you need another try, ask your teacher for a second chance.') : 'Please check your name and try again.');
     mark();
       const pc = k => P.sk[k] && P.sk[k].t ? Math.round(P.sk[k].c / P.sk[k].t * 100) : 0, bad = A.badges || {};
       const bars = h('div', { class: 'pk-bn' }, Object.keys(skn).map(k => h('div', null, h('div', { class: 'bt' }, h('span', null, skn[k]), h('span', null, P.sk[k].c + ' / ' + P.sk[k].t + ' first-try')), h('div', { class: 'bb' }, h('i', { style: { width: pc(k) + '%' } })))));
@@ -4716,9 +4716,9 @@ async function soloBoot(code) { window.__solo = true;
   async function finish() {
     clearInterval(st.timer);
     screen(h('div', { class: 'qzg-top' }, brand()), h('div', { class: 'scenter' }, h('div', { class: 'scard' }, h('div', { class: 'slogo spinning', html: LOGOF }), h('h2', null, 'Sending your answers…'))), foot());
-    let r; try { r = await rpc('asg_submit', { p_code: code, p_name: st.name, p_ans: st.ans, p_sid: st.sid || null }); } catch (e) { r = null; }
+    let r; try { r = await rpc('asg_submit', { p_code: code, p_name: st.name, p_ans: st.ans, p_sid: st.sid || null, p_try: +((/[?&]r=(\d+)/.exec(location.hash) || [])[1] || 1) }); } catch (e) { r = null; }
     if (!r) { screen(h('div', { class: 'qzg-top' }, brand()), h('div', { class: 'scenter' }, h('div', { class: 'scard' }, h('div', { class: 'slogo', html: LOGOF }), h('h2', null, 'Could not send'), h('p', null, 'Check your internet. Your answers are still here.'), h('button', { class: 'qbig go', onclick: finish }, 'Try again'))), foot()); return; }
-    if (r.error) return msg(r.error === 'done' ? 'Already done' : 'Could not send', r.error === 'closed' ? 'This quiz was closed by your teacher.' : r.error === 'done' ? 'You already finished this quiz. Well done!' : 'Please check your name and try again.');
+    if (r.error) return msg(r.error === 'done' ? 'Already done' : 'Could not send', r.error === 'closed' ? 'This quiz was closed by your teacher.' : r.error === 'done' ? (A.kind === 'class' ? 'You already finished this quiz. Well done!' : 'This name already finished this quiz. If you need another try, ask your teacher for a second chance.') : 'Please check your name and try again.');
     mark();
     const pct = r.score / r.total, stars = pct >= .9 ? 3 : pct >= .6 ? 2 : pct > 0 ? 1 : 0, big = pct === 1 ? 'Perfect score!' : pct >= .8 ? 'Excellent work!' : pct >= .5 ? 'Good job!' : 'Keep practising!';
     const num = h('span', { class: 'sn' }, '0');
