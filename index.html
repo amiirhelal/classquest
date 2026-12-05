@@ -3499,7 +3499,7 @@ function qNormQ(x) {
   }
   if (ty === 'order') { const l = (it || []).map(v => String(v ?? '').trim()).filter(Boolean).slice(0, 7); return l.length >= 2 ? fin({ type: 'order', t, items: l }) : null; }
   if (ty === 'tf') { let v = ans0; if (typeof v === 'string') v = /^(t|true|yes|correct)$/i.test(v.trim()) ? true : /^(f|false|no|wrong)$/i.test(v.trim()) ? false : null; if (typeof v !== 'boolean') return null; return fin({ type: 'tf', t, o: ['True', 'False'], a: v ? 0 : 1 }); }
-  if (ty === 'open' || (ty === 'gap' && !Array.isArray(opts))) { const a = String(Array.isArray(ans0) ? ans0[0] : ans0 ?? '').trim(); return a ? fin({ type: ty, t, ans: a }) : null; }
+  if (ty === 'open' || (ty === 'gap' && !Array.isArray(opts))) { const a = String(Array.isArray(ans0) ? ans0[0] : ans0 ?? '').trim(); const kw = Array.isArray(x.kw || x.keywords) ? (x.kw || x.keywords).map(v => String(v).trim()).filter(Boolean) : []; return a ? fin({ type: ty, t, ans: a, ...(kw.length ? { kw } : {}) }) : null; }
   let o = (opts || []).map(v => String(v ?? '').trim()).filter(Boolean).slice(0, 4), a = ans0;
   if (typeof a === 'string') { const z = a.trim(), k = o.findIndex(v => v.toLowerCase() === z.toLowerCase()); a = k >= 0 ? k : /^[A-Da-d]$/.test(z) ? z.toUpperCase().charCodeAt(0) - 65 : Number(z); }
   if (o.length < 2 || !Number.isInteger(a) || a < 0 || a >= o.length) return null;
@@ -3722,7 +3722,7 @@ function openQuizImport() {
   });
 }
 function edFromQ(q) {
-  const x = { type: qType(q), t: q.t, o: ['', '', '', ''], a: 0, ans: q.ans || '', pairs: [['', ''], ['', ''], ['', ''], ['', '']], items: '', why: q.why || '', skill: q.skill || '', hint: q.hint || '', words: (q.words || []).join('\n'), targets: (q.targets || []).map(n => n + 1).join(', '), _: { ...(q.show ? { show: q.show } : {}), ...(q.lv ? { lv: q.lv } : {}), ...(q.x2 ? { x2: true } : {}) } };
+  const x = { type: qType(q), t: q.t, o: ['', '', '', ''], a: 0, ans: q.ans || '', pairs: [['', ''], ['', ''], ['', ''], ['', '']], items: '', why: q.why || '', skill: q.skill || '', hint: q.hint || '', kw: (q.kw || []).join('\n'), words: (q.words || []).join('\n'), targets: (q.targets || []).map(n => n + 1).join(', '), _: { ...(q.show ? { show: q.show } : {}), ...(q.lv ? { lv: q.lv } : {}), ...(q.x2 ? { x2: true } : {}) } };
   if (q.o) q.o.forEach((v, k) => { if (k < 4) x.o[k] = v; }); if (typeof q.a === 'number') x.a = q.a;
   if (q.pairs) { x.pairs = q.pairs.map(p => [...p]); while (x.pairs.length < 4) x.pairs.push(['', '']); }
   if (q.items) x.items = q.items.join('\n'); return x;
@@ -3735,7 +3735,7 @@ function edToQ(x) {
   if (x.type === 'match') return { ...b, pairs: x.pairs };
   if (x.type === 'order') return { ...b, items: x.items.split('\n') };
   if (x.type === 'pick') return { ...b, words: x.words.split('\n'), targets: x.targets.split(/[ ,]+/).map(v => Number(v) - 1) };
-  return { ...b, ans: x.ans };
+  return { ...b, ans: x.ans, ...(String(x.kw || '').trim() ? { kw: x.kw.split('\n').map(v => v.trim()).filter(Boolean) } : {}) };
 }
 function openQuizEditor(id, seed, ext) {
   const old = seed ? clone(seed) : id ? clone(S.quizzes[id]) : { title: '', topic: '', secs: 20, q: [{ type: 'mc', t: '', o: ['', '', '', ''], a: 0 }] };
@@ -3759,7 +3759,7 @@ function openQuizEditor(id, seed, ext) {
       else if (x.type === 'match') f = [h('span', { class: 'hint' }, 'Write the matching pairs. They are shuffled on the board.'), ...x.pairs.map(p => h('div', { class: 'qz-pair' }, txt(p[0], 'Left', v => { p[0] = v; }), h('span', null, '↔'), txt(p[1], 'Right', v => { p[1] = v; })))];
       else if (x.type === 'order') { const it = h('textarea', { rows: 4, style: { width: '100%' }, placeholder: 'Write the items in the CORRECT order, one on each line', oninput: e => { x.items = e.target.value; } }); it.value = x.items; f = [h('span', { class: 'hint' }, 'They are shuffled on the board'), it]; }
       else if (x.type === 'pick') { const wt = h('textarea', { rows: 4, style: { width: '100%' }, placeholder: 'Words, one on each line', oninput: e => { x.words = e.target.value; } }); wt.value = x.words; f = [h('span', { class: 'hint' }, 'Students tap the right words. Write the numbers of the right words (first word is 1).'), wt, h('div', { class: 'fld', style: { margin: 0 } }, h('label', null, 'Right words (numbers)'), txt(x.targets, 'for example 2, 5, 6', v => { x.targets = v; }))]; }
-      else f = [h('div', { class: 'fld', style: { margin: 0 } }, h('label', null, 'Answer shown after the question'), txt(x.ans, 'Answer', v => { x.ans = v; }))];
+      else f = [h('div', { class: 'fld', style: { margin: 0 } }, h('label', null, 'Model answer (shown after the question)'), txt(x.ans, 'Answer', v => { x.ans = v; })), h('div', { class: 'fld', style: { margin: '8px 0 0' } }, h('label', null, 'Key ideas (optional)'), (() => { const k = h('textarea', { rows: 3, style: { width: '100%' }, placeholder: 'One idea on each line. Add other accepted words with |\nfor example: shape|land|erode\ndamage|destroy|harm', oninput: e => { x.kw = e.target.value; } }); k.value = x.kw || ''; return k; })(), h('span', { class: 'hint' }, 'Marked by meaning: a student who writes most of the key ideas in their own words gets it right, and some of them gets half a point. Leave empty and the model answer is used automatically.'))];
       box.append(h('div', { class: 'qz-edq' }, h('div', { class: 'qz-edh' }, h('b', null, 'Question ' + (i + 1)), ty, h('div', { class: 'sp' }), q.length > 1 ? h('button', { class: 'ib', 'aria-label': 'Remove question', html: icon('trash'), onclick: () => { q.splice(i, 1); draw(); } }) : null), ta, f));
     });
     box.append(h('button', { class: 'btn', onclick: () => { q.push({ type: 'mc', t: '', o: ['', '', '', ''], a: 0, ans: '', pairs: [['', ''], ['', ''], ['', ''], ['', '']], items: '', why: '' }); draw(); setTimeout(() => box.lastChild.previousSibling.querySelector('textarea').focus(), 30); } }, '+ Add question'));
@@ -4724,7 +4724,7 @@ async function soloBoot(code) { window.__solo = true;
     const num = h('span', { class: 'sn' }, '0');
     const me = (A.roster || []).find(x => x.id === st.sid), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
     const pet = me && typeof AV !== 'undefined' ? h('div', { class: 'spetw' }, h('div', { class: 'spet' + (r.pts ? ' got' : ''), html: AV.svg(me.av, me.lv || 0, me.id) }), r.pts ? h('div', { class: 'spfly' }, '+' + r.pts) : null) : null;
-    const rv = r.review ? h('div', { class: 'srv' }, h('h3', null, 'Your answers'), r.review.map((x, k) => h('div', { class: x.ok ? 'ok' : 'no' }, h('b', null, (k + 1) + '.'), x.ok ? 'Correct' : 'Not quite. Answer: ' + (Array.isArray(x.correct) ? x.correct.join(', ') : x.correct)))) : null;
+    const rv = r.review ? h('div', { class: 'srv' }, h('h3', null, 'Your answers'), r.review.map((x, k) => h('div', { class: x.ok ? 'ok' : 'no' }, h('b', null, (k + 1) + '.'), x.ok ? 'Correct' : (x.part ? 'Almost, half a point. Full answer: ' : 'Not quite. Answer: ') + (Array.isArray(x.correct) ? x.correct.join(', ') : x.correct)))) : null;
     screen(h('div', { class: 'qzg-top' }, brand()), h('div', { class: 'scenter res' }, h('div', { class: 'scard sopen' }, h('div', { class: 'sstars' }, [0, 1, 2].map(k => h('i', { class: k < stars ? 'on' : '', style: { animationDelay: .5 + k * .25 + 's' }, html: '<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg>' }))),
       h('h1', null, big), h('div', { class: 'sscore' }, num, h('small', null, ' / ' + r.total)), pet, h('p', null, st.name + ', your teacher can see your result.'), r.pts ? h('div', { class: 'spts' }, h('b', null, '+' + r.pts), h('span', null, 'added to your monster')) : null, rv)), foot());
     root.classList.add('done'); SND.level(); burst(root, 70);
