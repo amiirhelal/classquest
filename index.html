@@ -4594,7 +4594,7 @@ async function soloBoot(code) { window.__solo = true;
         if (tiles) tileEls.forEach((t, k) => { const isC = q.o[k] === cor; t.classList.add(isC ? 'ok' : 'dim'); if (!ok && q.o[k] === given) t.classList.add('wrong'); });
         else { const txt = Array.isArray(cor) ? cor.join(', ') : cor; if (!ok) body.append(h('div', { class: 'qz-ans' }, h('small', null, 'Answer'), h('b', null, txt))); }
         fb.className = 'qz-fb ' + (ok ? 'good' : 'bad');
-        fb.textContent = timeUp && !given ? 'Time’s up!' : ok ? (st.streak >= 3 ? `Correct! ${st.streak} in a row!` : 'Correct! Well done!') : 'Not quite. Good try!';
+        fb.textContent = timeUp && !given ? 'Time’s up!' : ok ? (st.streak >= 3 ? `Correct! ${st.streak} in a row!` : 'Correct! Well done!') : (r.part ? 'Almost! Half a point.' : 'Not quite. Good try!');
         if (r.why) { why.textContent = r.why; why.classList.remove('hide'); }
         if (ok) burst(root);
       } else { fb.className = 'qz-fb' + (reveal ? ' bad' : ' good'); fb.textContent = timeUp && !given ? 'Time’s up!' : 'Answer locked in!'; if (!reveal && !pok) SND.reveal(); }
